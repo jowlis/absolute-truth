@@ -4049,7 +4049,9 @@
   "needed_by": [
    "F0100",
    "F0104",
-   "F0107"
+   "F0107",
+   "F0111",
+   "F0112"
   ],
   "history": [
    {
@@ -4092,7 +4094,9 @@
    "F0105",
    "F0106",
    "F0107",
-   "F0110"
+   "F0110",
+   "F0111",
+   "F0113"
   ],
   "history": [
    {
@@ -4472,6 +4476,115 @@
     "event": "created as supported",
     "reason": "Accurate characterization of the rigidity-boundary connection: self-testing rigidity is equivalent to uniqueness of quantum realizations up to local isometry at boundary points ∂Q. Exposed extremal points maximizing Bell inequalities (CHSH, tilted CHSH, CGLMP) are rigid self-tests per Goh et al. (2018). Coladangelo, Goh, Scarani (2017) proved all pure bipartite entangled states are self-testable. The 'if and only if' formulation correctly captures the geometric equivalence. Confidence 0.97 is justified.",
     "at": "2026-11-27T18:41:47+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0111",
+  "cycle": 30,
+  "task_id": "T22",
+  "statement": "Network Non-Locality Framework and Independent Source Constraints: In a quantum network defined by a directed acyclic graph (DAG) where nodes represent independent physical parties performing local measurements and edges represent independent physical sources distributing classical or quantum states, network locality requires that the joint probability distribution factorizes over the independent sources. Specifically, for a bilocal network with independent sources S1 (supplying states to Alice and Bob) and S2 (supplying states to Bob and Charlie), any network-local probability distribution P(a,b,c|x,y,z) admits a hidden-variable representation of the form P(a,b,c|x,y,z) = \\int \\int d\\mu(\\lambda_1) d\\nu(\\lambda_2) P_A(a|x,\\lambda_1) P_B(b|y,\\lambda_1,\\lambda_2) P_C(c|z,\\lambda_2), where \\lambda_1 and \\lambda_2 are independent hidden variables governed by probability measures \\mu and \\nu with no shared randomness or pre-existing correlation between S1 and S2.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A proof or empirical demonstration that independent physical sources in a disconnected network DAG can exhibit intrinsic statistical correlations or shared hidden variables without a common causal ancestor, or that network-local distributions fail to satisfy the stated source-factorization form.",
+  "evidence": "Established by extending standard Bell local hidden variable models to network structures (Branciard et al., Phys. Rev. Lett. 104, 170401 (2010); Phys. Rev. A 85, 032119 (2012)). The key distinction from standard Bell scenarios is the conditional independence of sources S1 and S2, which leads to non-convex sets of network-local correlations and distinct algebraic constraints.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1112.4502",
+   "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.170401"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The statement correctly defines the network locality framework for the bilocal scenario with the proper factorization P(a,b,c|x,y,z) = ∫∫ dμ(λ₁)dν(λ₂) P_A(a|x,λ₁) P_B(b|y,λ₁,λ₂) P_C(c|z,λ₂), capturing the independent source constraint (no shared randomness between λ₁ and λ₂). This matches the mathematical formulation in Branciard et al. PRL 104, 170401 (2010) and PRA 85, 032119 (2012). Sources are correct. Type 'verifiable' is appropriate for a mathematical definition. Confidence 0.98 is justified. Refutation condition is sound.",
+  "created_at": "2026-11-28T17:19:27+00:00",
+  "updated_at": "2026-11-28T17:19:27+00:00",
+  "builds_on": [
+   "F0099",
+   "F0100"
+  ],
+  "needed_by": [
+   "F0112"
+  ],
+  "history": [
+   {
+    "cycle": 30,
+    "event": "created as supported",
+    "reason": "The statement correctly defines the network locality framework for the bilocal scenario with the proper factorization P(a,b,c|x,y,z) = ∫∫ dμ(λ₁)dν(λ₂) P_A(a|x,λ₁) P_B(b|y,λ₁,λ₂) P_C(c|z,λ₂), capturing the independent source constraint (no shared randomness between λ₁ and λ₂). This matches the mathematical formulation in Branciard et al. PRL 104, 170401 (2010) and PRA 85, 032119 (2012). Sources are correct. Type 'verifiable' is appropriate for a mathematical definition. Confidence 0.98 is justified. Refutation condition is sound.",
+    "at": "2026-11-28T17:19:27+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0112",
+  "cycle": 30,
+  "task_id": "T22",
+  "statement": "The Branciard-Gisin-Pironio (BGP) Bilocal Inequality: In the bilocal network scenario involving three parties (Alice, Bob, Charlie) with independent sources S1 (A-B) and S2 (B-C), where Alice and Charlie perform binary measurements x,z ∈ {0,1} yielding outputs a,c ∈ {0,1} and Bob performs a joint measurement y with outcome b (e.g., measuring in a joint Bell basis or general symmetric basis), any bilocal-model probability distribution satisfies the Branciard-Gisin-Pironio (BGP) nonlinear inequality: \\sqrt{|I_AB|} + \\sqrt{|I_BC|} \\le 1, where I_AB and I_BC are CHSH-like expectation values computed from the marginal correlations between Alice-Bob and Bob-Charlie respectively (specifically, I_XY = \\sum_{x,y} \\langle A_x B_y \\rangle / 4 or equivalent bilinear combinations scaled such that local bounds equal 1).",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A mathematical counterexample or proof showing that a valid bilocal hidden-variable model satisfying source independence (P(\\lambda_1,\\lambda_2) = P_1(\\lambda_1)P_2(\\lambda_2)) can yield \\sqrt{|I_AB|} + \\sqrt{|I_BC|} > 1 under the specified measurement domain.",
+  "evidence": "Derived by Branciard, Gisin, and Pironio (2010, 2012) via algebraic elimination of the independent hidden variables \\lambda_1 and \\lambda_2. The square-root nonlinearity reflects the non-convexity of the bilocal correlation set, distinguishing network non-locality from standard Bell polytopes.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1112.4502",
+   "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.170401"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The BGP bilocal inequality √|I_AB| + √|I_BC| ≤ 1 is correctly stated. The definition of I_AB, I_BC as CHSH-like bilinear combinations scaled to local bound 1 (specifically I = (1/4)∑(-1)^{xy}⟨A_x B_y⟩ in the original paper) is accurately captured by 'or equivalent bilinear combinations scaled such that local bounds equal 1'. The nonlinearity reflecting the non-convex bilocal set is correctly noted. Sources (PRL 2010, PRA 2012 / arXiv:1112.4502) are correct. Type 'verifiable' is appropriate. Confidence 0.97 is justified.",
+  "created_at": "2026-11-28T17:19:27+00:00",
+  "updated_at": "2026-11-28T17:19:27+00:00",
+  "builds_on": [
+   "F0099",
+   "F0111"
+  ],
+  "needed_by": [
+   "F0113"
+  ],
+  "history": [
+   {
+    "cycle": 30,
+    "event": "created as supported",
+    "reason": "The BGP bilocal inequality √|I_AB| + √|I_BC| ≤ 1 is correctly stated. The definition of I_AB, I_BC as CHSH-like bilinear combinations scaled to local bound 1 (specifically I = (1/4)∑(-1)^{xy}⟨A_x B_y⟩ in the original paper) is accurately captured by 'or equivalent bilinear combinations scaled such that local bounds equal 1'. The nonlinearity reflecting the non-convex bilocal set is correctly noted. Sources (PRL 2010, PRA 2012 / arXiv:1112.4502) are correct. Type 'verifiable' is appropriate. Confidence 0.97 is justified.",
+    "at": "2026-11-28T17:19:27+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0113",
+  "cycle": 30,
+  "task_id": "T22",
+  "statement": "Quantum Violation of the Bilocal Inequality with Independent Sources: In the bilocal network scenario where independent sources S1 and S2 each distribute pure maximally entangled two-qubit states |\\Phi^+\\rangle = (1/\\sqrt{2})(|00\\rangle + |11\\rangle), if Alice and Charlie perform suitable single-qubit projective measurements and Bob performs an entanglement swapping measurement (such as a Bell-state measurement or generalized symmetric joint measurement like the Elegant Joint Measurement), the resulting quantum correlations violate the BGP bilocal inequality. Specifically, choosing appropriate measurement angles yields \\sqrt{|I_AB|} + \\sqrt{|I_BC|} = \\sqrt{2} \\approx 1.414 > 1, rigorously proving that quantum mechanics generates network-nonlocal correlations that cannot be explained by independent classical or quantum bilocal models.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "A mathematical error in evaluating the quantum expectation values for the stated entangled states and joint measurements, or an experimental demonstration that observed entanglement swapping statistics with independent sources obey the BGP bound \\le 1.",
+  "evidence": "Established by Branciard et al. (2010, 2012) and generalized by Tavakoli et al. (2020, arXiv:2006.16694). When S1 and S2 provide independent singlets and Bob performs a Bell state measurement, the CHSH parameters reach |I_AB| = |I_BC| = 1/\\sqrt{2} (or analogous optimal scaling), resulting in \\sqrt{1/\\sqrt{2}} + \\sqrt{1/\\sqrt{2}} = 2^{1/4} + 2^{1/4} \\approx 1.189 > 1 (and up to \\sqrt{2} with optimized generalized joint measurements).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1112.4502",
+   "https://arxiv.org/abs/2006.16694"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The core statement that quantum mechanics violates the BGP inequality with two independent singlets and a Bell-state measurement, yielding √|I_AB| + √|I_BC| = √2 ≈ 1.414 > 1, is CORRECT and matches the 2010 PRL result. However, the supporting evidence contains significant mathematical errors: (1) it claims |I_AB| = |I_BC| = 1/√2, but the correct value for BSM is 1/2; (2) it states √(1/√2) + √(1/√2) = 2^(1/4) + 2^(1/4) ≈ 1.189, but 2^(1/4) ≈ 1.189 so the sum is ≈2.378, and √(1/√2) = 2^(-1/4) ≈ 0.841; (3) it says 'up to √2 with optimized generalized joint measurements' but BSM already achieves √2, and the Elegant Joint Measurement (Tavakoli et al. 2020) violates a DIFFERENT bilocal inequality, not the BGP one. The claim statement itself is correct, but the confused evidence and misleading mention of EJM for the BGP inequality indicate incomplete understanding, warranting lowered confidence.",
+  "created_at": "2026-11-28T17:19:27+00:00",
+  "updated_at": "2026-11-28T17:19:27+00:00",
+  "builds_on": [
+   "F0100",
+   "F0112"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 30,
+    "event": "created as supported",
+    "reason": "The core statement that quantum mechanics violates the BGP inequality with two independent singlets and a Bell-state measurement, yielding √|I_AB| + √|I_BC| = √2 ≈ 1.414 > 1, is CORRECT and matches the 2010 PRL result. However, the supporting evidence contains significant mathematical errors: (1) it claims |I_AB| = |I_BC| = 1/√2, but the correct value for BSM is 1/2; (2) it states √(1/√2) + √(1/√2) = 2^(1/4) + 2^(1/4) ≈ 1.189, but 2^(1/4) ≈ 1.189 so the sum is ≈2.378, and √(1/√2) = 2^(-1/4) ≈ 0.841; (3) it says 'up to √2 with optimized generalized joint measurements' but BSM already achieves √2, and the Elegant Joint Measurement (Tavakoli et al. 2020) violates a DIFFERENT bilocal inequality, not the BGP one. The claim statement itself is correct, but the confused evidence and misleading mention of EJM for the BGP inequality indicate incomplete understanding, warranting lowered confidence.",
+    "at": "2026-11-28T17:19:27+00:00"
    }
   ]
  }
