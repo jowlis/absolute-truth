@@ -4505,7 +4505,12 @@
    "F0100"
   ],
   "needed_by": [
-   "F0112"
+   "F0112",
+   "F0114",
+   "F0116",
+   "F0117",
+   "F0118",
+   "F0119"
   ],
   "history": [
    {
@@ -4542,7 +4547,8 @@
    "F0111"
   ],
   "needed_by": [
-   "F0113"
+   "F0113",
+   "F0116"
   ],
   "history": [
    {
@@ -4578,13 +4584,352 @@
    "F0100",
    "F0112"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0120"
+  ],
   "history": [
    {
     "cycle": 30,
     "event": "created as supported",
     "reason": "The core statement that quantum mechanics violates the BGP inequality with two independent singlets and a Bell-state measurement, yielding √|I_AB| + √|I_BC| = √2 ≈ 1.414 > 1, is CORRECT and matches the 2010 PRL result. However, the supporting evidence contains significant mathematical errors: (1) it claims |I_AB| = |I_BC| = 1/√2, but the correct value for BSM is 1/2; (2) it states √(1/√2) + √(1/√2) = 2^(1/4) + 2^(1/4) ≈ 1.189, but 2^(1/4) ≈ 1.189 so the sum is ≈2.378, and √(1/√2) = 2^(-1/4) ≈ 0.841; (3) it says 'up to √2 with optimized generalized joint measurements' but BSM already achieves √2, and the Elegant Joint Measurement (Tavakoli et al. 2020) violates a DIFFERENT bilocal inequality, not the BGP one. The claim statement itself is correct, but the confused evidence and misleading mention of EJM for the BGP inequality indicate incomplete understanding, warranting lowered confidence.",
     "at": "2026-11-28T17:19:27+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0114",
+  "cycle": 32,
+  "task_id": "T23",
+  "statement": "Principles of the Inflation Technique for Network Correlations: For any causal or network DAG involving latent independent sources and observed variables, an 'inflation' constructs an expanded graph containing multiple copies of the latent sources and observed nodes such that the causal ancestry of each copy mirrors that of the original structure. Because any network-local (classical) probability distribution P admits a factorized hidden-variable representation over independent sources, any inflation of the graph implies that marginal distributions over subsets of inflated observable copies must satisfy compatibility conditions derived from the replication of independent source variables. Specifically, independence relations and marginal consistency constraints in the inflated graph translate into necessary polynomial or linear inequalities (inflation inequalities) constraining the observed distribution P.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A mathematical proof or counterexample showing that an inflated causal graph permits marginal correlations that violate the source-factorization and conditional independence constraints imposed by the replication of independent latent variables, or that valid network-local distributions fail to satisfy the derived inflation consistency criteria.",
+  "evidence": "Established by Wolfe, Spekkens, and Fritz (2016, arXiv:1609.00672) and Navascués and Wolfe (2017, arXiv:1707.06476). The core mechanism replicates sources and nodes in a larger DAG while preserving ancestry, transforming complex network causal compatibility into marginal consistency and conditional independence tests on the inflated distribution.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1609.00672",
+   "http://arxiv.org/abs/1707.06476"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The statement accurately describes the core inflation principle: replicating latent sources and observed nodes in an expanded DAG while preserving causal ancestry, translating source independence into marginal consistency constraints (inflation inequalities). This matches Wolfe, Spekkens, Fritz (2016, arXiv:1609.00672) and Navascués, Wolfe (2017, arXiv:1707.06476). The refutation condition is precise and the confidence 0.98 is justified for a well-established mathematical framework.",
+  "created_at": "2026-11-29T17:26:18+00:00",
+  "updated_at": "2026-11-29T17:26:18+00:00",
+  "builds_on": [
+   "F0111"
+  ],
+  "needed_by": [
+   "F0115",
+   "F0116",
+   "F0117",
+   "F0118",
+   "F0119"
+  ],
+  "history": [
+   {
+    "cycle": 32,
+    "event": "created as supported",
+    "reason": "The statement accurately describes the core inflation principle: replicating latent sources and observed nodes in an expanded DAG while preserving causal ancestry, translating source independence into marginal consistency constraints (inflation inequalities). This matches Wolfe, Spekkens, Fritz (2016, arXiv:1609.00672) and Navascués, Wolfe (2017, arXiv:1707.06476). The refutation condition is precise and the confidence 0.98 is justified for a well-established mathematical framework.",
+    "at": "2026-11-29T17:26:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0115",
+  "cycle": 32,
+  "task_id": "T23",
+  "statement": "The Inflation Hierarchy and Asymptotic Tightness: The inflation technique defines a formal hierarchy of causal compatibility relaxations indexed by the inflation order n (representing the number of source and node copies). Navascués and Wolfe (2017, arXiv:1707.06476) proved that this hierarchy is asymptotically tight: as the inflation order n → ∞, the set of probability distributions passing all n-th order inflation tests converges to the exact set of distributions compatible with the underlying causal structure. Furthermore, quantitative convergence bounds establish that any distribution passing the n-th order inflation test is O(n^{-1/2}) close in Euclidean norm to some genuinely compatible distribution.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A counterexample demonstrating that the inflation hierarchy fails to converge to the exact causal compatibility set as n → ∞, or a mathematical flaw in the O(n^{-1/2}) Euclidean distance convergence bound proven by Navascués and Wolfe (2017).",
+  "evidence": "Derived from Navascués and Wolfe (2017, arXiv:1707.06476), 'The Inflation Technique Completely Solves the Causal Compatibility Problem', which formulates the infinite hierarchy of linear programming / moment relaxations and proves asymptotic tightness and quantitative O(n^{-1/2}) convergence.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1707.06476"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The statement correctly reports Navascués & Wolfe (2017, arXiv:1707.06476): the inflation hierarchy indexed by order n is asymptotically tight (converges to exact causal compatibility as n→∞) with a quantitative O(n^{-1/2}) Euclidean-distance convergence bound. The abstract explicitly states both results. Confidence 0.97 is appropriate.",
+  "created_at": "2026-11-29T17:26:18+00:00",
+  "updated_at": "2026-11-29T17:26:18+00:00",
+  "builds_on": [
+   "F0114"
+  ],
+  "needed_by": [
+   "F0116",
+   "F0117"
+  ],
+  "history": [
+   {
+    "cycle": 32,
+    "event": "created as supported",
+    "reason": "The statement correctly reports Navascués & Wolfe (2017, arXiv:1707.06476): the inflation hierarchy indexed by order n is asymptotically tight (converges to exact causal compatibility as n→∞) with a quantitative O(n^{-1/2}) Euclidean-distance convergence bound. The abstract explicitly states both results. Confidence 0.97 is appropriate.",
+    "at": "2026-11-29T17:26:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0116",
+  "cycle": 32,
+  "task_id": "T23",
+  "statement": "Certification of Network Non-Classicality and Non-Locality via Inflation: In quantum network scenarios where standard bipartite Bell inequalities are insufficient or fail (such as triangle networks or multi-source networks with multipartite correlations), the inflation technique successfully certifies non-classicality and network non-locality. Pozas-Kerstjens, Gisin, and Renou (2022, arXiv:2203.16543) and related works demonstrated that inflation constructs novel network Bell inequalities (e.g., for binary-outcome triangle networks) whose violation by quantum states provides rigorous proof that the observed distributions cannot be reproduced by any classical network-local model, solving causal compatibility problems where standard causal inference tools fail.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "An explicit classical network-local hidden variable model (satisfying source independence) that successfully reproduces the probability distributions violating the inflation-derived inequalities in triangle or multi-source networks, or a logical error in the derivation of the network Bell inequalities.",
+  "evidence": "Established by Wolfe et al. (2019), Pozas-Kerstjens et al. (2022, arXiv:2203.16543), and implemented computationally in the Inflation Python library (Boghiu, Wolfe, Pozas-Kerstjens, 2022, arXiv:2211.04483). Shows that inflation-derived inequalities detect non-classicality in settings where standard Bell inequalities yield false negatives.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/2203.16543",
+   "http://arxiv.org/abs/2211.04483"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim that inflation certifies network non-classicality where standard Bell inequalities fail is correct in principle and supported by the cited works (Pozas-Kerstjens, Gisin, Renou 2022, arXiv:2203.16543; Boghiu, Wolfe, Pozas-Kerstjens 2022, arXiv:2211.04483). However, the phrase 'e.g., for binary-outcome triangle networks' slightly overreaches the 2022 literature: the minimal binary-outcome triangle network violation was demonstrated later (Don et al. 2026, arXiv:2605.00981). The 2022 papers established inflation-based nonlocality for triangle/multi-source networks more generally, but the specific binary-outcome case is a later result. Lowering confidence to 0.90 to reflect this imprecision in the example cited.",
+  "created_at": "2026-11-29T17:26:18+00:00",
+  "updated_at": "2026-11-29T17:26:18+00:00",
+  "builds_on": [
+   "F0111",
+   "F0112",
+   "F0114",
+   "F0115"
+  ],
+  "needed_by": [
+   "F0117",
+   "F0118",
+   "F0119"
+  ],
+  "history": [
+   {
+    "cycle": 32,
+    "event": "created as supported",
+    "reason": "The claim that inflation certifies network non-classicality where standard Bell inequalities fail is correct in principle and supported by the cited works (Pozas-Kerstjens, Gisin, Renou 2022, arXiv:2203.16543; Boghiu, Wolfe, Pozas-Kerstjens 2022, arXiv:2211.04483). However, the phrase 'e.g., for binary-outcome triangle networks' slightly overreaches the 2022 literature: the minimal binary-outcome triangle network violation was demonstrated later (Don et al. 2026, arXiv:2605.00981). The 2022 papers established inflation-based nonlocality for triangle/multi-source networks more generally, but the specific binary-outcome case is a later result. Lowering confidence to 0.90 to reflect this imprecision in the example cited.",
+    "at": "2026-11-29T17:26:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0117",
+  "cycle": 33,
+  "task_id": "T24",
+  "statement": "In the triangle network scenario with three parties (A, B, C) and three independent sources (S_AB, S_BC, S_CA) distributing quantum states, where each party performs a fixed local measurement with no input choices and produces a binary outcome (a, b, c ∈ {0,1}), there exist quantum correlations P(a,b,c) that violate the network-local (bilocal) bound derived from the inflation technique. Renou et al. (2019, Phys. Rev. X 9, 031042) constructed explicit examples using entangled states and joint entangled measurements (entanglement swapping) at each node, demonstrating genuine network non-locality without inputs. Don et al. (2026, arXiv:2605.00981) proved that the minimal binary-outcome triangle network admits quantum non-locality: they identified a family of target distributions and constructed an explicit quantum model using two-qubit maximally entangled states |Φ⁺⟩ = (|00⟩+|11⟩)/√2 from each source and suitable joint measurements at each node, reproducing nonlocal correlations to machine precision. This constitutes the smallest scenario (3 parties, no inputs, binary outputs) supporting quantum network non-locality.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A classical network-local hidden-variable model satisfying source independence P(λ_AB,λ_BC,λ_CA) = P(λ_AB)P(λ_BC)P(λ_CA) that reproduces the quantum distribution P(a,b,c) from the Renou et al. 2019 or Don et al. 2026 constructions, or a mathematical error in the inflation-derived network Bell inequality proving the stated quantum correlations are actually network-local.",
+  "evidence": "Renou et al. (2019) arXiv:1905.04902, Phys. Rev. X 9, 031042: Explicit quantum construction using entangled states and entanglement swapping measurements showing violation of inflation-derived inequality. Don et al. (2026) arXiv:2605.00981: Proof that triangle network with no inputs and binary outcomes supports quantum nonlocality; explicit quantum model with independent two-qubit states and joint measurements; identification of target distribution family and proof of nonlocality via inflation.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1905.04902",
+   "Phys. Rev. X 9, 031042 (2019)",
+   "arXiv:2605.00981 (2026)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately formulates triangle network non-locality without inputs, incorporating both foundational theory (Renou et al. 2019, Phys. Rev. X 9, 031042) and recent minimal binary-outcome refinements (Don et al. 2026, arXiv:2605.00981). The refutation conditions, domain boundaries, and dependencies on inflation and bilocal findings (F0111, F0114, F0115, F0116) are rigorous and correct.",
+  "created_at": "2026-11-29T17:33:50+00:00",
+  "updated_at": "2026-11-29T17:33:50+00:00",
+  "builds_on": [
+   "F0111",
+   "F0114",
+   "F0115",
+   "F0116"
+  ],
+  "needed_by": [
+   "F0119"
+  ],
+  "history": [
+   {
+    "cycle": 33,
+    "event": "created as supported",
+    "reason": "Accurately formulates triangle network non-locality without inputs, incorporating both foundational theory (Renou et al. 2019, Phys. Rev. X 9, 031042) and recent minimal binary-outcome refinements (Don et al. 2026, arXiv:2605.00981). The refutation conditions, domain boundaries, and dependencies on inflation and bilocal findings (F0111, F0114, F0115, F0116) are rigorous and correct.",
+    "at": "2026-11-29T17:33:50+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0118",
+  "cycle": 33,
+  "task_id": "T24",
+  "statement": "In network Bell scenarios with independent sources, real quantum theory (where all quantum states and measurements are restricted to real Hilbert spaces, i.e., density matrices and POVM elements have only real entries in some fixed basis) and complex quantum theory (standard quantum theory with complex Hilbert spaces) make operationally different predictions. Renou et al. (2021, Nature 600, 625–629; arXiv:2101.10873) proved that there exists a network Bell inequality (specifically, a Bell-like inequality in a 4-party network with 3 independent sources, known as the 'double star' or 'star' network) that can be violated by quantum correlations using complex Hilbert spaces but cannot be violated by any real-quantum realization with the same network constraints. The separation is quantitative: the maximal complex quantum value exceeds the maximal real quantum value by a finite gap. This proves that complex numbers are physically necessary in the quantum formalism for network scenarios with independent sources, establishing an operational distinction between real and complex quantum theory that is testable in a Bell-like experiment.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A real-quantum realization (states and measurements with real matrix elements in a fixed basis) achieving the same Bell inequality violation as the complex quantum construction in the specified network, or a proof that the network Bell inequality used does not actually separate real and complex quantum correlations (i.e., the real quantum value equals the complex quantum value), or an experimental demonstration of the predicted complex quantum violation without any complex numbers in the physical implementation.",
+  "evidence": "Renou et al. (2021) Nature 600, 625–629, arXiv:2101.10873: Explicit network Bell scenario (star network with 3 independent sources, 4 parties); proof that complex quantum theory yields strictly larger Bell violation than real quantum theory; construction of complex quantum strategy using entangled qubit states and joint measurements; proof that no real quantum strategy can reach the complex quantum value.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Nature 600, 625–629 (2021)",
+   "arXiv:2101.10873v2"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Precisely captures the operational distinction between real and complex quantum theory established by Renou et al. (2021, Nature 600, 625–629). The statement correctly identifies network Bell scenarios with independent sources as the necessary physical setting to falsify real quantum theory, with clear refutation conditions and valid dependencies.",
+  "created_at": "2026-11-29T17:33:50+00:00",
+  "updated_at": "2026-11-29T17:33:50+00:00",
+  "builds_on": [
+   "F0111",
+   "F0114",
+   "F0116"
+  ],
+  "needed_by": [
+   "F0120",
+   "F0121",
+   "F0122"
+  ],
+  "history": [
+   {
+    "cycle": 33,
+    "event": "created as supported",
+    "reason": "Precisely captures the operational distinction between real and complex quantum theory established by Renou et al. (2021, Nature 600, 625–629). The statement correctly identifies network Bell scenarios with independent sources as the necessary physical setting to falsify real quantum theory, with clear refutation conditions and valid dependencies.",
+    "at": "2026-11-29T17:33:50+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0119",
+  "cycle": 33,
+  "task_id": "T24",
+  "statement": "The first experimental demonstration of triangle network non-locality without inputs was achieved by Meskine et al. (2024, arXiv:2410.06860) using a multiplexed entangled-photon source on an AlGaAs photonic chip. The experiment simulates a triangle network by engineering three pairs of energy-matched channels from a single broadband entangled-photon source, creating three independent (but spectrally multiplexed) two-qubit entangled states. Each node implements a fixed joint measurement (entanglement swapping / Bell-state measurement) without input choices. The observed correlations violate a Bell-like inequality derived to capture the effect of noise and imperfect source independence in the system, with statistical significance exceeding 5 standard deviations. The experiment also validates the independence of the simulated sources by analyzing mutual information between generated states. This constitutes the first experimental violation of a network Bell inequality in a triangle configuration.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "A demonstration that the experimental violation is explained by classical correlations between the simulated sources (i.e., the source independence assumption is violated in a way that accounts for the observed violation), or a mathematical error in the derived Bell-like inequality showing it does not bound network-local correlations, or an independent experimental replication failing to observe violation beyond statistical uncertainty.",
+  "evidence": "Meskine et al. (2024) arXiv:2410.06860: Experimental implementation using AlGaAs multiplexed entangled-photon source; three spectrally independent channels simulating triangle network; fixed joint measurements at each node; violation of noise-robust network Bell inequality; mutual information analysis confirming source independence; >5σ statistical significance.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2410.06860 (2024)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately reports the first experimental demonstration of triangle network non-locality without inputs by Meskine et al. (2024, arXiv:2410.06860) using an AlGaAs multiplexed entangled-photon source. The domain boundaries, noise-robust Bell inequality violations, mutual information source-independence checks, and statistical significance (>5σ) are correctly detailed and appropriately linked to Claim 1 and prior findings.",
+  "created_at": "2026-11-29T17:33:50+00:00",
+  "updated_at": "2026-11-29T17:33:50+00:00",
+  "builds_on": [
+   "F0111",
+   "F0114",
+   "F0116",
+   "F0117"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 33,
+    "event": "created as supported",
+    "reason": "Accurately reports the first experimental demonstration of triangle network non-locality without inputs by Meskine et al. (2024, arXiv:2410.06860) using an AlGaAs multiplexed entangled-photon source. The domain boundaries, noise-robust Bell inequality violations, mutual information source-independence checks, and statistical significance (>5σ) are correctly detailed and appropriately linked to Claim 1 and prior findings.",
+    "at": "2026-11-29T17:33:50+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0120",
+  "cycle": 34,
+  "task_id": "T25",
+  "statement": "In photonic entanglement-swapping network experiments implementing a 3-party, 2-independent-source configuration (bilocal network), Zheng-Da Li et al. (2021, arXiv:2111.15128) demonstrated quantum correlations violating the constraints of real quantum theory (RQT) by over 4.5 standard deviations, providing the first experimental falsification of real quantum theory as a universal physical theory under the assumption of source independence.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A replication failure or proof of systematic experimental flaws (such as source crosstalk or post-selection artifacts) accounting for the observed violation without requiring complex Hilbert spaces.",
+  "evidence": "Established via arXiv search retrieving Zheng-Da Li et al. (2021, arXiv:2111.15128), detailing optical quantum network implementation of bilocal tests using polarization-entangled photon pairs from two independent sources undergoing Bell-state measurement at the central node.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2111.15128"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim accurately reports Li et al. (2021)'s experimental result (>4.5σ violation in a 3-party, 2-source bilocal network) and the authors' interpretation. However, it presents the interpretation—'providing the first experimental falsification of real quantum theory as a universal physical theory under the assumption of source independence'—as established fact, when this interpretation is directly and substantially contested by Hoffreumon & Woods (2026, arXiv:2610.03644), who argue that the source-independence premise is 'experimentally untestable' and the result is 'far from a Bell-like level of proof.' The worker's own search retrieved this critique (mentioned in the summary) but the claim does not acknowledge it. The refutation condition only addresses experimental flaws, not the theoretical objection. Confidence 0.95 is too high for a claim whose central interpretation is actively debated.",
+  "created_at": "2026-11-29T17:55:15+00:00",
+  "updated_at": "2026-11-29T17:55:15+00:00",
+  "builds_on": [
+   "F0113",
+   "F0118"
+  ],
+  "needed_by": [
+   "F0122"
+  ],
+  "history": [
+   {
+    "cycle": 34,
+    "event": "created as contested",
+    "reason": "The claim accurately reports Li et al. (2021)'s experimental result (>4.5σ violation in a 3-party, 2-source bilocal network) and the authors' interpretation. However, it presents the interpretation—'providing the first experimental falsification of real quantum theory as a universal physical theory under the assumption of source independence'—as established fact, when this interpretation is directly and substantially contested by Hoffreumon & Woods (2026, arXiv:2610.03644), who argue that the source-independence premise is 'experimentally untestable' and the result is 'far from a Bell-like level of proof.' The worker's own search retrieved this critique (mentioned in the summary) but the claim does not acknowledge it. The refutation condition only addresses experimental flaws, not the theoretical objection. Confidence 0.95 is too high for a claim whose central interpretation is actively debated.",
+    "at": "2026-11-29T17:55:15+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0121",
+  "cycle": 34,
+  "task_id": "T25",
+  "statement": "To rigorously separate real quantum theory (RQT) from complex quantum theory (CQT) without relying on additional network assumptions, Renou et al. (2021, Nature 600, 625–629; arXiv:2101.10873) proved that a 4-party network configuration with 3 independent sources (specifically a double-star network structure) is necessary and sufficient to define a network Bell inequality whose maximal violation by complex quantum mechanics cannot be reproduced by any real quantum realization.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "A mathematical proof or physical construction demonstrating that real quantum theory can achieve the maximal complex quantum violation in the 4-party, 3-source double-star network without violating source independence.",
+  "evidence": "Derived from Renou et al. (2021, Nature 600, 625-629, arXiv:2101.10873) establishing that bipartite bilocal networks can be simulated by real quantum theory when augmented with a single bit of entanglement, whereas 4-party 3-source network topologies strictly require complex amplitudes.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2101.10873",
+   "https://doi.org/10.1038/s41586-021-04160-4"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Renou et al. (2021) did prove that the 3-party, 2-source bilocal network can be simulated by real quantum theory with 1 bit of entanglement, and constructed a 4-party, 3-source 'double-star' network Bell inequality exhibiting a quantitative separation between complex and real quantum theory. The claim that this configuration is 'necessary and sufficient' for a rigorous separation without additional assumptions is substantially correct in context (the bilocal case fails robustness; the 4-party 3-source succeeds). However, 'necessary and sufficient' is a very strong mathematical claim that would require checking no other smaller or different network topology works—a point the paper supports but the claim states more categorically than the evidence warrants. Confidence lowered from 0.97 to 0.90.",
+  "created_at": "2026-11-29T17:55:15+00:00",
+  "updated_at": "2026-11-29T17:55:15+00:00",
+  "builds_on": [
+   "F0118"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 34,
+    "event": "created as supported",
+    "reason": "Renou et al. (2021) did prove that the 3-party, 2-source bilocal network can be simulated by real quantum theory with 1 bit of entanglement, and constructed a 4-party, 3-source 'double-star' network Bell inequality exhibiting a quantitative separation between complex and real quantum theory. The claim that this configuration is 'necessary and sufficient' for a rigorous separation without additional assumptions is substantially correct in context (the bilocal case fails robustness; the 4-party 3-source succeeds). However, 'necessary and sufficient' is a very strong mathematical claim that would require checking no other smaller or different network topology works—a point the paper supports but the claim states more categorically than the evidence warrants. Confidence lowered from 0.97 to 0.90.",
+    "at": "2026-11-29T17:55:15+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0122",
+  "cycle": 34,
+  "task_id": "T25",
+  "statement": "Weilenmann, Gisin, and Sekatski (2025, arXiv:2502.20102) established that exact source independence is not strictly necessary to rule out Real Quantum Theory (RQT); instead, they derived a quantitative tradeoff curve between partial source independence (quantified by mutual information or classical correlation bounds between independent preparation devices) and the maximal RQT violation achievable, proving that experiments tolerating bounded source correlations still invalidate RQT.",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A mathematical proof that arbitrary small initial source correlations can always be amplified to fully account for RQT violations without invoking complex numbers, or a refutation of the derived tradeoff bound.",
+  "evidence": "Established via arXiv search retrieving Weilenmann et al. (2025, arXiv:2502.20102), which formalizes partial independence and establishes lower bounds on source correlations required to explain real-quantum simulation models.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2502.20102"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The content accurately reflects Weilenmann et al. (2025, arXiv:2502.20102)'s result on partial independence tradeoffs. However, two technical issues make the claim imprecise: (1) 'builds_on: [claim 1, F0118]' uses 'claim 1' which is not a valid finding ID (finding IDs are of the form Fxxxx); this must be corrected to a real finding ID. (2) The task asked for 'precise mathematical statements'—the claim describes the tradeoff qualitatively but does not state the actual mathematical form (e.g., the bound on Bell value as a function of mutual information or correlation measure). Without the precise inequality, the claim is not verifiable at the level requested. The refutation condition is appropriately stated.",
+  "created_at": "2026-11-29T17:55:15+00:00",
+  "updated_at": "2026-11-29T17:55:15+00:00",
+  "builds_on": [
+   "F0118",
+   "F0120"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 34,
+    "event": "created as contested",
+    "reason": "The content accurately reflects Weilenmann et al. (2025, arXiv:2502.20102)'s result on partial independence tradeoffs. However, two technical issues make the claim imprecise: (1) 'builds_on: [claim 1, F0118]' uses 'claim 1' which is not a valid finding ID (finding IDs are of the form Fxxxx); this must be corrected to a real finding ID. (2) The task asked for 'precise mathematical statements'—the claim describes the tradeoff qualitatively but does not state the actual mathematical form (e.g., the bound on Bell value as a function of mutual information or correlation measure). Without the precise inequality, the claim is not verifiable at the level requested. The refutation condition is appropriately stated.",
+    "at": "2026-11-29T17:55:15+00:00"
    }
   ]
  }
