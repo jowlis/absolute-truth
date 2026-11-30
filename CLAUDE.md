@@ -75,8 +75,8 @@ Every session working on this codebase must follow these principles.
   agents can never change it.
 
 ## 8. Runs happen in the cloud
-- GitHub Actions run the truth team daily (08:30 UTC, 3 cycles) and the resource team
-  daily (15:30 UTC, 1 cycle). `config.toml` `[cloud] runs_in_cloud = true` makes local
+- GitHub Actions run the truth team daily (scheduled 03:43 UTC, waits for 08:05 UTC,
+  3 cycles) and the resource team right after it (1 cycle; backup schedule 14:37 UTC). `config.toml` `[cloud] runs_in_cloud = true` makes local
   real runs refuse, so there is only one history. Keys are GitHub Secrets.
 - Pause: a `STOP` file in the repository, or disable the workflows.
 

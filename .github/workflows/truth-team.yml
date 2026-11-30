@@ -5,7 +5,11 @@ name: Truth team
 
 on:
   schedule:
-    - cron: "30 8 * * *"      # 08:30 UTC = 10:30 in UTC+2, just after Gemini's free quota resets
+    # 03:43 UTC = 05:43 in UTC+2. GitHub starts scheduled runs late (6.5-10 hours in
+    # November 2026), so the run usually begins around 10:00-14:00 UTC: after Gemini's free
+    # quota resets (midnight Pacific = 08:00 UTC in winter, 07:00 in summer) and before
+    # the busy US daytime. An odd minute avoids the crowded start of the hour.
+    - cron: "43 3 * * *"
   workflow_dispatch:
     inputs:
       cycles:
@@ -25,7 +29,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 360        # the longest GitHub allows; room for the wait below
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +37,19 @@ jobs:
         id: kill
         run: |
           if [ -f STOP ]; then echo "STOP file present: no run today."; echo "stop=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Wait for Gemini's daily quota reset
+        # If GitHub ever starts the run early (before 08:05 UTC), wait so the run never
+        # uses the end of the previous day's free quota. Waiting costs nothing: Actions
+        # minutes are free for public repositories.
+        if: steps.kill.outputs.stop != 'true' && github.event_name == 'schedule'
+        run: |
+          now=$(date -u +%s)
+          reset=$(date -u -d "today 08:05" +%s)
+          if [ "$now" -lt "$reset" ]; then
+            echo "Waiting $(( (reset - now) / 60 )) minutes for the quota reset at 08:05 UTC."
+            sleep $(( reset - now ))
+          fi
 
       - name: Private folder
         if: steps.kill.outputs.stop != 'true'

@@ -61,8 +61,16 @@ losing anything. Last updated: 2026-11-27.
   owner; it publishes only updates that pass a truth-team accuracy check.
 - **Data was local** at first (owner's choice); it became public in the repository when the
   runs moved to the cloud, because everything in it was already on the website.
-- **Runs in the cloud** daily: truth team 08:30 UTC (3 cycles), resource team 15:30 UTC
-  (1 cycle). Gemini's free quota resets at midnight Pacific time (08:00 UTC in winter).
+- **Runs in the cloud** daily. Gemini's free quota resets at midnight Pacific time
+  (08:00 UTC in winter, 07:00 in summer; Gemini rate-limits page, checked 2026-11-30).
+  Changed 2026-11-30 because GitHub started scheduled runs 6.5-10 hours late (truth runs
+  scheduled 08:30 UTC began 17:00-18:45 UTC, in the US daytime when Gemini answered 503
+  "high demand" more often). Now: the truth team is scheduled at 03:43 UTC (odd minute,
+  off the busy top of the hour), so with that delay it usually begins around 10:00-14:00
+  UTC; if GitHub ever starts it before 08:05 UTC it waits, so it never uses the previous
+  day's quota. The resource team starts when the truth run ends (`workflow_run`), so
+  truth always comes first; a backup schedule at 14:37 UTC runs it only if no resource
+  run started in the last 20 hours (e.g. GitHub dropped the truth run).
 - **Website publishes everything the truth team does**, including full transcripts.
   Resource proposals are not published (they were briefly planned to be, then made private).
 - **Resource proposals are answered in `owner_notes.md`** (private repository), section
@@ -89,6 +97,9 @@ losing anything. Last updated: 2026-11-27.
 - Reviewers once accepted claims they had just criticised; the verdict rules now forbid it.
 - The agents spent cycles designing review rubrics the system already enforces; they are
   now told exactly how the system works.
+- GitHub's scheduled runs can start many hours late or be dropped, and moving the minute
+  does not change that much. Measure `created_at` in the Actions history before assuming
+  a run time; the workflows are built to tolerate the delay.
 - A test once approved the real core by accident; tests must never call the real
   `integrity.lock` (they use copies or stand-ins).
 

@@ -4,8 +4,14 @@
 name: Resource team
 
 on:
+  # Normally starts right after the truth team's run ends, so truth always comes first.
+  workflow_run:
+    workflows: ["Truth team"]
+    types: [completed]
+  # Backup in case GitHub drops the truth team's scheduled run: 14:37 UTC = 16:37 in UTC+2
+  # (it usually starts hours late). It skips itself if the resource team already ran.
   schedule:
-    - cron: "30 15 * * *"     # 15:30 UTC = 17:30 in UTC+2
+    - cron: "37 14 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -14,6 +20,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read               # to see whether the resource team already ran today
 
 env:
   PRIVATE_REPO: jowlis/absolute-truth-private
@@ -27,8 +34,20 @@ jobs:
 
       - name: Kill switch
         id: kill
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f STOP ]; then echo "STOP file present: no run today."; echo "stop=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -f STOP ]; then echo "STOP file present: no run today."; echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The backup schedule skips itself if another resource run started in the last 20 hours.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            since=$(date -u -d "20 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+            count=$(gh api "repos/${{ github.repository }}/actions/workflows/resource-team.yml/runs?created=>=$since&per_page=100" \
+              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+            if [ "$count" -gt 0 ]; then
+              echo "The resource team already ran in the last 20 hours: no backup run needed."
+              echo "stop=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
 
       - name: Private folder
         if: steps.kill.outputs.stop != 'true'
