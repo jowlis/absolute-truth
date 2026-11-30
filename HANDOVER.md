@@ -68,11 +68,16 @@ losing anything. Last updated: 2026-11-27.
 - **Resource proposals are answered in `owner_notes.md`** (private repository), section
   "Decisions on proposals", one line each: `- R0007: No - reason` (Yes / No / Later).
   The resource team sees each answer next to its proposal; `proposals.md` shows them too.
+  The owner prefers not to edit this file by hand (2026-11-30): a Claude session asks in
+  chat (YES / NO / LATER card), then writes the line and pushes it to the private repo.
   "Accepted" only means the team's own reviewer approved it; nothing builds a proposal
   automatically (constitution rule 10). Anything the owner says Yes to is built by a
   Claude session with the owner, through a pull request. First answers (2026-11-27):
   R0007 No (the publishing check already runs automatically), R0008 Yes to an RSS feed and
-  Later for a custom domain, R0009 Later (mostly phase 4). R0001-R0006 still unanswered.
+  Later for a custom domain, R0009 Later (mostly phase 4). 2026-11-30: R0002 Yes and
+  R0010 Yes (same thing: an About / How this project works page; not built yet, show the
+  owner a plan first; donation details wait for phase 4). R0001, R0003-R0006, R0011-R0014
+  still unanswered.
 - **No public update has been published yet** (as of 2026-11-27): every article so far
   failed the truth team's accuracy check for overstating findings. That is the check working.
 - **The owner prefers not to use PowerShell**: hence the dashboard and the cloud runs.
