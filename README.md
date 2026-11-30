@@ -55,8 +55,10 @@ python run.py --mock --team resource      # a dry-run resource cycle (after some
 
 ## Running in the cloud
 
-Real runs happen on GitHub Actions (`.github/workflows/`): the truth team every day at
-08:30 UTC (3 cycles), the resource team at 15:30 UTC (1 cycle). Results are committed back:
+Real runs happen on GitHub Actions (`.github/workflows/`): the truth team every day
+(3 cycles, scheduled 03:43 UTC, but GitHub starts it hours late, and it never starts before
+08:05 UTC, when Gemini's free quota has reset), then the resource team right after it
+(1 cycle; a backup schedule at 14:37 UTC covers days when GitHub drops the truth run). Results are committed back:
 public data and the website to this repository, private work to the private one. New
 proposals open an issue in the private repository, so GitHub emails you.
 
