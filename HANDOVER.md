@@ -84,8 +84,12 @@ losing anything. Last updated: 2026-11-27.
   R0007 No (the publishing check already runs automatically), R0008 Yes to an RSS feed and
   Later for a custom domain, R0009 Later (mostly phase 4). 2026-11-30: R0002 Yes and
   R0010 Yes (same thing: an About / How this project works page; not built yet, show the
-  owner a plan first; donation details wait for phase 4). R0001, R0003-R0006, R0011-R0014
-  still unanswered.
+  owner a plan first; donation details wait for phase 4). Also 2026-11-30: R0001 No
+  (replaced by R0006); R0003, R0004, R0005 Later (phases 4-5); R0006 Later until paid
+  models are compared with verified prices (a Claude session owes the owner that
+  comparison); R0011 Yes (sentence-by-sentence check of drafts); R0012 Later (after the
+  About page; texts overclaimed "machine-verified"); R0013 Later; R0014 Yes (one update per
+  cycle, limits section only from findings). All proposals up to R0014 are answered.
 - **No public update has been published yet** (as of 2026-11-27): every article so far
   failed the truth team's accuracy check for overstating findings. That is the check working.
 - **The owner prefers not to use PowerShell**: hence the dashboard and the cloud runs.
