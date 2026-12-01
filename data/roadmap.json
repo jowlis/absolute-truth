@@ -1,6 +1,6 @@
 {
-  "version": 31,
-  "cycle": 34,
+  "version": 34,
+  "cycle": 37,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -817,6 +817,52 @@
           "by": "Nemotron",
           "change": "proposed -> active",
           "reason": "chosen by the planner: M3 has systematically catalogued quantum correlations from bipartite (CHSH, Tsirelson) through NPA hierarchy, self-testing, bilocality, inflation technique, triangle networks, and the real vs complex distinction. The Renou et al. 2021 theoretical result (F0118) demands experimental operationalization. This task continues the natural progression from theoretical bounds to experimental viability, and the star network is the minimal configuration demonstrating the real-complex separation. The worker has arxiv_search tool access suitable for this literature search."
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Resolve contested findings F0120 and F0122 on real vs complex quantum theory tests",
+      "goal": "Formulate corrected, mathematically exact and epistemically balanced findings to supersede contested F0120 (incorporating the Hoffreumon & Woods 2026 critique on source independence testability) and F0122 (adding exact mathematical tradeoff formulas and correcting builds_on references).",
+      "why": "F0120 and F0122 are currently marked contested due to unacknowledged theoretical critiques (Hoffreumon & Woods 2026) and missing mathematical bounds/invalid builds_on references. Resolving them restores dependency soundness to the M3 real vs complex quantum theory catalogue.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 35,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "F0120 and F0122 are currently marked contested due to unacknowledged theoretical critiques (Hoffreumon & Woods 2026) and missing mathematical bounds/invalid builds_on references. Resolving them restores dependency soundness to the M3 real vs complex quantum theory catalogue."
+        },
+        {
+          "cycle": 35,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Cycle 34 reviewer correctly identified that F0120 and F0122 are contested because F0120 omits critical theoretical pushback (Hoffreumon & Woods 2026) and F0122 contains a malformed 'builds_on' reference and lacks explicit mathematical formulas. Resolving contested findings is essential to maintain knowledge base integrity before proceeding."
+        },
+        {
+          "cycle": 36,
+          "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Catalogue and verify quantum thermodynamic bounds: Quantum Landauer erasure, open-system quantum speed limits, and fluctuation relations",
+      "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) The quantum Landauer bound for finite-temperature reservoirs and quantum information erasure; (2) The Jarzynski equality and Crooks fluctuation theorem in quantum thermodynamics; (3) Open-system quantum speed limits (e.g., Deffner-Lutz, del Campo).",
+      "why": "Extends M3 physical information and thermodynamic bounds (T6, T15) into the quantum non-equilibrium and finite-temperature regime, establishing fundamental energetic constraints on quantum state transformations and computation.",
+      "status": "proposed",
+      "history": [
+        {
+          "cycle": 37,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Extends M3 physical information and thermodynamic bounds (T6, T15) into the quantum non-equilibrium and finite-temperature regime, establishing fundamental energetic constraints on quantum state transformations and computation."
         }
       ]
     }

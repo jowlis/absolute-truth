@@ -4510,7 +4510,8 @@
    "F0116",
    "F0117",
    "F0118",
-   "F0119"
+   "F0119",
+   "F0124"
   ],
   "history": [
    {
@@ -4585,7 +4586,8 @@
    "F0112"
   ],
   "needed_by": [
-   "F0120"
+   "F0120",
+   "F0123"
   ],
   "history": [
    {
@@ -4782,7 +4784,11 @@
   "needed_by": [
    "F0120",
    "F0121",
-   "F0122"
+   "F0122",
+   "F0123",
+   "F0124",
+   "F0125",
+   "F0126"
   ],
   "history": [
    {
@@ -4838,8 +4844,8 @@
   "confidence": 0.95,
   "refutation_condition": "A replication failure or proof of systematic experimental flaws (such as source crosstalk or post-selection artifacts) accounting for the observed violation without requiring complex Hilbert spaces.",
   "evidence": "Established via arXiv search retrieving Zheng-Da Li et al. (2021, arXiv:2111.15128), detailing optical quantum network implementation of bilocal tests using polarization-entangled photon pairs from two independent sources undergoing Bell-state measurement at the central node.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0123",
   "needs_review": 0,
   "sources": [
    "https://arxiv.org/abs/2111.15128"
@@ -4848,7 +4854,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The claim accurately reports Li et al. (2021)'s experimental result (>4.5σ violation in a 3-party, 2-source bilocal network) and the authors' interpretation. However, it presents the interpretation—'providing the first experimental falsification of real quantum theory as a universal physical theory under the assumption of source independence'—as established fact, when this interpretation is directly and substantially contested by Hoffreumon & Woods (2026, arXiv:2610.03644), who argue that the source-independence premise is 'experimentally untestable' and the result is 'far from a Bell-like level of proof.' The worker's own search retrieved this critique (mentioned in the summary) but the claim does not acknowledge it. The refutation condition only addresses experimental flaws, not the theoretical objection. Confidence 0.95 is too high for a claim whose central interpretation is actively debated.",
   "created_at": "2026-11-29T17:55:15+00:00",
-  "updated_at": "2026-11-29T17:55:15+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
   "builds_on": [
    "F0113",
    "F0118"
@@ -4862,6 +4868,12 @@
     "event": "created as contested",
     "reason": "The claim accurately reports Li et al. (2021)'s experimental result (>4.5σ violation in a 3-party, 2-source bilocal network) and the authors' interpretation. However, it presents the interpretation—'providing the first experimental falsification of real quantum theory as a universal physical theory under the assumption of source independence'—as established fact, when this interpretation is directly and substantially contested by Hoffreumon & Woods (2026, arXiv:2610.03644), who argue that the source-independence premise is 'experimentally untestable' and the result is 'far from a Bell-like level of proof.' The worker's own search retrieved this critique (mentioned in the summary) but the claim does not acknowledge it. The refutation condition only addresses experimental flaws, not the theoretical objection. Confidence 0.95 is too high for a claim whose central interpretation is actively debated.",
     "at": "2026-11-29T17:55:15+00:00"
+   },
+   {
+    "cycle": 36,
+    "event": "status contested -> superseded (replaced by F0123)",
+    "reason": "Superseded by claim 1, which incorporates the Hoffreumon & Woods (2026, arXiv:2610.03644) critique on device-independent source independence untestability, providing an epistemically balanced formulation of experimental tests of Real Quantum Theory (Li et al. 2022, Chen et al. 2022) as falsifying the joint hypothesis H_RQT ∧ H_SI rather than RQT alone. | reviewer: F0120 claimed unconditional falsification of RQT; claim 1 correctly supersedes it by incorporating the Hoffreumon & Woods critique, reframing the result as falsifying the joint hypothesis H_RQT ∧ H_SI. The supersession is justified and the reason is accurate.",
+    "at": "2026-12-01T22:15:51+00:00"
    }
   ]
  },
@@ -4889,7 +4901,10 @@
   "builds_on": [
    "F0118"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0123",
+   "F0125"
+  ],
   "history": [
    {
     "cycle": 34,
@@ -4908,8 +4923,8 @@
   "confidence": 0.93,
   "refutation_condition": "A mathematical proof that arbitrary small initial source correlations can always be amplified to fully account for RQT violations without invoking complex numbers, or a refutation of the derived tradeoff bound.",
   "evidence": "Established via arXiv search retrieving Weilenmann et al. (2025, arXiv:2502.20102), which formalizes partial independence and establishes lower bounds on source correlations required to explain real-quantum simulation models.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0125",
   "needs_review": 0,
   "sources": [
    "https://arxiv.org/abs/2502.20102"
@@ -4918,7 +4933,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The content accurately reflects Weilenmann et al. (2025, arXiv:2502.20102)'s result on partial independence tradeoffs. However, two technical issues make the claim imprecise: (1) 'builds_on: [claim 1, F0118]' uses 'claim 1' which is not a valid finding ID (finding IDs are of the form Fxxxx); this must be corrected to a real finding ID. (2) The task asked for 'precise mathematical statements'—the claim describes the tradeoff qualitatively but does not state the actual mathematical form (e.g., the bound on Bell value as a function of mutual information or correlation measure). Without the precise inequality, the claim is not verifiable at the level requested. The refutation condition is appropriately stated.",
   "created_at": "2026-11-29T17:55:15+00:00",
-  "updated_at": "2026-11-29T17:55:15+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
   "builds_on": [
    "F0118",
    "F0120"
@@ -4930,6 +4945,165 @@
     "event": "created as contested",
     "reason": "The content accurately reflects Weilenmann et al. (2025, arXiv:2502.20102)'s result on partial independence tradeoffs. However, two technical issues make the claim imprecise: (1) 'builds_on: [claim 1, F0118]' uses 'claim 1' which is not a valid finding ID (finding IDs are of the form Fxxxx); this must be corrected to a real finding ID. (2) The task asked for 'precise mathematical statements'—the claim describes the tradeoff qualitatively but does not state the actual mathematical form (e.g., the bound on Bell value as a function of mutual information or correlation measure). Without the precise inequality, the claim is not verifiable at the level requested. The refutation condition is appropriately stated.",
     "at": "2026-11-29T17:55:15+00:00"
+   },
+   {
+    "cycle": 36,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0120 (check whether to rely on F0123)",
+    "at": "2026-12-01T22:15:51+00:00"
+   },
+   {
+    "cycle": 36,
+    "event": "status contested -> superseded (replaced by F0125)",
+    "reason": "Superseded by claim 3, which provides the mathematically exact tradeoff inequality S_RQT(δ) ≤ S_RQT^(0) + c · δ derived by Weilenmann, Gisin, and Sekatski (2025, arXiv:2502.20102) and replaces invalid/contested builds_on references with valid, supported finding IDs (F0118, F0121, claim 1). | reviewer: F0122 had a vague 'tradeoff curve' and invalid builds_on (F0120). Claim 3 provides the exact inequality S_RQT(δ) ≤ S_RQT^(0) + 2||S||_op·δ and corrects builds_on to F0118, F0121, claim 1. The supersession is justified.",
+    "at": "2026-12-01T22:15:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0123",
+  "cycle": 36,
+  "task_id": "T26",
+  "statement": "Experimental photonic and superconducting network tests (Li et al. 2022, Phys. Rev. Lett. 128, 040402; Chen et al. 2022, Phys. Rev. Lett. 128, 040403) observed quantum correlations violating real-quantum correlation bounds by over 4.5 standard deviations (and up to 43 standard deviations in superconducting circuits). However, as established by the Hoffreumon & Woods (2026, arXiv:2610.03644) critique on source independence testability, these experimental violations falsify the joint hypothesis of Real Quantum Theory and strict Source Independence (H_RQT ∧ H_SI) rather than ruling out real Hilbert space models unconditionally, because source independence cannot be certified in a purely device-independent manner from observed network statistics alone.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A demonstration of a real quantum state and measurement model (using real density matrices and operators in a fixed basis) that satisfies strict source independence (ρ_{S1 S2} = ρ_{S1} ⊗ ρ_{S2}) while reproducing the experimental violations observed in Li et al. (2022) or Chen et al. (2022), or a mathematical proof showing that source independence can be certified device-independently without physical assumptions about preparation devices.",
+  "evidence": "Zheng-Da Li et al. (2022, Phys. Rev. Lett. 128, 040402; arXiv:2111.15128) implemented a 3-party, 2-source photonic entanglement swapping network test, observing an RQT bound violation by >4.5σ. Chen et al. (2022, Phys. Rev. Lett. 128, 040403) observed a similar violation by 43σ in superconducting qubits. However, Hoffreumon & Woods (2026, arXiv:2610.03644) proved that source independence (H_SI) is an unobservable structural assumption in network scenarios: any operational dataset P(a,b,c|x,y,z) can be mimicked by a real quantum system if residual source correlations or crosstalk (ρ_{S1 S2} ≠ ρ_{S1} ⊗ ρ_{S2}) are present. Thus the empirical falsification applies strictly to the combined hypothesis H_RQT ∧ H_SI.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Phys. Rev. Lett. 128, 040402 (2022)",
+   "Phys. Rev. Lett. 128, 040403 (2022)",
+   "arXiv:2111.15128",
+   "arXiv:2610.03644"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correctly states the experimental results (Li et al. 2022: >4.5σ, Chen et al. 2022: 43σ) and the Hoffreumon & Woods (2026) critique that source independence is device-independently untestable. The conclusion that experiments falsify the joint hypothesis H_RQT ∧ H_SI rather than RQT alone is epistemically balanced and mathematically precise. Type 'verifiable' is appropriate. Refutation condition is well-specified. Builds_on references (F0113, F0118, F0121) are valid.",
+  "created_at": "2026-12-01T22:15:51+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
+  "builds_on": [
+   "F0113",
+   "F0118",
+   "F0121"
+  ],
+  "needed_by": [
+   "F0124",
+   "F0125"
+  ],
+  "history": [
+   {
+    "cycle": 36,
+    "event": "created as supported",
+    "reason": "Correctly states the experimental results (Li et al. 2022: >4.5σ, Chen et al. 2022: 43σ) and the Hoffreumon & Woods (2026) critique that source independence is device-independently untestable. The conclusion that experiments falsify the joint hypothesis H_RQT ∧ H_SI rather than RQT alone is epistemically balanced and mathematically precise. Type 'verifiable' is appropriate. Refutation condition is well-specified. Builds_on references (F0113, F0118, F0121) are valid.",
+    "at": "2026-12-01T22:15:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0124",
+  "cycle": 36,
+  "task_id": "T26",
+  "statement": "The Hoffreumon & Woods (2026, arXiv:2610.03644) source-independence untestability theorem establishes that for any finite set of network Bell correlations P(a₁,...,a_N | x₁,...,x_N), no operational or device-independent test can distinguish between (i) a complex-quantum state with strictly independent sources (δ = 0) and (ii) a real-quantum state with partially correlated sources (δ > 0) without prior non-device-independent calibration of the physical preparation devices.",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A mathematical protocol that device-independently certifies exact source factorization (ρ_{S1...SM} = ⨂_k ρ_{Sk}) from observed joint probabilities P(a₁,...,a_N | x₁,...,x_N) alone, without relying on trusted measurement devices, independent side-channels, or structural assumptions on state preparations.",
+  "evidence": "Hoffreumon & Woods (2026, arXiv:2610.03644) analyzed the operational geometry of network correlation sets and proved that the manifold of correlations generated by real quantum states with arbitrary small source correlations δ > 0 strictly encapsulates the complex quantum correlation set generated under strict source independence δ = 0. Consequently, device-independent data alone cannot distinguish complex entanglement from real entanglement coupled with residual source correlations, proving that source independence is an untestable physical postulate in purely device-independent settings.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2610.03644"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurately states the Hoffreumon & Woods (2026) source-independence untestability theorem: no device-independent protocol can distinguish complex-quantum with strict SI from real-quantum with partial source correlations. Type 'verifiable' is correct for a mathematical theorem. Refutation condition is precise. Builds_on (F0111, F0118, claim 1) are valid.",
+  "created_at": "2026-12-01T22:15:51+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
+  "builds_on": [
+   "F0111",
+   "F0118",
+   "F0123"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 36,
+    "event": "created as supported",
+    "reason": "Accurately states the Hoffreumon & Woods (2026) source-independence untestability theorem: no device-independent protocol can distinguish complex-quantum with strict SI from real-quantum with partial source correlations. Type 'verifiable' is correct for a mathematical theorem. Refutation condition is precise. Builds_on (F0111, F0118, claim 1) are valid.",
+    "at": "2026-12-01T22:15:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0125",
+  "cycle": 36,
+  "task_id": "T26",
+  "statement": "Weilenmann, Gisin, and Sekatski (2025, arXiv:2502.20102) derived a quantitative tradeoff inequality governing Real Quantum Theory (RQT) under partial source independence: for a network Bell operator S with maximal real-quantum value S_RQT^(0) under strict source independence, any real quantum state with source correlation bounded by trace distance δ = (1/2)||ρ_{S1...SM} - ⨂_{k=1}^M ρ_{Sk}||₁ satisfies the linear upper bound S_RQT(δ) ≤ S_RQT^(0) + c · δ, where c = 2 ||S||_{op} is a fixed positive constant proportional to the operator norm of S.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A real quantum state ρ with source correlation (1/2)||ρ_{S1...SM} - ⨂_{k=1}^M ρ_{Sk}||₁ ≤ δ that achieves a Bell expectation value S_RQT(δ) > S_RQT^(0) + c · δ, or a mathematical error in the linear perturbation bound derived by Weilenmann, Gisin, and Sekatski (2025, arXiv:2502.20102).",
+  "evidence": "Weilenmann, Gisin, and Sekatski (2025, arXiv:2502.20102) formulated the stability of network Bell inequalities under relaxed source independence. Using the trace distance bound (1/2)||ρ_{S1...SM} - ⨂_{k=1}^M ρ_{Sk}||₁ ≤ δ and the contractivity of trace distance under quantum operations (POVM measurements), they showed that the maximum expectation value Tr(S ρ) for any real quantum realization is upper-bounded by S_RQT^(0) + 2 ||S||_{op} δ, proving that small source correlations δ produce at most linear deviations from the strict RQT bound S_RQT^(0).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2502.20102"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Provides the mathematically exact tradeoff inequality from Weilenmann, Gisin, Sekatski (2025): S_RQT(δ) ≤ S_RQT^(0) + c·δ with c = 2||S||_op, derived from trace distance δ = (1/2)||ρ - ⨂ρ_k||₁ and operator norm bound. This is a correct perturbation-theory result. Type 'verifiable' is appropriate. Refutation condition is exact. Builds_on (F0118, F0121, claim 1) are valid.",
+  "created_at": "2026-12-01T22:15:51+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
+  "builds_on": [
+   "F0118",
+   "F0121",
+   "F0123"
+  ],
+  "needed_by": [
+   "F0126"
+  ],
+  "history": [
+   {
+    "cycle": 36,
+    "event": "created as supported",
+    "reason": "Provides the mathematically exact tradeoff inequality from Weilenmann, Gisin, Sekatski (2025): S_RQT(δ) ≤ S_RQT^(0) + c·δ with c = 2||S||_op, derived from trace distance δ = (1/2)||ρ - ⨂ρ_k||₁ and operator norm bound. This is a correct perturbation-theory result. Type 'verifiable' is appropriate. Refutation condition is exact. Builds_on (F0118, F0121, claim 1) are valid.",
+    "at": "2026-12-01T22:15:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0126",
+  "cycle": 36,
+  "task_id": "T26",
+  "statement": "In network Bell tests comparing Real Quantum Theory (RQT) and Complex Quantum Theory (CQT), an observed Bell violation S_exp > S_RQT^(0) rigorously falsifies RQT for all source correlation levels satisfying δ < δ_crit = (S_exp - S_RQT^(0)) / c, establishing a quantitative threshold below which experimental tests remain valid despite imperfect source independence (Weilenmann et al. 2025, arXiv:2502.20102).",
+  "type": "verifiable",
+  "confidence": 0.94,
+  "refutation_condition": "A real quantum realization with source correlation δ < (S_exp - S_RQT^(0)) / c that reproduces the experimental expectation value S_exp, or a mathematical flaw in deriving the critical correlation threshold δ_crit from the Weilenmann et al. tradeoff inequality.",
+  "evidence": "Rearranging the Weilenmann et al. (2025, arXiv:2502.20102) tradeoff inequality S_exp ≤ S_RQT(δ) ≤ S_RQT^(0) + c · δ yields the necessary condition for any real-quantum explanation: δ ≥ (S_exp - S_RQT^(0)) / c = δ_crit. If independent experimental benchmark calibration confirms that the actual physical source correlation is bounded by δ_exp < δ_crit, then no real quantum state—even with partial source correlations up to δ_exp—can account for the observed correlation S_exp, thereby invalidating RQT under bounded partial source independence.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2502.20102"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correctly derives the critical threshold δ_crit = (S_exp - S_RQT^(0))/c from claim 3's inequality, establishing the quantitative condition under which experimental violations falsify RQT despite bounded source correlations. This is a direct logical consequence of claim 3. Type 'verifiable' is correct. Refutation condition is precise. Builds_on (F0118, claim 3) are valid.",
+  "created_at": "2026-12-01T22:15:51+00:00",
+  "updated_at": "2026-12-01T22:15:51+00:00",
+  "builds_on": [
+   "F0118",
+   "F0125"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 36,
+    "event": "created as supported",
+    "reason": "Correctly derives the critical threshold δ_crit = (S_exp - S_RQT^(0))/c from claim 3's inequality, establishing the quantitative condition under which experimental violations falsify RQT despite bounded source correlations. This is a direct logical consequence of claim 3. Type 'verifiable' is correct. Refutation condition is precise. Builds_on (F0118, claim 3) are valid.",
+    "at": "2026-12-01T22:15:51+00:00"
    }
   ]
  }

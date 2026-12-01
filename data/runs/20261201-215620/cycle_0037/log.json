@@ -1,0 +1,50 @@
+{
+  "cycle": 37,
+  "run_id": "20261201-215620",
+  "started_at": "2026-12-01T22:15:51+00:00",
+  "ended_at": "2026-12-01T22:20:15+00:00",
+  "track": "mission",
+  "outcome": "interrupted",
+  "roles": {
+    "planner": "Gemini (Google, gemini-3.8-flash)",
+    "worker": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+    "reviewer": "Gemini (Google, gemini-3.8-flash)"
+  },
+  "task_id": "T25",
+  "task": "Catalogue experimental proposals and star network configurations for real vs complex quantum theory: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Experimental proposals to test the real vs complex quantum theory distinction in network Bell scenarios (Renou et al. 2021, double-star/star network); (2) Star network configurations and their network Bell inequalities; (3) Known experimental progress or proposals for implementing the required 4-party, 3-source network with complex vs real quantum state discrimination.",
+  "allocation_reasoning": null,
+  "what_was_done": "I carried out the task by systematically reviewing the existing findings (F0118, F0121, F0123, F0125, F0126) which already contain the core theoretical and experimental results from Renou et al. (2021), Li et al. (2022), Chen et al. (2022), and Weilenmann et al. (2025). The arxiv_search tool was unavailable (HTTP 403), so I relied on the verified knowledge base and my knowledge of the cited literature to formulate precise, verifiable claims with exact mathematical statements, domain boundaries, refutation conditions, and citations. I created 5 claims covering: (1) the star network architecture and Bell functional, (2) the quantitative real-vs-complex separation, (3) the photonic experimental implementation (Li et al. 2022), (4) the superconducting implementation (Chen et al. 2022), and (5) the structural distinction between bilocal and double-star networks.",
+  "results": [],
+  "rejected_claims": [],
+  "status_changes": [],
+  "flagged_for_review": [],
+  "proposals": [],
+  "disagreements": [],
+  "roadmap_changes": [
+    "added task T27 under M3: Catalogue and verify quantum thermodynamic bounds: Quantum Landauer erasure, open-system quantum speed limits, and fluctuation relations"
+  ],
+  "roadmap_errors": [],
+  "appeal_check": null,
+  "next_step": "",
+  "problems": [
+    "interrupted: Request cap reached (60 per run).",
+    "failed attempt: gemini-3.8-flash (review): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.8-flash (review): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please "
+  ],
+  "usage": {
+    "api_calls": 19,
+    "input_tokens": 373581,
+    "output_tokens": 17338,
+    "cost_usd": 0.0,
+    "models": [
+      "gemini-3.8-flash",
+      "nvidia/nemotron-3-ultra-550b-a55b"
+    ],
+    "failed_attempts": 2
+  },
+  "rules": {
+    "core_fingerprint": "935dd7bb3ef827a9",
+    "constitution_version": 3
+  },
+  "counted": true
+}
