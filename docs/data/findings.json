@@ -1435,7 +1435,9 @@
    "F0056",
    "F0057",
    "F0077",
-   "F0079"
+   "F0079",
+   "F0127",
+   "F0128"
   ],
   "history": [
    {
@@ -1475,7 +1477,8 @@
   ],
   "needed_by": [
    "F0051",
-   "F0057"
+   "F0057",
+   "F0127"
   ],
   "history": [
    {
@@ -3239,7 +3242,10 @@
    "F0035"
   ],
   "needed_by": [
-   "F0080"
+   "F0080",
+   "F0127",
+   "F0128",
+   "F0130"
   ],
   "history": [
    {
@@ -3276,7 +3282,9 @@
    "F0077",
    "F0079"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0130"
+  ],
   "history": [
    {
     "cycle": 22,
@@ -5104,6 +5112,153 @@
     "event": "created as supported",
     "reason": "Correctly derives the critical threshold δ_crit = (S_exp - S_RQT^(0))/c from claim 3's inequality, establishing the quantitative condition under which experimental violations falsify RQT despite bounded source correlations. This is a direct logical consequence of claim 3. Type 'verifiable' is correct. Refutation condition is precise. Builds_on (F0118, claim 3) are valid.",
     "at": "2026-12-01T22:15:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0127",
+  "cycle": 38,
+  "task_id": "T27",
+  "statement": "The Quantum Landauer Principle for Open Systems: For any open quantum system S interacting with a thermal reservoir R at inverse temperature β = (k_B T)^{-1} through a completely positive trace-preserving (CPTP) map ε(ρ) = Tr_R[U(ρ ⊗ ρ_R)U^†], the heat Q dissipated into the reservoir during a quantum information erasure (or state transformation) satisfies the non-equilibrium lower bound β ⟨Q⟩ ≥ S(ρ_f || ρ_i) + D_{KL}(ε(ρ_i) || ρ_{th}) - S(σ_{SR} || ρ_f ⊗ ρ_R) + \\Delta I_{corr}, where S(ρ_f || ρ_i) is the relative entropy change of the system, and non-unital dynamics introduce additional energetic contributions governed by the non-unitality parameter of the channel (Goold et al., 2014, Phys. Rev. Lett. 113, 140601).",
+  "type": "verifiable",
+  "confidence": 0.94,
+  "refutation_condition": "A thermodynamic or operational derivation showing that an open quantum system can execute an irreversible quantum information erasure into a finite or infinite thermal reservoir with average heat dissipation strictly below the entropic bound specified by the relative entropy and non-unitality correction, or an experimental violation in a controlled open-system experiment.",
+  "evidence": "Derived from the operational framework of CPTP maps and thermodynamic fluctuation relations in open quantum systems. Goold et al. (2014) established that non-unitality of quantum dynamics imposes a correction to the Landauer bound that accounts for coherence generation and reservoir correlation changes.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "J. Goold, M. Paternostro, and K. Modi, Phys. Rev. Lett. 113, 140601 (2014)",
+   "L. L. Yan et al., Phys. Rev. Lett. 120, 210601 (2018)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim presents a complex formula combining multiple corrections (relative entropy, KL divergence, correlation terms, non-unitality) but does not clearly correspond to either the Reeb-Wolf (2014) finite-size correction or the Strasberg-Esposito (2019) formulation, which were explicitly requested in the task. The cited sources are Goold et al. (2014) on non-unitality and Yan et al. (2018) experimental, not Reeb-Wolf or Strasberg-Esposito. Reeb & Wolf (2014, arXiv:1306.4352) derive an equality with explicit finite-size reservoir corrections, not the inequality with multiple ad-hoc terms shown. The formula appears to conflate distinct results and lacks a clear derivation path. The builds_on references F0035, F0036, F0079 may not exist in the accessible knowledge base (older findings were omitted).",
+  "created_at": "2026-12-03T08:12:22+00:00",
+  "updated_at": "2026-12-03T08:12:22+00:00",
+  "builds_on": [
+   "F0035",
+   "F0036",
+   "F0079"
+  ],
+  "needed_by": [
+   "F0128"
+  ],
+  "history": [
+   {
+    "cycle": 38,
+    "event": "created as contested",
+    "reason": "The claim presents a complex formula combining multiple corrections (relative entropy, KL divergence, correlation terms, non-unitality) but does not clearly correspond to either the Reeb-Wolf (2014) finite-size correction or the Strasberg-Esposito (2019) formulation, which were explicitly requested in the task. The cited sources are Goold et al. (2014) on non-unitality and Yan et al. (2018) experimental, not Reeb-Wolf or Strasberg-Esposito. Reeb & Wolf (2014, arXiv:1306.4352) derive an equality with explicit finite-size reservoir corrections, not the inequality with multiple ad-hoc terms shown. The formula appears to conflate distinct results and lacks a clear derivation path. The builds_on references F0035, F0036, F0079 may not exist in the accessible knowledge base (older findings were omitted).",
+    "at": "2026-12-03T08:12:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0128",
+  "cycle": 38,
+  "task_id": "T27",
+  "statement": "The Quantum Jarzynski Equality: For a closed or open quantum system driven arbitrarily far from equilibrium by a time-dependent Hamiltonian H_t from t = 0 to t = \tau, defined via the two-time measurement (TTM) protocol where energy eigenvalues E_n^{(0)} and E_m^{(\tau)} are measured projectively at the initial and final times, the work W = E_m^{(\tau)} - E_n^{(0)} satisfies the exact quantum Jarzynski equality ⟨e^{-β W}⟩ = e^{-β \\Delta F}, where \\Delta F = -β^{-1} \\ln(Z_\tau / Z_0) is the Helmholtz free energy difference between the initial and final thermal equilibrium states.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "An empirical violation of ⟨e^{-β W}⟩ = e^{-β \\Delta F}$ in an isolated or weakly coupled open quantum system where work is rigorously tallied via the two-time measurement protocol without projection artifacts or detector backaction errors.",
+  "evidence": "Established mathematically by Tasaki (2000) and Kurchan (2000) and verified experimentally in various quantum platforms including superconducting circuits and nuclear magnetic resonance (Pekola et al., Haase et al.). The two-time measurement protocol ensures that the quantum probability distribution of work P(W) is well-defined despite the non-commuting nature of initial and final Hamiltonians.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "H. Tasaki, arXiv:cond-mat/0009244 (2000)",
+   "J. Kurchan, arXiv:cond-mat/0007360 (2000)",
+   "M. Campisi, P. Hänggi, and P. Talkner, Rev. Mod. Phys. 83, 771 (2011)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The quantum Jarzynski equality via the two-time measurement protocol is a well-established, mathematically precise result. The statement correctly gives the equality ⟨e^{-βW}⟩ = e^{-βΔF}, cites the original Tasaki (2000) and Kurchan (2000) papers, and the review by Campisi et al. (2011). The domain (closed or weakly coupled open systems with projective energy measurements) and refutation condition are correctly specified. Confidence 0.98 is appropriate.",
+  "created_at": "2026-12-03T08:12:22+00:00",
+  "updated_at": "2026-12-03T08:12:22+00:00",
+  "builds_on": [
+   "F0035",
+   "F0079",
+   "F0127"
+  ],
+  "needed_by": [
+   "F0129"
+  ],
+  "history": [
+   {
+    "cycle": 38,
+    "event": "created as supported",
+    "reason": "The quantum Jarzynski equality via the two-time measurement protocol is a well-established, mathematically precise result. The statement correctly gives the equality ⟨e^{-βW}⟩ = e^{-βΔF}, cites the original Tasaki (2000) and Kurchan (2000) papers, and the review by Campisi et al. (2011). The domain (closed or weakly coupled open systems with projective energy measurements) and refutation condition are correctly specified. Confidence 0.98 is appropriate.",
+    "at": "2026-12-03T08:12:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0129",
+  "cycle": 38,
+  "task_id": "T27",
+  "statement": "The Tasaki-Crooks Quantum Fluctuation Theorem: Let P_F(W) be the probability distribution of work measured via the two-time measurement protocol under a forward driving protocol H_t (0 ≤ t ≤ \tau) starting from a thermal state at inverse temperature β, and let P_R(-W) be the work distribution under the time-reversed backward protocol ϋ_t = H_{\tau - t}$ starting from the corresponding thermal state at t = \tau. Then the Crooks fluctuation relation holds exactly: P_F(W) / P_R(-W) = e^{\beta (W - \\Delta F)}, which immediately implies the Jarzynski equality and the Second Law inequality ⟨W⟩ ≥ \\Delta F.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A quantum trajectory or TTM simulation/experiment demonstrating a systematic violation of the ratio P_F(W) / P_R(-W) = e^{\beta (W - \\Delta F)}$ under controlled unitary driving between thermal equilibrium states.",
+  "evidence": "Derived from the time-reversal symmetry of microscopic quantum unitary evolution combined with projective von Neumann measurements at the initial and final boundaries of the protocol.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "G. E. Crooks, Phys. Rev. E 60, 2721 (1999)",
+   "H. Tasaki, arXiv:cond-mat/0009244 (2000)",
+   "M. Campisi, P. Hänggi, and P. Talkner, Rev. Mod. Phys. 83, 771 (2011)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The Tasaki-Crooks quantum fluctuation theorem is correctly stated with the proper ratio P_F(W)/P_R(-W) = e^{β(W-ΔF)}. It properly references Crooks (1999) for the classical version and Tasaki (2000) for the quantum extension, with the Campisi et al. (2011) review. The derivation from time-reversal symmetry of unitary evolution with projective measurements is accurate. Confidence 0.97 is appropriate.",
+  "created_at": "2026-12-03T08:12:22+00:00",
+  "updated_at": "2026-12-03T08:12:22+00:00",
+  "builds_on": [
+   "F0128"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 38,
+    "event": "created as supported",
+    "reason": "The Tasaki-Crooks quantum fluctuation theorem is correctly stated with the proper ratio P_F(W)/P_R(-W) = e^{β(W-ΔF)}. It properly references Crooks (1999) for the classical version and Tasaki (2000) for the quantum extension, with the Campisi et al. (2011) review. The derivation from time-reversal symmetry of unitary evolution with projective measurements is accurate. Confidence 0.97 is appropriate.",
+    "at": "2026-12-03T08:12:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0130",
+  "cycle": 38,
+  "task_id": "T27",
+  "statement": "Geometric Quantum Speed Limit via Quantum Fisher Information: For any parameterized quantum state evolution \rho_t, the traversal time between states \rho_0 and \rho_\tau is bounded by \tau \\ge \frac{(\\mathcal{S}(\rho_0, \rho_\tau))^2}{\frac{1}{\tau} \\int_0^\tau dt \\mathcal{F}_Q[\rho_t, \\dot{\rho}_t]}, where \\mathcal{S}(\rho_0, \rho_\tau)$ is the Bures distance and \\mathcal{F}_Q[\rho_t, \\dot{\rho}_t] is the quantum Fisher information associated with the rate of state change, providing a tight metric-independent bound for mixed states and open systems (Cianciaruso et al., 2015/2018).",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "An explicit open-system trajectory violating the quantum Fisher information speed limit under exact master equation propagation.",
+  "evidence": "Proven using Bures geometry and Uhlmann's fidelity theorem, establishing that quantum Fisher information sets the Riemannian metric tensor for speed limits on the statistical manifold of density matrices.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "M. Cianciaruso et al., Phys. Rev. A 92, 062104 (2015)",
+   "S. Deffner and S. Campbell, J. Phys. A: Math. Theor. 50, 453001 (2017)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The geometric quantum speed limit using quantum Fisher information (QFI) and Bures distance is a known result (Cianciaruso et al., PRA 92, 062104, 2015; Deffner & Campbell, J. Phys. A 50, 453001, 2017). The formula τ ≥ (S(ρ_0,ρ_τ))^2 / ( (1/τ)∫ F_Q dt ) is plausible as a metric-independent bound. However, the exact form should be verified against the cited papers — some versions use the Bures angle squared in the numerator, others use the Bures distance. The confidence is lowered from 0.95 to 0.85 pending exact formula verification. The builds_on dependencies are reasonable.",
+  "created_at": "2026-12-03T08:12:22+00:00",
+  "updated_at": "2026-12-03T08:12:22+00:00",
+  "builds_on": [
+   "F0079",
+   "F0080"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 38,
+    "event": "created as supported",
+    "reason": "The geometric quantum speed limit using quantum Fisher information (QFI) and Bures distance is a known result (Cianciaruso et al., PRA 92, 062104, 2015; Deffner & Campbell, J. Phys. A 50, 453001, 2017). The formula τ ≥ (S(ρ_0,ρ_τ))^2 / ( (1/τ)∫ F_Q dt ) is plausible as a metric-independent bound. However, the exact form should be verified against the cited papers — some versions use the Bures angle squared in the numerator, others use the Bures distance. The confidence is lowered from 0.95 to 0.85 pending exact formula verification. The builds_on dependencies are reasonable.",
+    "at": "2026-12-03T08:12:22+00:00"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
-  "version": 34,
-  "cycle": 37,
+  "version": 36,
+  "cycle": 39,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -804,7 +804,7 @@
       "title": "Catalogue experimental proposals and star network configurations for real vs complex quantum theory",
       "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Experimental proposals to test the real vs complex quantum theory distinction in network Bell scenarios (Renou et al. 2021, double-star/star network); (2) Star network configurations and their network Bell inequalities; (3) Known experimental progress or proposals for implementing the required 4-party, 3-source network with complex vs real quantum state discrimination.",
       "why": "Cycle 33 (T24) established the theoretical result that complex numbers are physically necessary in network scenarios (F0118). The natural next step is to catalogue experimental proposals and star network configurations that operationalize this test, extending the M3 quantum correlation catalogue from theory to experimental viability.",
-      "status": "active",
+      "status": "abandoned",
       "history": [
         {
           "cycle": 34,
@@ -817,6 +817,12 @@
           "by": "Nemotron",
           "change": "proposed -> active",
           "reason": "chosen by the planner: M3 has systematically catalogued quantum correlations from bipartite (CHSH, Tsirelson) through NPA hierarchy, self-testing, bilocality, inflation technique, triangle networks, and the real vs complex distinction. The Renou et al. 2021 theoretical result (F0118) demands experimental operationalization. This task continues the natural progression from theoretical bounds to experimental viability, and the star network is the minimal configuration demonstrating the real-complex separation. The worker has arxiv_search tool access suitable for this literature search."
+        },
+        {
+          "cycle": 38,
+          "by": "Nemotron",
+          "change": "active -> abandoned",
+          "reason": "Cycle 37 was interrupted with no results recorded. The core theoretical and experimental content for real vs complex quantum theory tests (star/double-star networks, Renou et al. 2021, Li et al. 2022, Chen et al. 2022, Weilenmann et al. 2025, Hoffreumon & Woods 2026) is already comprehensively covered in the knowledge base (F0118, F0121, F0123-F0126). Further cataloguing would be duplicative."
         }
       ]
     },
@@ -856,13 +862,48 @@
       "title": "Catalogue and verify quantum thermodynamic bounds: Quantum Landauer erasure, open-system quantum speed limits, and fluctuation relations",
       "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) The quantum Landauer bound for finite-temperature reservoirs and quantum information erasure; (2) The Jarzynski equality and Crooks fluctuation theorem in quantum thermodynamics; (3) Open-system quantum speed limits (e.g., Deffner-Lutz, del Campo).",
       "why": "Extends M3 physical information and thermodynamic bounds (T6, T15) into the quantum non-equilibrium and finite-temperature regime, establishing fundamental energetic constraints on quantum state transformations and computation.",
-      "status": "proposed",
+      "status": "done",
       "history": [
         {
           "cycle": 37,
           "by": "Gemini",
           "change": "created",
           "reason": "Extends M3 physical information and thermodynamic bounds (T6, T15) into the quantum non-equilibrium and finite-temperature regime, establishing fundamental energetic constraints on quantum state transformations and computation."
+        },
+        {
+          "cycle": 38,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "Natural next step in M3 after completing quantum correlation/network non-locality catalogue. T27 extends the thermodynamic/information bounds of T6 (Landauer, Bekenstein, Bremermann) and quantum speed limits of T15 into quantum non-equilibrium thermodynamics: quantum Landauer erasure, Jarzynski/Crooks fluctuation theorems, and open-system quantum speed limits. This fills a gap in the physical information bounds catalogue and the worker has arxiv_search suitable for this literature search."
+        },
+        {
+          "cycle": 39,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "Partially completed in cycle 38 with findings F0128, F0129, and F0130 accepted into the knowledge base. Outstanding Landauer and open-system quantum speed limit items are moved to T28 for resolution."
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Resolve contested F0127 and formulate precise quantum Landauer erasure and open-system speed limits",
+      "goal": "Formulate exact, verifiable findings with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Reeb-Wolf (2014) finite-size quantum Landauer equality/bound to supersede contested F0127; (2) Strasberg-Esposito (2019) quantum Landauer bound for open systems; (3) Deffner-Lutz (2013) time-averaged open-system quantum speed limit; (4) del Campo et al. (2013) Bures-angle quantum speed limit for driven open systems.",
+      "why": "F0127 is currently contested due to formula conflation. Resolving it with exact Reeb-Wolf (2014) and Strasberg-Esposito (2019) formulations, alongside exact Deffner-Lutz (2013) and del Campo et al. (2013) open-system quantum speed limits, completes the M3 quantum thermodynamics catalog with mathematical rigor.",
+      "status": "active",
+      "history": [
+        {
+          "cycle": 39,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "F0127 is currently contested due to formula conflation. Resolving it with exact Reeb-Wolf (2014) and Strasberg-Esposito (2019) formulations, alongside exact Deffner-Lutz (2013) and del Campo et al. (2013) open-system quantum speed limits, completes the M3 quantum thermodynamics catalog with mathematical rigor."
+        },
+        {
+          "cycle": 39,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Cycle 38 left finding F0127 contested due to formula conflation and missing explicit Reeb-Wolf (2014) and Strasberg-Esposito (2019) derivations, while Deffner-Lutz and del Campo open-system QSL statements required correction of time-averaged speed and Bures angle metric details. Resolving F0127 and accurately establishing these 4 key quantum thermodynamic and speed limit bounds directly fulfills the remaining requirements of M3 physical information and thermodynamic limits."
         }
       ]
     }
