@@ -1437,7 +1437,9 @@
    "F0077",
    "F0079",
    "F0127",
-   "F0128"
+   "F0128",
+   "F0131",
+   "F0132"
   ],
   "history": [
    {
@@ -3245,7 +3247,11 @@
    "F0080",
    "F0127",
    "F0128",
-   "F0130"
+   "F0130",
+   "F0131",
+   "F0132",
+   "F0133",
+   "F0134"
   ],
   "history": [
    {
@@ -3283,7 +3289,9 @@
    "F0079"
   ],
   "needed_by": [
-   "F0130"
+   "F0130",
+   "F0133",
+   "F0134"
   ],
   "history": [
    {
@@ -5252,13 +5260,161 @@
    "F0079",
    "F0080"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0133",
+   "F0134"
+  ],
   "history": [
    {
     "cycle": 38,
     "event": "created as supported",
     "reason": "The geometric quantum speed limit using quantum Fisher information (QFI) and Bures distance is a known result (Cianciaruso et al., PRA 92, 062104, 2015; Deffner & Campbell, J. Phys. A 50, 453001, 2017). The formula τ ≥ (S(ρ_0,ρ_τ))^2 / ( (1/τ)∫ F_Q dt ) is plausible as a metric-independent bound. However, the exact form should be verified against the cited papers — some versions use the Bures angle squared in the numerator, others use the Bures distance. The confidence is lowered from 0.95 to 0.85 pending exact formula verification. The builds_on dependencies are reasonable.",
     "at": "2026-12-03T08:12:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0131",
+  "cycle": 40,
+  "task_id": "T28",
+  "statement": "Reeb-Wolf Finite-Size Quantum Landauer Equality and Bound: For a quantum system S initially in density state ρ_S interacting with a thermal reservoir R initially in canonical state τ_R = e^{-β H_R} / Z_R at inverse temperature β = (k_B T)^{-1} via a global unitary transformation U_{SR}, the exact heat ΔQ = Tr[H_R (ρ_R' - τ_R)] transferred to the reservoir satisfies the exact identity β ΔQ = S(ρ_S || ρ_S') + S(ρ_R' || τ_R) + I(S'; R'), where ρ_S' = Tr_R[U_{SR} (ρ_S ⊗ τ_R) U_{SR}^†], ρ_R' = Tr_S[U_{SR} (ρ_S ⊗ τ_R) U_{SR}^†], S(ρ || σ) = Tr[ρ (ln ρ - ln σ)] is the quantum relative entropy, and I(S'; R') = S(ρ_S') + S(ρ_R') - S(ρ_{SR}') is the final quantum mutual information. This yields the finite-size reservoir lower bound β ΔQ ≥ S(ρ_S) - S(ρ_S') + (2 / (d_R^2 - 1)) [S(ρ_S) - S(ρ_S')]², where d_R is the Hilbert space dimension of the reservoir, proving that finite reservoir dimension strictly increases the minimum erasure heat dissipation above the asymptotic Landauer bound β ΔQ ≥ S(ρ_S) - S(ρ_S') (Reeb & Wolf, 2014, New J. Phys. 16, 103011; arXiv:1306.4352).",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A mathematical proof or physical counterexample showing that a global joint unitary interaction U_{SR} between a system and a finite thermal bath in state τ_R dissipates heat ΔQ violating β ΔQ = S(ρ_S || ρ_S') + S(ρ_R' || τ_R) + I(S'; R'), or an uncorrelated initial state setup dissipating heat strictly below k_B T (S(ρ_S) - S(ρ_S')) without initial correlation or bath excitation.",
+  "evidence": "Derived directly from microscopic quantum statistical mechanics using von Neumann entropy invariance under global unitary transformations S(ρ_{SR}) = S(ρ_{SR}') and the non-negativity of relative entropy S(ρ || σ) ≥ 0 and mutual information I(S'; R') ≥ 0 (Reeb & Wolf, 2014).",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1306.4352",
+   "https://doi.org/10.1088/1367-2630/16/10/103011"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-04T08:37:22+00:00",
+  "updated_at": "2026-12-04T08:37:22+00:00",
+  "builds_on": [
+   "F0035",
+   "F0079"
+  ],
+  "needed_by": [
+   "F0132"
+  ],
+  "history": [
+   {
+    "cycle": 40,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-04T08:37:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0132",
+  "cycle": 40,
+  "task_id": "T28",
+  "statement": "Strasberg-Esposito Quantum Landauer Bound for Open Systems with Initial Correlations and Non-Equilibrium Reservoirs: For an open quantum system S coupled to a thermal bath R at inverse temperature β, where the initial composite state ρ_{SR}(0) may possess initial correlations I(S; R)_0 = S(ρ_S(0)) + S(ρ_R(0)) - S(ρ_{SR}(0)) or non-equilibrium bath excitations S(ρ_R(0) || τ_R), the net heat Q_R = -Δ⟨H_R⟩ transferred into the reservoir during a quantum protocol satisfies the open-system Landauer bound β Q_R ≥ -ΔS_S + I(S'; R')_τ - I(S; R)_0 + S(ρ_R(0) || τ_R), where ΔS_S = S(ρ_S(τ)) - S(ρ_S(0)) is the system von Neumann entropy change, I(S'; R')_τ is the final mutual information, and τ_R = e^{-β H_R} / Z_R is the canonical bath reference state. Initial system-bath correlation I(S; R)_0 > 0 acts as an information-theoretic resource that can reduce heat dissipation below the standard Landauer limit -ΔS_S (Strasberg & Esposito, 2019, Phys. Rev. E 99, 012120; arXiv:1810.02699).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A rigorous open-system quantum dynamics derivation or simulation showing that heat flow Q_R into a reservoir initially in state ρ_R(0) violates β Q_R ≥ -ΔS_S + I(S'; R')_τ - I(S; R)_0 + S(ρ_R(0) || τ_R), or an experimental demonstration of heat dissipation strictly lower than the RHS in an open system with controlled initial correlations.",
+  "evidence": "Proved using quantum relative entropy properties for bipartite composite dynamics and general non-equilibrium free energy balances (Strasberg & Esposito, 2019).",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1810.02699",
+   "https://doi.org/10.1103/PhysRevE.99.012120"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-04T08:37:22+00:00",
+  "updated_at": "2026-12-04T08:37:22+00:00",
+  "builds_on": [
+   "F0035",
+   "F0079",
+   "F0131"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 40,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-04T08:37:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0133",
+  "cycle": 40,
+  "task_id": "T28",
+  "statement": "Deffner-Lutz Time-Averaged Quantum Speed Limit for Open System Dynamics: For an open quantum system undergoing evolution governed by a time-dependent trace-preserving master equation dρ_t/dt = L_t(ρ_t) from an initial state ρ_0 to a final state ρ_τ, the driving duration τ is bounded below by the unified open-system quantum speed limit τ ≥ D_{tr}(ρ_0, ρ_τ) / γ̄_τ, where D_{tr}(ρ_0, ρ_τ) = (1/2) ||ρ_0 - ρ_τ||_1 is the trace distance between initial and final states, and γ̄_τ = (1/τ) ∫_0^τ dt ||L_t(ρ_t)||_{tr} is the time-averaged trace norm of the generator. This bound provides a tight constraint for both Markovian and non-Markovian dynamics with arbitrary time-dependent driving (Deffner & Lutz, 2013, Phys. Rev. Lett. 111, 010402; arXiv:1304.5369).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "An explicit open quantum system trajectory under a trace-preserving master equation generator L_t that transforms ρ_0 to ρ_τ in evolution time τ strictly smaller than D_{tr}(ρ_0, ρ_τ) / γ̄_τ, or a mathematical error in the geometric matrix norm derivation.",
+  "evidence": "Derived by integrating matrix norm inequalities for trace distance along open-system dynamical trajectories governed by dρ_t/dt = L_t(ρ_t) (Deffner & Lutz, 2013).",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1304.5369",
+   "https://doi.org/10.1103/PhysRevLett.111.010402"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-04T08:37:22+00:00",
+  "updated_at": "2026-12-04T08:37:22+00:00",
+  "builds_on": [
+   "F0079",
+   "F0080",
+   "F0130"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 40,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-04T08:37:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0134",
+  "cycle": 40,
+  "task_id": "T28",
+  "statement": "del Campo et al. Bures-Angle Quantum Speed Limit for Driven Open Systems: For open quantum system dynamics governed by dρ_t/dt = L_t(ρ_t), the minimum time τ to evolve from initial state ρ_0 to target state ρ_τ is bounded by the metric distance inequality τ ≥ 8 [Θ(ρ_0, ρ_τ)]² / F̄_τ, where Θ(ρ_0, ρ_τ) = arccos(√(F(ρ_0, ρ_τ))) is the Bures angle, F(ρ_0, ρ_τ) = (Tr[√(√(ρ_0) ρ_τ √(ρ_0))])² is the Uhlmann fidelity, and F̄_τ = (1/τ) ∫_0^τ dt F_Q[ρ_t] is the time-averaged Quantum Fisher Information (or generator norm Tr[L_t(ρ_t) S_t] associated with symmetric logarithmic derivatives). This bound provides a parametrization-invariant quantum speed limit for driven open systems and non-unitary dynamics (del Campo et al., 2013, Phys. Rev. Lett. 110, 050403; arXiv:1209.1724).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "An open quantum system trajectory reaching target state ρ_τ from ρ_0 in time duration τ < 8 [arccos(√(F(ρ_0, ρ_τ)))]² / F̄_τ, or a counterexample showing the Bures metric Riemannian length inequality fails under master equation evolution.",
+  "evidence": "Derived by projecting open-system state evolution onto the Riemannian manifold of quantum states equipped with the Bures metric and symmetric logarithmic derivative operators (del Campo et al., 2013).",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1209.1724",
+   "https://doi.org/10.1103/PhysRevLett.110.050403"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-04T08:37:22+00:00",
+  "updated_at": "2026-12-04T08:37:22+00:00",
+  "builds_on": [
+   "F0079",
+   "F0080",
+   "F0130"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 40,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-04T08:37:22+00:00"
    }
   ]
  }
