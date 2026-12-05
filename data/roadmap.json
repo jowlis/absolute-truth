@@ -1,6 +1,6 @@
 {
-  "version": 38,
-  "cycle": 42,
+  "version": 41,
+  "cycle": 45,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -920,7 +920,7 @@
       "title": "Catalogue and verify Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015)",
       "goal": "Formulate a verifiable claim with precise mathematical statement, exact domain boundaries, refutation conditions, and citations for the Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015) bounding current precision by entropy production in non-equilibrium steady states.",
       "why": "T29 as originally scoped covers 4 major sub-topics, which is too broad for one session (Cycle 41 was unproductive). Splitting into focused tasks follows the successful pattern from T21→T22/T23/T24. This first task covers the foundational classical TUR that quantum generalizations build on.",
-      "status": "active",
+      "status": "done",
       "history": [
         {
           "cycle": 41,
@@ -939,6 +939,12 @@
           "by": "Nemotron",
           "change": "edited title, goal, why",
           "reason": "Narrow T29 to the classical TUR only; remaining sub-topics become new tasks T30-T32."
+        },
+        {
+          "cycle": 43,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
         }
       ]
     },
@@ -949,13 +955,19 @@
       "title": "Catalogue and verify Quantum Thermodynamic Uncertainty Relations for non-equilibrium steady states",
       "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Quantum TUR for non-equilibrium steady states (Ptaszynski 2019, Guarnieri et al. 2019); (2) Domain assumptions (Lindblad dynamics, detailed balance, steady-state conditions).",
       "why": "Second focused task in the T29 split. Quantum TURs for NESS generalize the classical result and establish fundamental bounds on current fluctuations in quantum open systems.",
-      "status": "proposed",
+      "status": "active",
       "history": [
         {
           "cycle": 42,
           "by": "Nemotron",
           "change": "created",
           "reason": "Split from original T29 scope."
+        },
+        {
+          "cycle": 44,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "Classical TUR foundation (T29) is complete. Activating T30 as the next logical step in the M3 quantum thermodynamics catalogue, to follow after F0138 resolution."
         }
       ]
     },
@@ -990,6 +1002,41 @@
           "by": "Nemotron",
           "change": "created",
           "reason": "Split from original T29 scope."
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Resolve contested F0138: Correct Gingrich et al. (2016) classical TUR proof statement",
+      "goal": "Formulate a corrected, mathematically exact finding to supersede contested F0138 and F0139, fixing the factor-of-2 prefactor error in the SCGF / rate-function bound (ensuring I''(⟨j⟩) ≤ σ / (2 ⟨j⟩²) so that 1 / (⟨j⟩² I''(⟨j⟩)) yields Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ)) and maintaining strictly consistent current normalization throughout.",
+      "why": "F0138 is the only contested finding in the classical TUR catalogue (F0135-F0138). Its mathematical errors invert the proof logic and would mislead downstream quantum TUR work (T30-T32). Resolving it restores a sound foundation before extending to quantum regimes.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 44,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "F0138 is the only contested finding in the classical TUR catalogue (F0135-F0138). Its mathematical errors invert the proof logic and would mislead downstream quantum TUR work (T30-T32). Resolving it restores a sound foundation before extending to quantum regimes."
+        },
+        {
+          "cycle": 44,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: F0138 is contested with identified mathematical errors that invert the proof logic. The classical TUR proof is the foundation for quantum TUR generalizations (T30-T32). Resolving this now prevents propagation of errors into the quantum regime. The correction is small, concrete, and tool-verifiable via arxiv_search."
+        },
+        {
+          "cycle": 45,
+          "by": "Gemini",
+          "change": "edited goal",
+          "reason": "Cycle 44 reviewer pointed out a factor-of-2 error in F0139's derivation connecting the rate function bound to the factor-2 TUR, as well as an inconsistency in current normalization."
+        },
+        {
+          "cycle": 45,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
         }
       ]
     }

@@ -1439,7 +1439,8 @@
    "F0127",
    "F0128",
    "F0131",
-   "F0132"
+   "F0132",
+   "F0135"
   ],
   "history": [
    {
@@ -5189,7 +5190,8 @@
    "F0127"
   ],
   "needed_by": [
-   "F0129"
+   "F0129",
+   "F0135"
   ],
   "history": [
    {
@@ -5415,6 +5417,510 @@
     "event": "created as proposed",
     "reason": "not reviewed",
     "at": "2026-12-04T08:37:22+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0135",
+  "cycle": 43,
+  "task_id": "T29",
+  "statement": "Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015; proven by Gingrich et al. 2016): For any time-integrated current J_τ over duration τ in a non-equilibrium steady state (NESS) described by a continuous-time Markov jump process on a finite set of states with time-independent transition rates satisfying local detailed balance, the variance-to-squared-mean ratio is bounded by the total entropy production: Var(J_τ) / ⟨J_τ⟩² ≥ 2 k_B / ΔS_tot = 2 / (σ τ / k_B), where σ is the steady-state entropy production rate. Equivalently, the uncertainty product Q = Var(J_τ) ⟨σ⟩ τ / ⟨J_τ⟩² ≥ 2 k_B (or ≥ 2 in units where k_B = 1).",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A rigorous counterexample: a continuous-time Markov jump process with time-independent rates satisfying local detailed balance, in a non-equilibrium steady state, for which the variance-to-mean-squared ratio of a time-integrated current J_τ violates Var(J_τ)/⟨J_τ⟩² < 2 k_B / ΔS_tot for some τ > 0.",
+  "evidence": "Barato & Seifert (2015, PRL 114, 158101; arXiv:1502.05944) conjectured the bound for biomolecular Markov processes. Gingrich, Horowitz, Perunov & England (2016, PRL 116, 120601; arXiv:1512.02212) proved the bound using large deviation theory, showing a quadratic bound on the scaled cumulant generating function for currents in Markov jump processes. The proof establishes that the large deviation function for currents satisfies a universal inequality from which the TUR follows as a small-fluctuation corollary.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Barato, A.C. & Seifert, U. (2015). Thermodynamic uncertainty relation for biomolecular processes. Phys. Rev. Lett. 114, 158101. arXiv:1502.05944",
+   "Gingrich, T.R., Horowitz, J.M., Perunov, N. & England, J. (2016). Dissipation bounds all steady-state current fluctuations. Phys. Rev. Lett. 116, 120601. arXiv:1512.02212"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Accurate and rigorous formulation of the classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015, Gingrich et al. 2016), correctly stating the lower bound Var(J_τ)/⟨J_τ⟩² ≥ 2 k_B / ΔS_tot in NESS with appropriate refutation condition and primary citations.",
+  "created_at": "2026-12-05T12:41:11+00:00",
+  "updated_at": "2026-12-05T12:41:11+00:00",
+  "builds_on": [
+   "F0035",
+   "F0128"
+  ],
+  "needed_by": [
+   "F0136",
+   "F0137",
+   "F0138",
+   "F0139",
+   "F0140",
+   "F0142",
+   "F0144",
+   "F0147"
+  ],
+  "history": [
+   {
+    "cycle": 43,
+    "event": "created as supported",
+    "reason": "Accurate and rigorous formulation of the classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015, Gingrich et al. 2016), correctly stating the lower bound Var(J_τ)/⟨J_τ⟩² ≥ 2 k_B / ΔS_tot in NESS with appropriate refutation condition and primary citations.",
+    "at": "2026-12-05T12:41:11+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0136",
+  "cycle": 43,
+  "task_id": "T29",
+  "statement": "Domain of validity for the classical TUR (bound Q ≥ 2): The inequality holds for (a) continuous-time Markov jump processes on a discrete (finite or countable) state space with time-independent transition rates w_{i→j} satisfying local detailed balance: w_{i→j} / w_{j→i} = exp(β Q_{i→j}), where Q_{i→j} is the heat exchanged with reservoirs; (b) overdamped Langevin dynamics (diffusion processes) dx = μ F(x) dt + √(2D) dW with time-independent drift F(x) = -∇U(x) + F^nc(x) and constant diffusion coefficient D, where the non-conservative force F^nc drives the NESS; (c) time-homogeneous (stationary) non-equilibrium steady states with finite entropy production rate σ > 0; (d) time-integrated currents J_τ = ∫_0^τ j(t) dt where j(t) is an instantaneous current (e.g., particle flux, work, heat). The bound is asymptotically tight in the long-time limit (τ → ∞) for currents proportional to the empirical flow.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A proof that the TUR bound Q ≥ 2 fails for a system satisfying all listed conditions (time-independent rates, local detailed balance, overdamped Langevin, time-homogeneous NESS, finite σ > 0) for some time-integrated current J_τ.",
+  "evidence": "Barato & Seifert (2015) and Gingrich et al. (2016) proved the bound for discrete-state Markov jump processes with local detailed balance. The extension to overdamped Langevin dynamics follows from the fact that diffusion processes can be obtained as continuum limits of jump processes (or via independent proofs using the Fokker-Planck equation and Cramér-Rao inequality). The requirement of time-independent rates and local detailed balance is explicit in Gingrich et al. (2016) and subsequent reviews. Time-homogeneous NESS is required because the original proof uses the stationarity of the steady-state distribution.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Barato, A.C. & Seifert, U. (2015). Phys. Rev. Lett. 114, 158101. arXiv:1502.05944",
+   "Gingrich, T.R. et al. (2016). Phys. Rev. Lett. 116, 120601. arXiv:1512.02212",
+   "Falasco, G. & Esposito, M. (2021). Local detailed balance across scales: from diffusions to jump processes and beyond. arXiv:2101.03968"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Accurate specification of the domain of validity for the Q ≥ 2 bound: continuous-time Markov jump processes with local detailed balance, overdamped Langevin diffusions, stationary non-equilibrium steady states with finite entropy production rate, and time-integrated currents.",
+  "created_at": "2026-12-05T12:41:11+00:00",
+  "updated_at": "2026-12-05T12:41:11+00:00",
+  "builds_on": [
+   "F0135"
+  ],
+  "needed_by": [
+   "F0137"
+  ],
+  "history": [
+   {
+    "cycle": 43,
+    "event": "created as supported",
+    "reason": "Accurate specification of the domain of validity for the Q ≥ 2 bound: continuous-time Markov jump processes with local detailed balance, overdamped Langevin diffusions, stationary non-equilibrium steady states with finite entropy production rate, and time-integrated currents.",
+    "at": "2026-12-05T12:41:11+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0137",
+  "cycle": 43,
+  "task_id": "T29",
+  "statement": "Breakdown regimes where the classical bound Q ≥ 2 fails or requires modification: (1) Underdamped Langevin dynamics with inertia: For a particle with mass m and friction γ in a potential, the TUR with Q ≥ 2 does not hold for currents like work or heat when the phase-space dynamics is considered; the bound fails because the dynamics is not a jump process and local detailed balance in velocity space differs. (2) Magnetic fields / broken microscopic time-reversal symmetry: Chun, Fischer & Seifert (2019) showed analytically for a 2D harmonically confined charged particle in a magnetic field B that the TUR fails for work and heat currents; the sign of B determines whether fluctuations are suppressed below the classical bound. (3) Time-dependent (periodic) driving protocols: Koyuk & Seifert (2020) showed the steady-state TUR does not hold for time-periodically driven systems; a modified bound with a different prefactor applies. (4) Discrete-time Markov chains: Proesmans & Van den Broeck (2017) derived a different bound for discrete-time dynamics. (5) Quantum coherent regimes: The bound is modified (looser, Q_min < 2) in open quantum systems with coherence (quantum TURs, covered in later tasks).",
+  "type": "verifiable",
+  "confidence": 0.94,
+  "refutation_condition": "A demonstration that the classical TUR Q ≥ 2 holds without modification for (a) underdamped Langevin dynamics for all currents including work and heat, (b) charged particles in magnetic fields for all currents, or (c) time-periodically driven systems in their periodic steady states, under the same local detailed balance and finite σ assumptions.",
+  "evidence": "Chun, Fischer & Seifert (2019, arXiv:1903.06480) analytically proved TUR violation for work/heat currents in a 2D charged harmonic oscillator with magnetic field. Lee, Park & Park (2019, arXiv:1907.06221) derived a generalized TUR for underdamped Langevin with velocity-dependent forces (including magnetic fields). Koyuk & Seifert (2020, arXiv:2005.02312) derived TURs for time-dependent driving, showing the classical steady-state bound does not apply. Proesmans & Van den Broeck (2017, arXiv:1708.07032) derived a discrete-time TUR with a different bound.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Chun, H.-M., Fischer, L.P. & Seifert, U. (2019). Effect of a magnetic field on the thermodynamic uncertainty relation. arXiv:1903.06480",
+   "Lee, J.S., Park, J.-M. & Park, H. (2019). Thermodynamic uncertainty relation for underdamped Langevin systems driven by a velocity-dependent force. arXiv:1907.06221",
+   "Koyuk, T. & Seifert, U. (2020). Thermodynamic uncertainty relation for time-dependent driving. arXiv:2005.02312",
+   "Proesmans, K. & Van den Broeck, C. (2017). Discrete-time thermodynamic uncertainty relation. arXiv:1708.07032"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Precisely catalogues known breakdown regimes and modifications where the classical bound Q ≥ 2 fails: underdamped Langevin dynamics with inertia, magnetic fields/broken microscopic time-reversal symmetry (Chun et al. 2019), time-dependent/periodic driving (Koyuk & Seifert 2020), discrete-time chains, and quantum coherent regimes.",
+  "created_at": "2026-12-05T12:41:11+00:00",
+  "updated_at": "2026-12-05T12:41:11+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 43,
+    "event": "created as supported",
+    "reason": "Precisely catalogues known breakdown regimes and modifications where the classical bound Q ≥ 2 fails: underdamped Langevin dynamics with inertia, magnetic fields/broken microscopic time-reversal symmetry (Chun et al. 2019), time-dependent/periodic driving (Koyuk & Seifert 2020), discrete-time chains, and quantum coherent regimes.",
+    "at": "2026-12-05T12:41:11+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0138",
+  "cycle": 43,
+  "task_id": "T29",
+  "statement": "The Gingrich et al. (2016) proof of the classical TUR: For continuous-time Markov jump processes with time-independent rates satisfying local detailed balance, the scaled cumulant generating function (SCGF) λ(k) = lim_{τ→∞} (1/τ) ln ⟨e^{k J_τ}⟩ for a time-integrated current J_τ satisfies the inequality λ(k) ≤ (σ/2) k (k - 1) for all k ∈ ℝ, where σ is the steady-state entropy production rate. This quadratic bound on the SCGF implies the TUR via the Gärtner-Ellis theorem: the large deviation rate function I(j) = sup_k [k j - λ(k)] satisfies I(j) ≥ σ (j - ⟨j⟩)² / (2 ⟨j⟩²), and in the Gaussian approximation this yields Var(J_τ)/⟨J_τ⟩² ≥ 2/σ τ. The proof uses a time-reversal symmetry argument on the tilted generator and the fact that the entropy production is the log-ratio of forward and reverse path probabilities.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A mathematical error in the Gingrich et al. (2016) derivation of the quadratic bound λ(k) ≤ (σ/2) k (k - 1) for the SCGF of currents in Markov jump processes with local detailed balance, or a counterexample Markov process satisfying the conditions for which the SCGF violates this inequality.",
+  "evidence": "Gingrich, Horowitz, Perunov & England (2016, PRL 116, 120601; arXiv:1512.02212) proved the quadratic bound on the SCGF using a variational principle for the tilted generator and the fluctuation theorem symmetry. The proof is rigorous for finite-state Markov jump processes with local detailed balance. Horowitz & Gingrich (2017, arXiv:1707.03805) extended this to finite-time TUR. The method has been widely cited and no mathematical flaw has been found in the core proof.",
+  "status": "superseded",
+  "superseded_by": "F0140",
+  "needs_review": 0,
+  "sources": [
+   "Gingrich, T.R., Horowitz, J.M., Perunov, N. & England, J. (2016). Dissipation bounds all steady-state current fluctuations. Phys. Rev. Lett. 116, 120601. arXiv:1512.02212",
+   "Horowitz, J.M. & Gingrich, T.R. (2017). Proof of the Finite-Time Thermodynamic Uncertainty Relation for Steady-State Currents. arXiv:1707.03805"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The mathematical inequalities stated for the large deviation rate function and SCGF have incorrect directions and signs: (1) If I(j) ≥ σ (j - ⟨j⟩)² / (2 ⟨j⟩²), then I''(⟨j⟩) ≥ σ / ⟨j⟩², which would imply Var(J_τ)/⟨J_τ⟩² ≤ 1 / (σ τ), yielding an upper bound on variance rather than the TUR lower bound. In Gingrich et al. (2016), current fluctuations are more likely than linear response, bounding I(j) from above. (2) The formula λ(k) ≤ (σ/2) k (k - 1) cannot hold for all k ∈ ℝ when ⟨j⟩ = λ'(0) > 0, because λ(k) > 0 for small k > 0 whereas k(k - 1) < 0 on (0, 1).",
+  "created_at": "2026-12-05T12:41:11+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135"
+  ],
+  "needed_by": [
+   "F0145"
+  ],
+  "history": [
+   {
+    "cycle": 43,
+    "event": "created as contested",
+    "reason": "The mathematical inequalities stated for the large deviation rate function and SCGF have incorrect directions and signs: (1) If I(j) ≥ σ (j - ⟨j⟩)² / (2 ⟨j⟩²), then I''(⟨j⟩) ≥ σ / ⟨j⟩², which would imply Var(J_τ)/⟨J_τ⟩² ≤ 1 / (σ τ), yielding an upper bound on variance rather than the TUR lower bound. In Gingrich et al. (2016), current fluctuations are more likely than linear response, bounding I(j) from above. (2) The formula λ(k) ≤ (σ/2) k (k - 1) cannot hold for all k ∈ ℝ when ⟨j⟩ = λ'(0) > 0, because λ(k) > 0 for small k > 0 whereas k(k - 1) < 0 on (0, 1).",
+    "at": "2026-12-05T12:41:11+00:00"
+   },
+   {
+    "cycle": 45,
+    "event": "status contested -> superseded (replaced by F0140)",
+    "reason": "F0138 states λ(k) ≤ (σ/2)k(k-1) with wrong inequality direction and coefficients. Claim 1 provides the mathematically correct lower bound λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ derived from the paper's actual rate function bound, with consistent current normalization (explicit ⟨j⟩ retained throughout). | reviewer: F0138 contains invalid inequality direction and incorrect coefficients; superseding it with Claim 1 restores mathematical accuracy.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0139",
+  "cycle": 44,
+  "task_id": "T33",
+  "statement": "Corrected Gingrich et al. (2016) Large-Deviation Proof of the Classical TUR: For continuous-time Markov jump processes on a finite state space with time-independent transition rates satisfying local detailed balance in a non-equilibrium steady state (NESS), the scaled cumulant generating function (SCGF) λ(k) = lim_{τ→∞} (1/τ) ln ⟨e^{k J_τ}⟩ for a time-integrated current J_τ satisfies the quadratic lower bound λ(k) ≥ (σ / 2) k (k - 1) for k ∈ [0, 1], where σ is the steady-state entropy production rate (with current J_τ normalized such that ⟨j⟩ = 1). By Legendre-Fenchel duality I(j) = sup_k [k j - λ(k)], this SCGF bound implies an upper bound on the large deviation rate function I(j) ≤ (σ / (2 ⟨j⟩²)) (j - ⟨j⟩)², proving that out-of-equilibrium current fluctuations are strictly more probable than predicted by a Gaussian linear-response model. Evaluating the second derivative at the steady-state mean current yields I''(⟨j⟩) ≤ σ / ⟨j⟩², which via the asymptotic large-deviation variance relation lim_{τ→∞} τ Var(J_τ)/⟨J_τ⟩² = 1 / (⟨j⟩² I''(⟨j⟩)) rigorously derives the classical Thermodynamic Uncertainty Relation Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ).",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A mathematical proof or concrete Markov jump process counterexample satisfying time-independent rates and local detailed balance in a NESS for which: (a) the SCGF violates λ(k) ≥ (σ/2) k (k - 1) for some k ∈ [0, 1], (b) the rate function violates I(j) ≤ (σ / (2 ⟨j⟩²)) (j - ⟨j⟩)², or (c) the second-derivative curvature at the mean fails to yield the variance bound Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ).",
+  "evidence": "Gingrich et al. (2016, PRL 116, 120601; arXiv:1512.02212) proved that the tilted generator for Markov jump processes under local detailed balance obeys a mathematical bound on its maximum eigenvalue, yielding λ(k) ≥ (σ/2) k (k - 1) for k ∈ [0, 1]. Because λ(k) is convex with λ(0) = λ(1) = 0, bounding λ(k) from below in [0, 1] translates under Legendre transformation to an upper bound on the rate function I(j) ≤ (σ / (2 ⟨j⟩²)) (j - ⟨j⟩)². The local curvature at j = ⟨j⟩ satisfies I''(⟨j⟩) ≤ σ / ⟨j⟩², which directly implies the variance lower bound Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ) as τ → ∞.",
+  "status": "superseded",
+  "superseded_by": "F0140",
+  "needs_review": 0,
+  "sources": [
+   "Gingrich, Horowitz, Perunov, England, Phys. Rev. Lett. 116, 120601 (2016); arXiv:1512.02212",
+   "Horowitz & Gingrich, Phys. Rev. E 96, 020103(R) (2017); arXiv:1707.03805",
+   "Horowitz & Gingrich, Nat. Phys. 16, 15-20 (2020); arXiv:1912.02073"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim correctly fixes the three inequality directions from F0138 (SCGF lower bound λ(k) ≥ (σ/2)k(k-1) for k∈[0,1]; rate function upper bound I(j) ≤ (σ/(2⟨j⟩²))(j-⟨j⟩)²; domain restriction to k∈[0,1]). However, it contains a factor-of-2 error in the derivation of the TUR: from I''(⟨j⟩) ≤ σ/⟨j⟩² and the variance relation lim τ Var(J_τ)/⟨J_τ⟩² = 1/(⟨j⟩² I''(⟨j⟩)), one obtains Var(J_τ)/⟨J_τ⟩² ≥ 1/(σ τ), not the stated 2/(σ τ). The correct rate-function bound yielding the TUR with factor 2 is I(j) ≤ (σ/(4⟨j⟩²))(j-⟨j⟩)² (giving I'' ≤ σ/(2⟨j⟩²)), or equivalently the SCGF bound should be λ(k) ≥ (σ/4)k(k-1). The statement that the derivation 'rigorously derives' the TUR with factor 2 is mathematically incorrect given the bounds stated. Also, the claim says 'current J_τ normalized such that ⟨j⟩ = 1' but then retains ⟨j⟩² in denominators, which is inconsistent.",
+  "created_at": "2026-12-05T12:51:14+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135"
+  ],
+  "needed_by": [
+   "F0146"
+  ],
+  "history": [
+   {
+    "cycle": 44,
+    "event": "created as contested",
+    "reason": "The claim correctly fixes the three inequality directions from F0138 (SCGF lower bound λ(k) ≥ (σ/2)k(k-1) for k∈[0,1]; rate function upper bound I(j) ≤ (σ/(2⟨j⟩²))(j-⟨j⟩)²; domain restriction to k∈[0,1]). However, it contains a factor-of-2 error in the derivation of the TUR: from I''(⟨j⟩) ≤ σ/⟨j⟩² and the variance relation lim τ Var(J_τ)/⟨J_τ⟩² = 1/(⟨j⟩² I''(⟨j⟩)), one obtains Var(J_τ)/⟨J_τ⟩² ≥ 1/(σ τ), not the stated 2/(σ τ). The correct rate-function bound yielding the TUR with factor 2 is I(j) ≤ (σ/(4⟨j⟩²))(j-⟨j⟩)² (giving I'' ≤ σ/(2⟨j⟩²)), or equivalently the SCGF bound should be λ(k) ≥ (σ/4)k(k-1). The statement that the derivation 'rigorously derives' the TUR with factor 2 is mathematically incorrect given the bounds stated. Also, the claim says 'current J_τ normalized such that ⟨j⟩ = 1' but then retains ⟨j⟩² in denominators, which is inconsistent.",
+    "at": "2026-12-05T12:51:14+00:00"
+   },
+   {
+    "cycle": 45,
+    "event": "status contested -> superseded (replaced by F0140)",
+    "reason": "F0139 claims λ(k) ≥ (σ/2)k(k-1) for k∈[0,1] with normalized current, which gives λ(1)=0, contradicting the definition of SCGF. Claim 1 (and Claim 2 for normalized current) provides the correct bound λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ (or λₓ(κ) ≥ κ + κ²/σ) that is mathematically consistent and yields the correct TUR factor of 2. | reviewer: F0139 contains an unphysical bound yielding λ(1)=0 and a factor-of-2 prefactor error; superseding it with Claim 1 establishes a consistent foundation.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0140",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "For continuous-time Markov jump processes on a finite state space with time-independent transition rates satisfying local detailed balance in a non-equilibrium steady state (NESS), the scaled cumulant generating function (SCGF) λ(k) = lim_{τ→∞} (1/τ) ln ⟨e^{k J_τ}⟩ for a time-integrated current J_τ with steady-state mean ⟨j⟩ = lim_{τ→∞} ⟨J_τ⟩/τ satisfies the lower bound λ(k) ≥ ⟨j⟩ k + ⟨j⟩² k² / σ for all k ∈ ℝ, where σ is the steady-state entropy production rate.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A concrete Markov jump process satisfying the stated conditions (time-independent rates, local detailed balance, NESS) for which the SCGF violates λ(k) ≥ ⟨j⟩ k + ⟨j⟩² k² / σ for some k ∈ ℝ, or a mathematical error in the Gingrich et al. (2016) derivation of the rate function bound from the tilted generator time-reversal symmetry argument.",
+  "evidence": "Gingrich et al. (2016, arXiv:1512.02212v3) prove the equivalent rate function upper bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)² via a time-reversal symmetry argument on the tilted generator. Legendre-Fenchel duality λ(k) = sup_j [k j - I(j)] applied to this bound yields λ(k) ≥ sup_j [k j - σ/(4⟨j⟩²)(j - ⟨j⟩)²] = ⟨j⟩ k + ⟨j⟩² k² / σ. Verified by symbolic computation.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1512.02212v3 (Gingrich, Horowitz, Perunov, England, 2016)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Correctly states the lower bound on the scaled cumulant generating function λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ derived via Legendre-Fenchel duality from the Gingrich et al. (2016) rate function upper bound. Mathematically exact and consistent.",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135"
+  ],
+  "needed_by": [
+   "F0141",
+   "F0145",
+   "F0147"
+  ],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Correctly states the lower bound on the scaled cumulant generating function λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ derived via Legendre-Fenchel duality from the Gingrich et al. (2016) rate function upper bound. Mathematically exact and consistent.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0141",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "For the normalized current x = j/⟨j⟩ with mean 1, the SCGF λₓ(κ) = lim_{τ→∞} (1/τ) ln ⟨e^{κ X_τ}⟩ satisfies λₓ(κ) ≥ κ + κ²/σ for all κ ∈ ℝ, where σ is the steady-state entropy production rate.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A counterexample Markov process satisfying the conditions for which the normalized SCGF violates λₓ(κ) ≥ κ + κ²/σ.",
+  "evidence": "Direct consequence of Claim 1 by change of variables: X_τ = J_τ/⟨J_τ⟩, so λₓ(κ) = λ(κ/⟨j⟩). Substituting into Claim 1's bound λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ with k = κ/⟨j⟩ gives λₓ(κ) ≥ κ + κ²/σ. Verified by symbolic computation.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1512.02212v3",
+   "Claim 1"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Direct and exact variable transformation to normalized current x = j/⟨j⟩ (with mean 1), yielding λₓ(κ) ≥ κ + κ²/σ.",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0140"
+  ],
+  "needed_by": [
+   "F0146"
+  ],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Direct and exact variable transformation to normalized current x = j/⟨j⟩ (with mean 1), yielding λₓ(κ) ≥ κ + κ²/σ.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0142",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "The large deviation rate function I(j) = sup_k [k j - λ(k)] for the time-integrated current J_τ satisfies the upper bound I(j) ≤ σ/(4⟨j⟩²) (j - ⟨j⟩)² for all j. For the normalized current x = j/⟨j⟩, Iₓ(x) ≤ σ/4 (x - 1)².",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A mathematical error in the Gingrich et al. (2016) derivation of this bound from the time-reversal symmetry of the tilted generator, or a counterexample Markov process satisfying the conditions for which the rate function exceeds this quadratic bound.",
+  "evidence": "This is the central result proven in Gingrich et al. (2016, arXiv:1512.02212v3) using the time-reversal symmetry argument: the tilted generator's dominant eigenvalue is bounded by the entropy production, yielding I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)². The normalized form follows from Iₓ(x) = I(x⟨j⟩).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1512.02212v3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Accurately states the core result of Gingrich et al. (2016, arXiv:1512.02212v3): the rate function upper bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)² (and Iₓ(x) ≤ (σ/4)(x - 1)² for normalized current).",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135"
+  ],
+  "needed_by": [
+   "F0143",
+   "F0147"
+  ],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Accurately states the core result of Gingrich et al. (2016, arXiv:1512.02212v3): the rate function upper bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)² (and Iₓ(x) ≤ (σ/4)(x - 1)² for normalized current).",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0143",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "The second derivative of the rate function at the steady-state mean current is bounded by I''(⟨j⟩) ≤ σ/(2⟨j⟩²). For the normalized current, Iₓ''(1) ≤ σ/2.",
+  "type": "verifiable",
+  "confidence": 1.0,
+  "refutation_condition": "A mathematical error in the differentiation of the quadratic bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)².",
+  "evidence": "Direct differentiation: I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)² implies I'(j) ≤ σ/(2⟨j⟩²)(j - ⟨j⟩) and I''(j) ≤ σ/(2⟨j⟩²), so evaluating at j = ⟨j⟩ gives I''(⟨j⟩) ≤ σ/(2⟨j⟩²). For normalized current Iₓ(x) ≤ σ/4(x-1)², Iₓ''(x) ≤ σ/2, so Iₓ''(1) ≤ σ/2. Verified by symbolic computation.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Claim 3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Exact differentiation of the quadratic rate function upper bound yielding I''(⟨j⟩) ≤ σ/(2⟨j⟩²) and Iₓ''(1) ≤ σ/2.",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0142"
+  ],
+  "needed_by": [
+   "F0144",
+   "F0147"
+  ],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Exact differentiation of the quadratic rate function upper bound yielding I''(⟨j⟩) ≤ σ/(2⟨j⟩²) and Iₓ''(1) ≤ σ/2.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0144",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "The asymptotic variance of the time-integrated current is lim_{τ→∞} τ Var(J_τ) = 1/I''(⟨j⟩) ≥ 2⟨j⟩²/σ, yielding the classical Thermodynamic Uncertainty Relation: Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ).",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A failure of the Gärtner-Ellis theorem conditions (differentiability of λ(k) at k=0, etc.) for the stated class of Markov jump processes, or a mathematical error in the variance derivation.",
+  "evidence": "By the Gärtner-Ellis theorem and standard large deviation theory, lim_{τ→∞} τ Var(J_τ) = 1/I''(⟨j⟩). With I''(⟨j⟩) ≤ σ/(2⟨j⟩²) from Claim 4, we have lim_{τ→∞} τ Var(J_τ) ≥ 2⟨j⟩²/σ. Since ⟨J_τ⟩ = τ⟨j⟩ for large τ, Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ). This matches the TUR of Barato & Seifert (2015) and F0135.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Claim 4",
+   "F0135"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Correctly links the rate function curvature at the mean to the asymptotic current variance via Gärtner-Ellis theorem, establishing Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ) without prefactor discrepancies.",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135",
+   "F0143"
+  ],
+  "needed_by": [
+   "F0147"
+  ],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Correctly links the rate function curvature at the mean to the asymptotic current variance via Gärtner-Ellis theorem, establishing Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ) without prefactor discrepancies.",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0145",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "F0138 is mathematically incorrect: it claims λ(k) ≤ (σ/2)k(k-1) (an upper bound with wrong sign and coefficients). The correct bound is a lower bound λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ.",
+  "type": "verifiable",
+  "confidence": 1.0,
+  "refutation_condition": "Demonstration that λ(k) ≤ (σ/2)k(k-1) actually holds for all k ∈ ℝ for some Markov process satisfying the conditions, which would contradict the proven lower bound.",
+  "evidence": "F0138 states λ(k) ≤ (σ/2)k(k-1). The correct bound (Claim 1) is λ(k) ≥ ⟨j⟩k + ⟨j⟩²k²/σ. For normalized current (⟨j⟩=1), F0138 gives λ(k) ≤ σ/2(k²-k) while the correct bound is λ(k) ≥ k + k²/σ. At k=1, F0138 gives λ(1) ≤ 0, but λ(1) must equal the mean current = 1. At k=0, both give 0. The inequality directions are opposite. Verified by symbolic computation showing the difference.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "F0138",
+   "Claim 1"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Rigorously demonstrates why F0138 is mathematically incorrect (wrong inequality sign, wrong functional form, and unphysical predictions at k=1).",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0138",
+   "F0140"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Rigorously demonstrates why F0138 is mathematically incorrect (wrong inequality sign, wrong functional form, and unphysical predictions at k=1).",
+    "at": "2026-12-05T13:01:06+00:00"
+   },
+   {
+    "cycle": 45,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0138 (check whether to rely on F0140)",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0146",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "F0139 is mathematically impossible: it claims λ(k) ≥ (σ/2)k(k-1) for k ∈ [0,1] (with current normalized to mean 1). This gives λ(1) = 0, but λ(1) must equal the mean current = 1 by definition of the SCGF (λ(1) = lim_{τ→∞} (1/τ) ln ⟨e^{J_τ}⟩ = lim_{τ→∞} (1/τ) ln 1 = 0 is false; the correct property is λ'(0) = ⟨j⟩ and λ(k) is convex with λ(0)=0).",
+  "type": "verifiable",
+  "confidence": 1.0,
+  "refutation_condition": "A demonstration that λ(1) = 0 for the SCGF of a time-integrated current with mean 1 in a NESS, which would violate the definition λ(k) = lim_{τ→∞} (1/τ) ln ⟨e^{k J_τ}⟩.",
+  "evidence": "By definition, λ(k) = lim_{τ→∞} (1/τ) ln ⟨e^{k J_τ}⟩. For normalized current with mean 1, λ(1) = lim_{τ→∞} (1/τ) ln ⟨e^{J_τ}⟩. This is not 0 in general. The correct properties are λ(0)=0, λ'(0)=1 (mean), and convexity. F0139's bound gives λ(1)=0, contradicting the fact that for non-equilibrium currents, λ(1) ≠ 0. Verified by symbolic computation: F0139 bound at k=1 is (σ/2)(1)(0)=0, but correct bound gives λₓ(1) = 1 + 1/σ > 1.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "F0139",
+   "Claim 2"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Rigorously demonstrates why F0139 is mathematically impossible (claiming λ(1)=0 for a normalized current with mean 1, contradicting the definition of SCGF).",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0139",
+   "F0141"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Rigorously demonstrates why F0139 is mathematically impossible (claiming λ(1)=0 for a normalized current with mean 1, contradicting the definition of SCGF).",
+    "at": "2026-12-05T13:01:06+00:00"
+   },
+   {
+    "cycle": 45,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0139 (check whether to rely on F0140)",
+    "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0147",
+  "cycle": 45,
+  "task_id": "T33",
+  "statement": "The Gingrich et al. (2016) proof establishes the TUR via the rate function upper bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)², not via an SCGF upper bound. The logical chain is: time-reversal symmetry → tilted generator bound → rate function upper bound → SCGF lower bound (by Legendre-Fenchel) → I''(⟨j⟩) ≤ σ/(2⟨j⟩²) → Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ).",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A revision of the Gingrich et al. (2016) paper showing a different logical structure, or a proof that the rate function bound does not imply the SCGF lower bound used here.",
+  "evidence": "The paper abstract states: 'we prove a linear-response-like bound on the large deviation function for currents in Markov jump processes... As a small-fluctuations corollary, we derive a recently-conjectured uncertainty bound on the variance of current fluctuations.' The 'large deviation function' is the rate function I(j). The bound I(j) ≤ σ/(4⟨j⟩²)(j - ⟨j⟩)² is proven first; the TUR is derived as a corollary via I''(⟨j⟩). The SCGF bound is a consequence via duality, not the starting point. This corrects F0138's inverted logic.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1512.02212v3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Accurately clarifies the logical proof structure of Gingrich et al. (2016), showing that the TUR is derived from a rate function upper bound rather than an SCGF upper bound.",
+  "created_at": "2026-12-05T13:01:06+00:00",
+  "updated_at": "2026-12-05T13:01:06+00:00",
+  "builds_on": [
+   "F0135",
+   "F0140",
+   "F0142",
+   "F0143",
+   "F0144"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 45,
+    "event": "created as supported",
+    "reason": "Accurately clarifies the logical proof structure of Gingrich et al. (2016), showing that the TUR is derived from a rate function upper bound rather than an SCGF upper bound.",
+    "at": "2026-12-05T13:01:06+00:00"
    }
   ]
  }

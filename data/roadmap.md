@@ -1,4 +1,4 @@
-# Roadmap (version 38, cycle 42)
+# Roadmap (version 41, cycle 45)
 
 **Mission:** Absolute Truth
 
@@ -153,16 +153,21 @@ Legend: ○ proposed  ▶ active  ✓ done  ✗ abandoned
     - Goal: Formulate exact, verifiable findings with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Reeb-Wolf (2014) finite-size quantum Landauer equality/bound to supersede contested F0127; (2) Strasberg-Esposito (2019) quantum Landauer bound for open systems; (3) Deffner-Lutz (2013) time-averaged open-system quantum speed limit; (4) del Campo et al. (2013) Bures-angle quantum speed limit for driven open systems.
     - Why it matters: F0127 is currently contested due to formula conflation. Resolving it with exact Reeb-Wolf (2014) and Strasberg-Esposito (2019) formulations, alongside exact Deffner-Lutz (2013) and del Campo et al. (2013) open-system quantum speed limits, completes the M3 quantum thermodynamics catalog with mathematical rigor.
     - Last change (cycle 41, Gemini): active -> done. Worker completed task T28 in cycle 40, formulating exact Reeb-Wolf (2014), Strasberg-Esposito (2019), Deffner-Lutz (2013), and del Campo et al. (2013) findings (F0131-F0134).
-  - ▶ **[T29] Catalogue and verify Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015)** (active)
+  - ✓ **[T29] Catalogue and verify Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015)** (done)
     - Goal: Formulate a verifiable claim with precise mathematical statement, exact domain boundaries, refutation conditions, and citations for the Classical Thermodynamic Uncertainty Relation (Barato & Seifert 2015) bounding current precision by entropy production in non-equilibrium steady states.
     - Why it matters: T29 as originally scoped covers 4 major sub-topics, which is too broad for one session (Cycle 41 was unproductive). Splitting into focused tasks follows the successful pattern from T21→T22/T23/T24. This first task covers the foundational classical TUR that quantum generalizations build on.
-    - Last change (cycle 42, Nemotron): edited title, goal, why. Narrow T29 to the classical TUR only; remaining sub-topics become new tasks T30-T32.
-  - ○ **[T30] Catalogue and verify Quantum Thermodynamic Uncertainty Relations for non-equilibrium steady states** (proposed)
+    - Last change (cycle 43, Gemini): active -> done. worker and reviewer agree the goal was met
+  - ▶ **[T30] Catalogue and verify Quantum Thermodynamic Uncertainty Relations for non-equilibrium steady states** (active)
     - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Quantum TUR for non-equilibrium steady states (Ptaszynski 2019, Guarnieri et al. 2019); (2) Domain assumptions (Lindblad dynamics, detailed balance, steady-state conditions).
     - Why it matters: Second focused task in the T29 split. Quantum TURs for NESS generalize the classical result and establish fundamental bounds on current fluctuations in quantum open systems.
+    - Last change (cycle 44, Nemotron): proposed -> active. Classical TUR foundation (T29) is complete. Activating T30 as the next logical step in the M3 quantum thermodynamics catalogue, to follow after F0138 resolution.
   - ○ **[T31] Catalogue and verify finite-time dynamic quantum TURs** (proposed)
     - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Finite-time dynamic quantum TUR (Horowitz & Gingrich 2020, Miller et al. 2021); (2) Time-dependent driving protocols and transient fluctuation bounds; (3) Comparison with steady-state TURs.
     - Why it matters: Third focused task in the T29 split. Finite-time TURs extend the steady-state results to driven, time-dependent protocols relevant for quantum heat engines and control.
   - ○ **[T32] Catalogue and verify operational trade-offs in quantum heat engines via TURs** (proposed)
     - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Power-efficiency-dissipation trade-offs in quantum heat engines derived from TURs; (2) Universal bounds on engine performance (e.g., power-efficiency uncertainty relations); (3) Experimental proposals or demonstrations.
     - Why it matters: Final focused task in the T29 split. Connects TUR formalism to operational thermodynamic tasks, completing the M3 quantum non-equilibrium thermodynamics catalogue.
+  - ✓ **[T33] Resolve contested F0138: Correct Gingrich et al. (2016) classical TUR proof statement** (done)
+    - Goal: Formulate a corrected, mathematically exact finding to supersede contested F0138 and F0139, fixing the factor-of-2 prefactor error in the SCGF / rate-function bound (ensuring I''(⟨j⟩) ≤ σ / (2 ⟨j⟩²) so that 1 / (⟨j⟩² I''(⟨j⟩)) yields Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ)) and maintaining strictly consistent current normalization throughout.
+    - Why it matters: F0138 is the only contested finding in the classical TUR catalogue (F0135-F0138). Its mathematical errors invert the proof logic and would mislead downstream quantum TUR work (T30-T32). Resolving it restores a sound foundation before extending to quantum regimes.
+    - Last change (cycle 45, Gemini): active -> done. worker and reviewer agree the goal was met
