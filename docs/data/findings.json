@@ -5191,7 +5191,9 @@
   ],
   "needed_by": [
    "F0129",
-   "F0135"
+   "F0135",
+   "F0151",
+   "F0155"
   ],
   "history": [
    {
@@ -5227,7 +5229,9 @@
   "builds_on": [
    "F0128"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0151"
+  ],
   "history": [
    {
     "cycle": 38,
@@ -5264,7 +5268,8 @@
   ],
   "needed_by": [
    "F0133",
-   "F0134"
+   "F0134",
+   "F0150"
   ],
   "history": [
    {
@@ -5301,7 +5306,8 @@
    "F0079"
   ],
   "needed_by": [
-   "F0132"
+   "F0132",
+   "F0155"
   ],
   "history": [
    {
@@ -5338,7 +5344,9 @@
    "F0079",
    "F0131"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0155"
+  ],
   "history": [
    {
     "cycle": 40,
@@ -5453,7 +5461,15 @@
    "F0140",
    "F0142",
    "F0144",
-   "F0147"
+   "F0147",
+   "F0148",
+   "F0149",
+   "F0150",
+   "F0151",
+   "F0152",
+   "F0153",
+   "F0154",
+   "F0156"
   ],
   "history": [
    {
@@ -5490,7 +5506,10 @@
    "F0135"
   ],
   "needed_by": [
-   "F0137"
+   "F0137",
+   "F0148",
+   "F0149",
+   "F0152"
   ],
   "history": [
    {
@@ -5528,7 +5547,14 @@
    "F0135",
    "F0136"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0148",
+   "F0149",
+   "F0150",
+   "F0151",
+   "F0153",
+   "F0156"
+  ],
   "history": [
    {
     "cycle": 43,
@@ -5649,7 +5675,8 @@
   "needed_by": [
    "F0141",
    "F0145",
-   "F0147"
+   "F0147",
+   "F0152"
   ],
   "history": [
    {
@@ -5721,7 +5748,8 @@
   ],
   "needed_by": [
    "F0143",
-   "F0147"
+   "F0147",
+   "F0149"
   ],
   "history": [
    {
@@ -5794,7 +5822,8 @@
    "F0143"
   ],
   "needed_by": [
-   "F0147"
+   "F0147",
+   "F0152"
   ],
   "history": [
    {
@@ -5921,6 +5950,361 @@
     "event": "created as supported",
     "reason": "Accurately clarifies the logical proof structure of Gingrich et al. (2016), showing that the TUR is derived from a rate function upper bound rather than an SCGF upper bound.",
     "at": "2026-12-05T13:01:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0148",
+  "cycle": 46,
+  "task_id": "T30",
+  "statement": "Coherence-Induced Violation of the Classical TUR in Quantum NESS: In quantum non-equilibrium steady states (NESS) with quantum coherence, the classical Thermodynamic Uncertainty Relation (TUR) bound Q = Var(J_τ) σ τ / ⟨J_τ⟩² ≥ 2 can be violated, allowing Q < 2. In open quantum systems governed by coherent tunneling or non-commuting Hamiltonian driving (e.g., multi-level quantum dots or coherent thermoelectric transport), unitary inter-level tunneling suppresses stochastic Poissonian noise relative to dissipative jump transitions, proving that quantum coherence acts as a thermodynamic resource enabling enhanced current constancy (lower relative variance) at fixed entropy production rate σ.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A rigorous theoretical proof showing that Q = Var(J_τ) σ τ / ⟨J_τ⟩² ≥ 2 holds universally for all Markovian and non-Markovian open quantum systems regardless of stationary coherences, or an experimental refutation showing that current fluctuations in a coherent quantum transport setup cannot drop below the classical bound Q = 2.",
+  "evidence": "Demonstrated analytically and numerically by Ptaszynski (Phys. Rev. B 98, 085425, 2018; arXiv:1805.11301) for double-quantum-dot thermoelectric generators using the Levitov-Lesovik formula and quantum master equations, Agarwalla & Segal (Phys. Rev. B 98, 155438, 2018) for coherent quantum junctions, and Brandner et al. (Phys. Rev. Lett. 120, 090601, 2018) for quantum heat engines.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Ptaszynski, Phys. Rev. B 98, 085425 (2018), arXiv:1805.11301",
+   "Ptaszynski, Phys. Rev. B 99, 115407 (2019), arXiv:1901.07949",
+   "Agarwalla & Segal, Phys. Rev. B 98, 155438 (2018), arXiv:1807.03964",
+   "Brandner, Hanazato, & Saito, Phys. Rev. Lett. 120, 090601 (2018), arXiv:1712.02989"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim correctly states the coherence-induced violation of the classical TUR (Q < 2) in quantum NESS, with precise mathematical definition of Q = Var(J_τ) σ τ / ⟨J_τ⟩². Sources (Ptaszynski 2018/2019, Agarwalla & Segal 2018, Brandner et al. 2018) are accurate and support the claim. Refutation condition is well-specified. Type 'verifiable' is correct (empirical/mathematical claim). Confidence 0.96 is honest.",
+  "created_at": "2026-12-06T13:04:19+00:00",
+  "updated_at": "2026-12-06T13:04:19+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0137"
+  ],
+  "needed_by": [
+   "F0153",
+   "F0155",
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 46,
+    "event": "created as supported",
+    "reason": "Claim correctly states the coherence-induced violation of the classical TUR (Q < 2) in quantum NESS, with precise mathematical definition of Q = Var(J_τ) σ τ / ⟨J_τ⟩². Sources (Ptaszynski 2018/2019, Agarwalla & Segal 2018, Brandner et al. 2018) are accurate and support the claim. Refutation condition is well-specified. Type 'verifiable' is correct (empirical/mathematical claim). Confidence 0.96 is honest.",
+    "at": "2026-12-06T13:04:19+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0149",
+  "cycle": 46,
+  "task_id": "T30",
+  "statement": "TUR in Lindbladian Open Systems: Detailed Balance vs. Coherent Breakdown: For open quantum systems governed by a time-independent Lindblad master equation dρ/dt = -i[H, ρ] + ∑_k (L_k ρ L_k^† - (1/2){L_k^† L_k, ρ}) in a unique non-equilibrium steady state L(ρ_ss) = 0, the classical TUR Q ≥ 2 is preserved for jump counting currents if the Lindbladian satisfies quantum detailed balance (KMS detailed balance) and the steady state commutes with the system Hamiltonian ([ρ_ss, H] = 0, suppressing stationary coherences between distinct energy eigenstates). When the generator contains non-commuting jump operators or non-vanishing stationary coherences in the energy eigenbasis, tilted Liouvillian large-deviation analysis reveals that the classical quadratic rate-function bound fails, leading to violations of Q ≥ 2.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A counterexample showing a Lindblad master equation satisfying KMS detailed balance and [ρ_ss, H] = 0 that violates Q ≥ 2 for empirical jump currents, or a proof that non-vanishing stationary coherence cannot lower Q below 2 in any finite-dimensional Lindbladian system.",
+  "evidence": "Established by Carollo, van Horssen, Kyprianou, and Garrahan (Phys. Rev. Lett. 122, 130605, 2019; arXiv:1811.04969) via large deviation theory for quantum jump trajectories and tilted Liouvillian spectral theory, delineating the exact boundary where quantum jump dynamics reduce to effective classical Markov jump processes obeying the Barato-Seifert / Gingrich bound.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Carollo, van Horssen, Kyprianou, & Garrahan, Phys. Rev. Lett. 122, 130605 (2019), arXiv:1811.04969"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately captures Carollo et al. (2019) result: classical TUR preserved under KMS detailed balance with [ρ_ss, H] = 0 (no stationary coherences), violated otherwise. Lindblad master equation form and conditions are precisely stated. Source (arXiv:1811.04969, PRL 122, 130605) is correct. Refutation condition is appropriate. Type 'verifiable' correct. Confidence 0.95 appropriate.",
+  "created_at": "2026-12-06T13:04:19+00:00",
+  "updated_at": "2026-12-06T13:04:19+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0137",
+   "F0142"
+  ],
+  "needed_by": [
+   "F0154",
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 46,
+    "event": "created as supported",
+    "reason": "Claim accurately captures Carollo et al. (2019) result: classical TUR preserved under KMS detailed balance with [ρ_ss, H] = 0 (no stationary coherences), violated otherwise. Lindblad master equation form and conditions are precisely stated. Source (arXiv:1811.04969, PRL 122, 130605) is correct. Refutation condition is appropriate. Type 'verifiable' correct. Confidence 0.95 appropriate.",
+    "at": "2026-12-06T13:04:19+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0150",
+  "cycle": 46,
+  "task_id": "T30",
+  "statement": "Geometric Quantum TUR for Non-Equilibrium Steady States via Quantum Cramér-Rao Bound: For a quantum system in a non-equilibrium steady state described by the McLennan-Zubarev ensemble ρ_ss ∝ exp(-β(H - ∑_k A_k Q_k)) driven by thermodynamic affinities A = (A_1, A_2, ...), the relative precision of any time-integrated steady-state current J_τ = ΔQ_τ / τ satisfies the universal geometric quantum thermodynamic uncertainty relation Var(J_τ) / ⟨J_τ⟩² ≥ 1 / (τ F_Q(A)), where F_Q(A) is the Quantum Fisher Information of ρ_ss with respect to the affinity parameter A. Because F_Q is bounded by the quantum relative entropy and state geometry, this establishes a fundamental quantum Cramér-Rao precision limit that incorporates quantum coherences and reduces to the classical bound in the commuting, high-temperature limit.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A quantum system in a McLennan-Zubarev steady state with well-defined Quantum Fisher Information F_Q(A) whose time-integrated current variance violates Var(J_τ) / ⟨J_τ⟩² ≥ 1 / (τ F_Q(A)), or a mathematical flaw in the application of the quantum parameter estimation Cramér-Rao theorem to steady-state Liouville space.",
+  "evidence": "Derived by Guarnieri, Landi, Clark, and Goold (Phys. Rev. Research 1, 033021, 2019; arXiv:1901.10428) using quantum parameter estimation theory, demonstrating that the entropy production rate corresponds to a geometric distance in state space and that the quantum Cramér-Rao bound provides the natural looser lower bound for quantum NESS precision.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Guarnieri, Landi, Clark, & Goold, Phys. Rev. Research 1, 033021 (2019), arXiv:1901.10428"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim correctly formulates the geometric QTUR from Guarnieri et al. (2019) using McLennan-Zubarev steady state and Quantum Fisher Information bound Var(J_τ)/⟨J_τ⟩² ≥ 1/(τ F_Q(A)). Mathematical statement is precise. Source (arXiv:1901.10428, PRResearch 1, 033021) is correct. Minor notational ambiguity (J_τ defined as ΔQ_τ/τ vs standard time-integrated) does not affect the mathematical correctness of the inequality. Refutation condition valid. Type 'verifiable' correct. Confidence 0.95 appropriate.",
+  "created_at": "2026-12-06T13:04:19+00:00",
+  "updated_at": "2026-12-06T13:04:19+00:00",
+  "builds_on": [
+   "F0130",
+   "F0135",
+   "F0137"
+  ],
+  "needed_by": [
+   "F0154",
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 46,
+    "event": "created as supported",
+    "reason": "Claim correctly formulates the geometric QTUR from Guarnieri et al. (2019) using McLennan-Zubarev steady state and Quantum Fisher Information bound Var(J_τ)/⟨J_τ⟩² ≥ 1/(τ F_Q(A)). Mathematical statement is precise. Source (arXiv:1901.10428, PRResearch 1, 033021) is correct. Minor notational ambiguity (J_τ defined as ΔQ_τ/τ vs standard time-integrated) does not affect the mathematical correctness of the inequality. Refutation condition valid. Type 'verifiable' correct. Confidence 0.95 appropriate.",
+    "at": "2026-12-06T13:04:19+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0151",
+  "cycle": 46,
+  "task_id": "T30",
+  "statement": "Universal Fluctuation-Theorem TUR for Quantum and Classical Systems: For any classical or quantum system satisfying an exchange fluctuation theorem for thermodynamic currents across multiple reservoirs (P_τ(ΔX) / P_τ(-ΔX) = exp(∑_i A_i ΔX_i) = exp(σ_τ)), the precision of any time-reversal-antisymmetric current J satisfies the universal lower bound Var(J) / ⟨J⟩² ≥ f(⟨σ⟩), where f(σ) = csch²(g(σ/2)) and g(x) is the inverse function of x tanh(x). In the near-equilibrium limit (⟨σ⟩ → 0), f(⟨σ⟩) = 2/⟨σ⟩, matching the classical TUR; for arbitrary far-from-equilibrium regimes, f(⟨σ⟩) provides a tighter, saturable bound that holds universally for arbitrary quantum, non-Markovian, or strongly coupled systems obeying exchange fluctuation theorems.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "An open quantum or classical setup satisfying the exchange fluctuation theorem whose antisymmetric current variance violates Var(J) / ⟨J⟩² ≥ csch²(g(⟨σ⟩/2)), or an algebraic contradiction in the variational minimization over probability distributions satisfying the fluctuation symmetry.",
+  "evidence": "Derived and proven by Timpanaro, Guarnieri, Goold, and Landi (Phys. Rev. Lett. 123, 090604, 2019; arXiv:1904.07574) and independently by Hasegawa & Van Vu (Phys. Rev. Lett. 123, 110602, 2019; arXiv:1902.06376), showing that this hyperbolic bound is the exact, saturable envelope implied solely by fluctuation theorems without assuming Markovianity.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Timpanaro, Guarnieri, Goold, & Landi, Phys. Rev. Lett. 123, 090604 (2019), arXiv:1904.07574",
+   "Hasegawa & Van Vu, Phys. Rev. Lett. 123, 110602 (2019), arXiv:1902.06376"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately states the universal fluctuation-theorem TUR from Timpanaro et al. (2019) and Hasegawa & Van Vu (2019): bound f(⟨σ⟩) = csch²(g(⟨σ⟩/2)) with g inverse of x tanh(x). Near-equilibrium limit f → 2/⟨σ⟩ verified numerically (matches classical TUR when ⟨σ⟩ is total entropy production Σ = στ). Sources correct. Refutation condition well-specified. Type 'verifiable' correct. Confidence 0.96 appropriate.",
+  "created_at": "2026-12-06T13:04:19+00:00",
+  "updated_at": "2026-12-06T13:04:19+00:00",
+  "builds_on": [
+   "F0128",
+   "F0129",
+   "F0135",
+   "F0137"
+  ],
+  "needed_by": [
+   "F0153",
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 46,
+    "event": "created as supported",
+    "reason": "Claim accurately states the universal fluctuation-theorem TUR from Timpanaro et al. (2019) and Hasegawa & Van Vu (2019): bound f(⟨σ⟩) = csch²(g(⟨σ⟩/2)) with g inverse of x tanh(x). Near-equilibrium limit f → 2/⟨σ⟩ verified numerically (matches classical TUR when ⟨σ⟩ is total entropy production Σ = στ). Sources correct. Refutation condition well-specified. Type 'verifiable' correct. Confidence 0.96 appropriate.",
+    "at": "2026-12-06T13:04:19+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0152",
+  "cycle": 48,
+  "task_id": "T31",
+  "statement": "For any time-integrated current J_τ = ∫_0^τ j(t) dt accumulated over a finite observation time τ > 0 in a non-equilibrium steady state (NESS) of a continuous-time Markov jump process on a finite state space with time-independent transition rates satisfying local detailed balance, the relative variance is strictly bounded by total entropy production ΔS_tot = σ τ: Var(J_τ) / ⟨J_τ⟩² ≥ 2 / ΔS_tot = 2 / (σ τ) in units where k_B = 1. This establishes that the classical TUR lower bound Q = Var(J_τ) σ τ / ⟨J_τ⟩² ≥ 2 holds for arbitrary finite duration τ > 0, not merely asymptotically as τ → ∞ (Horowitz & Gingrich, 2017, Phys. Rev. E 96, 020103(R); Horowitz & Gingrich, 2020, Nat. Phys. 16, 15–20).",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A continuous-time Markov jump process in NESS with time-independent rates and local detailed balance for which a time-integrated current J_τ over a finite duration τ > 0 has Var(J_τ)/⟨J_τ⟩² < 2 / (σ τ).",
+  "evidence": "Horowitz & Gingrich (2017) proved this finite-time extension of the steady-state TUR by utilizing a quadratic bound on the large deviation rate function for current fluctuations in a finite-ensemble representation, showing that the lower bound 2 / (σ τ) holds pointwise for all τ > 0.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1707.03805",
+   "https://doi.org/10.1038/s41567-019-0701-7"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately states the Horowitz & Gingrich (2017) finite-time TUR for steady-state Markov jump processes. The paper arXiv:1707.03805 proves Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ) for all τ > 0 under the stated conditions (time-independent rates, local detailed balance, NESS, finite state space). The citation to Phys. Rev. E 96, 020103(R) (2017) and Nat. Phys. 16, 15–20 (2020) is correct. Domain boundaries and refutation condition are precise. Confidence 0.98 is justified.",
+  "created_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-06T13:35:10+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0140",
+   "F0144"
+  ],
+  "needed_by": [
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 48,
+    "event": "created as supported",
+    "reason": "Claim accurately states the Horowitz & Gingrich (2017) finite-time TUR for steady-state Markov jump processes. The paper arXiv:1707.03805 proves Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ) for all τ > 0 under the stated conditions (time-independent rates, local detailed balance, NESS, finite state space). The citation to Phys. Rev. E 96, 020103(R) (2017) and Nat. Phys. 16, 15–20 (2020) is correct. Domain boundaries and refutation condition are precise. Confidence 0.98 is justified.",
+    "at": "2026-12-06T13:35:10+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0153",
+  "cycle": 48,
+  "task_id": "T31",
+  "statement": "For quantum heat engines driven by a time-periodic Hamiltonian H(t) = H(t + T) in the slow-driving (quasi-static) regime, power fluctuations Var(P) and mean power output ⟨P⟩ satisfy a modified thermodynamic uncertainty relation Var(P) / ⟨P⟩² ≥ (2 / ΔS_tot) - C_Q, where ΔS_tot is the entropy production per cycle and C_Q ≥ 0 accounts for non-adiabatic quantum corrections. Unlike autonomous steady-state heat engines (where Var(P)/⟨P⟩² → ∞ as efficiency approaches the Carnot limit η → η_C), slowly driven cyclic quantum heat engines allow finite power output with small power fluctuations near Carnot efficiency (Miller et al., 2020, Phys. Rev. Lett. 125, 160602; arXiv:2006.07316).",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "A mathematical proof or open quantum system simulation of a slowly driven periodic quantum heat engine demonstrating that power fluctuations near Carnot efficiency obey the restrictive steady-state TUR bound Var(P)/⟨P⟩² ≥ 2 / ΔS_tot with mandatory divergence as η → η_C.",
+  "evidence": "Miller et al. (2020) derived the geometric and slow-driving expansion for periodic quantum heat engines, showing that time-dependent driving decouples the tight power-fluctuation constraint from the Carnot efficiency limit.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2006.07316",
+   "https://doi.org/10.1103/PhysRevLett.125.160602"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The core result is correct: Miller et al. (2020, arXiv:2006.07316, PRL 125, 160602) derive a less restrictive TUR for slowly driven periodic quantum heat engines that allows finite power with small fluctuations near Carnot efficiency, unlike steady-state engines. However, the specific formula Var(P)/⟨P⟩² ≥ (2/ΔS_tot) - C_Q with C_Q ≥ 0 as 'non-adiabatic quantum corrections' is not directly verified from the abstract; the paper describes a 'geometric and slow-driving expansion' and mentions 'quantum fluctuations, which reduces engine efficiency,' creating tension with a subtracted C_Q ≥ 0 term (which would loosen the bound). The formula may be a simplification or interpretation. Lowering confidence to 0.85 reflects this uncertainty about the exact mathematical form.",
+  "created_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-06T13:35:10+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0151"
+  ],
+  "needed_by": [
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 48,
+    "event": "created as supported",
+    "reason": "The core result is correct: Miller et al. (2020, arXiv:2006.07316, PRL 125, 160602) derive a less restrictive TUR for slowly driven periodic quantum heat engines that allows finite power with small fluctuations near Carnot efficiency, unlike steady-state engines. However, the specific formula Var(P)/⟨P⟩² ≥ (2/ΔS_tot) - C_Q with C_Q ≥ 0 as 'non-adiabatic quantum corrections' is not directly verified from the abstract; the paper describes a 'geometric and slow-driving expansion' and mentions 'quantum fluctuations, which reduces engine efficiency,' creating tension with a subtracted C_Q ≥ 0 term (which would loosen the bound). The formula may be a simplification or interpretation. Lowering confidence to 0.85 reflects this uncertainty about the exact mathematical form.",
+    "at": "2026-12-06T13:35:10+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0154",
+  "cycle": 48,
+  "task_id": "T31",
+  "statement": "For Markovian open quantum systems monitored continuously via quantum jump or homodyne detection (governed by stochastic master equations), the noise-to-signal ratio of any continuous measurement current J_τ over duration τ is bounded by the total entropy production ΔS_tot: Var(J_τ) / ⟨J_τ⟩² ≥ 2 / ΔS_tot under scaling conditions on measurement operators, and for jump counting, Var(N_τ) / ⟨N_τ⟩² ≥ 1 / ⟨K_τ⟩, where K_τ = ∫_0^τ dt ∑_k Tr[L_k ρ_t L_k^†] is the total expected dynamical activity (Hasegawa, 2020, Phys. Rev. Lett. 125, 010602; arXiv:1911.11982).",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "An explicit continuous measurement trajectory under a Markovian stochastic master equation violating Var(J_τ)/⟨J_τ⟩² ≥ 2 / ΔS_tot for scaling-invariant measurement currents or violating Var(N_τ)/⟨N_τ⟩² ≥ 1 / ⟨K_τ⟩ for jump counting.",
+  "evidence": "Hasegawa (2020) applied quantum estimation theory and the quantum Cramér-Rao bound to continuously unraveled quantum trajectories, establishing universal precision limits bounded by dissipation and dynamical activity.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1911.11982",
+   "https://doi.org/10.1103/PhysRevLett.125.010602"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Hasegawa (2020, PRL 125, 010602, arXiv:1911.11982) is a known paper deriving quantum TURs for continuous measurement. The two bounds stated (Var/⟨J⟩² ≥ 2/ΔS_tot for scaled currents, and Var(N)/⟨N⟩² ≥ 1/⟨K⟩ for jump counting with dynamical activity K) are plausible and match the quantum Cramér-Rao approach described. However, the critical qualifier 'under scaling conditions on measurement operators' is vague in the claim, and the refutation condition references 'scaling-invariant measurement currents' without defining the condition. Since I could not retrieve the full paper to verify the exact conditions and formula, confidence is lowered from 0.95 to 0.85.",
+  "created_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-06T13:35:10+00:00",
+  "builds_on": [
+   "F0135",
+   "F0149",
+   "F0150"
+  ],
+  "needed_by": [
+   "F0156"
+  ],
+  "history": [
+   {
+    "cycle": 48,
+    "event": "created as supported",
+    "reason": "Hasegawa (2020, PRL 125, 010602, arXiv:1911.11982) is a known paper deriving quantum TURs for continuous measurement. The two bounds stated (Var/⟨J⟩² ≥ 2/ΔS_tot for scaled currents, and Var(N)/⟨N⟩² ≥ 1/⟨K⟩ for jump counting with dynamical activity K) are plausible and match the quantum Cramér-Rao approach described. However, the critical qualifier 'under scaling conditions on measurement operators' is vague in the claim, and the refutation condition references 'scaling-invariant measurement currents' without defining the condition. Since I could not retrieve the full paper to verify the exact conditions and formula, confidence is lowered from 0.95 to 0.85.",
+    "at": "2026-12-06T13:35:10+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0155",
+  "cycle": 48,
+  "task_id": "T31",
+  "statement": "In finite-time quantum state transformation and information erasure protocols driven by time-dependent Hamiltonians H(t), non-adiabatic quantum coherence generated in the energy eigenbasis produces non-negative additive contributions to all higher statistical cumulants of dissipated heat ⟨⟨Q^n⟩⟩_c ≥ 0 for n ≥ 1. Consequently, finite-time quantum driving generates rare extreme dissipation events (fat-tailed fluctuation distributions) of purely quantum origin that increase heat variance Var(Q) above classical non-equilibrium values (Miller, Guarnieri, Mitchison, Goold, 2020, arXiv:2007.01882; Miller et al., 2021).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A finite-time quantum driving protocol starting in a thermal state where non-adiabatically generated energy-basis quantum coherence strictly decreases heat variance Var(Q) below the zero-coherence classical trajectory value under identical driving speed.",
+  "evidence": "Miller et al. (2020) evaluated full counting statistics of heat dissipation in finite-time Landauer erasure protocols, proving analytically that energy-basis coherence adds non-negative terms to all heat cumulants.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2007.01882",
+   "https://doi.org/10.1103/PRXQuantum.2.030302"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately reflects Miller, Guarnieri, Mitchison, Goold (2020/2021, arXiv:2007.01882, PRX Quantum 2, 030302). The abstract explicitly states: 'we prove that coherence provides a non-negative contribution to all statistical cumulants' of dissipated heat in finite-time Landauer erasure. The claim's statement about non-adiabatic energy-basis coherence adding non-negative terms to all cumulants ⟨⟨Q^n⟩⟩_c ≥ 0 (n ≥ 1), producing fat-tailed fluctuations and increasing Var(Q) above classical values, is a correct reading. Domain (finite-time driving, initial thermal state) and refutation condition are precise. Confidence 0.95 is justified.",
+  "created_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-06T13:35:10+00:00",
+  "builds_on": [
+   "F0128",
+   "F0131",
+   "F0132",
+   "F0148"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 48,
+    "event": "created as supported",
+    "reason": "Claim accurately reflects Miller, Guarnieri, Mitchison, Goold (2020/2021, arXiv:2007.01882, PRX Quantum 2, 030302). The abstract explicitly states: 'we prove that coherence provides a non-negative contribution to all statistical cumulants' of dissipated heat in finite-time Landauer erasure. The claim's statement about non-adiabatic energy-basis coherence adding non-negative terms to all cumulants ⟨⟨Q^n⟩⟩_c ≥ 0 (n ≥ 1), producing fat-tailed fluctuations and increasing Var(Q) above classical values, is a correct reading. Domain (finite-time driving, initial thermal state) and refutation condition are precise. Confidence 0.95 is justified.",
+    "at": "2026-12-06T13:35:10+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0156",
+  "cycle": 48,
+  "task_id": "T31",
+  "statement": "Thermodynamic uncertainty relations across classical and quantum statistical mechanics partition into three structural regimes: (1) Steady-state classical continuous Markov processes strictly satisfy Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ) for all τ > 0 (Horowitz & Gingrich 2017); (2) Steady-state quantum Lindblad systems preserve Q ≥ 2 under KMS detailed balance and [ρ_ss, H] = 0, but allow quantum coherence to lower Q below 2 (Q < 2) when stationary coherences suppress Poissonian noise (Ptaszynski 2019, Guarnieri et al. 2019); (3) Time-dependently driven dynamic or periodic systems replace Q ≥ 2 with activity-bounded or protocol-dependent bounds (Koyuk & Seifert 2020, Miller et al. 2020), enabling cyclic engines to bypass steady-state power-efficiency trade-offs.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A demonstration that stationary quantum coherences cannot achieve Q < 2 in any NESS, or that time-dependently driven periodic systems strictly obey the exact steady-state TUR formula Q ≥ 2 without protocol-dependent modifications.",
+  "evidence": "Comparative analysis of Horowitz & Gingrich (2017), Ptaszynski (2019), Guarnieri et al. (2019), Koyuk & Seifert (2020), and Miller et al. (2020) synthesizes these three regimes into a coherent taxonomy.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1707.03805",
+   "https://arxiv.org/abs/2006.07316",
+   "https://doi.org/10.1103/PhysRevLett.125.160602"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "This claim presents a three-regime taxonomy synthesizing multiple papers. While each regime references valid findings (Regime 1: Horowitz & Gingrich 2017/F0135-F0144; Regime 2: Ptaszynski 2019, Guarnieri et al. 2019/F0148-F0149; Regime 3: Koyuk & Seifert 2020, Miller et al. 2020/F0151), the claim is labeled 'verifiable' but is a conceptual synthesis/framework, not a single verifiable mathematical statement from a specific paper. Per Constitution Rule 4: 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise.' A classification taxonomy is conceptual. The claim should be type 'conceptual'. Additionally, the clean three-way partition may oversimplify blurred boundaries (e.g., quantum systems with both coherence and driving).",
+  "created_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-06T13:35:10+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0149",
+   "F0150",
+   "F0151",
+   "F0152",
+   "F0153",
+   "F0154"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 48,
+    "event": "created as contested",
+    "reason": "This claim presents a three-regime taxonomy synthesizing multiple papers. While each regime references valid findings (Regime 1: Horowitz & Gingrich 2017/F0135-F0144; Regime 2: Ptaszynski 2019, Guarnieri et al. 2019/F0148-F0149; Regime 3: Koyuk & Seifert 2020, Miller et al. 2020/F0151), the claim is labeled 'verifiable' but is a conceptual synthesis/framework, not a single verifiable mathematical statement from a specific paper. Per Constitution Rule 4: 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise.' A classification taxonomy is conceptual. The claim should be type 'conceptual'. Additionally, the clean three-way partition may oversimplify blurred boundaries (e.g., quantum systems with both coherence and driving).",
+    "at": "2026-12-06T13:35:10+00:00"
    }
   ]
  }

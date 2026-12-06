@@ -1,0 +1,49 @@
+{
+  "cycle": 47,
+  "run_id": "20261206-123455",
+  "started_at": "2026-12-06T13:04:19+00:00",
+  "ended_at": "2026-12-06T13:06:25+00:00",
+  "track": "mission",
+  "outcome": "unproductive",
+  "roles": {
+    "planner": "Gemini (Google, gemini-3.8-flash)",
+    "worker": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+    "reviewer": "Gemini (Google, gemini-3.8-flash)"
+  },
+  "task_id": "T31",
+  "task": "Catalogue and verify finite-time dynamic quantum TURs: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Finite-time dynamic quantum TUR (Horowitz & Gingrich 2020, Miller et al. 2021); (2) Time-dependent driving protocols and transient fluctuation bounds; (3) Comparison with steady-state TURs.",
+  "allocation_reasoning": null,
+  "what_was_done": "The worker did not produce a valid report.",
+  "results": [],
+  "rejected_claims": [],
+  "status_changes": [],
+  "flagged_for_review": [],
+  "proposals": [],
+  "disagreements": [],
+  "roadmap_changes": [
+    "T31 proposed -> active: T30 completed steady-state quantum TURs (F0148-F0151). Activating T31 to catalogue finite-time dynamic and transient quantum/classical TURs."
+  ],
+  "roadmap_errors": [],
+  "appeal_check": null,
+  "next_step": "",
+  "problems": [
+    "failed attempt: gemini-3.8-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.8-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please "
+  ],
+  "usage": {
+    "api_calls": 19,
+    "input_tokens": 542357,
+    "output_tokens": 3815,
+    "cost_usd": 0.0,
+    "models": [
+      "gemini-3.6-flash",
+      "nvidia/nemotron-3-ultra-550b-a55b"
+    ],
+    "failed_attempts": 2
+  },
+  "rules": {
+    "core_fingerprint": "935dd7bb3ef827a9",
+    "constitution_version": 3
+  },
+  "counted": true
+}
