@@ -45,6 +45,16 @@ class Transient(Exception):
     """A temporary failure: server error (5xx), timeout or lost connection. Worth retrying."""
 
 
+class TooSlow(Transient):
+    """One answer took longer than the model's `max_reply_seconds`. Retried only once:
+    a model that is this slow twice in a row is treated as unavailable for this run."""
+
+
+class Rejected(Exception):
+    """The provider refused the request as invalid (HTTP 400). Retrying the same request
+    would not help."""
+
+
 class ProviderUnavailable(Exception):
     """A provider kept failing after all retries. Ends the run; try again later."""
 
@@ -126,6 +136,7 @@ class Agent:
             attempts = limits["retry_attempts"] if on_last_model else limits["retries_before_backup"]
             last_error = None
             for attempt in range(attempts + 1):
+                previous_error = last_error
                 try:
                     self.budget.before_call(self.cfg, estimated_input_tokens)
                 except DailyQuotaReached as e:
@@ -138,6 +149,9 @@ class Agent:
                     if self.on_failure:
                         self.on_failure(self, purpose, e)
                     if attempt == attempts:
+                        break
+                    if isinstance(e, TooSlow) and isinstance(previous_error, TooSlow):
+                        self.say(f"{self.cfg['model']}: too slow twice in a row; giving up on it")
                         break
                     wait = waits[min(attempt, len(waits) - 1)]
                     self.say(f"{self.cfg['model']}: {type(e).__name__} ({str(e)[:120]}); "

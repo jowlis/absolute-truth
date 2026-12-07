@@ -9,7 +9,7 @@ on:
     workflows: ["Truth team"]
     types: [completed]
   # Backup in case GitHub drops the truth team's scheduled run: 14:37 UTC = 16:37 in UTC+2
-  # (it usually starts hours late). It skips itself if the resource team already ran.
+  # (it usually starts hours late). It skips itself if the resource team already ran today.
   schedule:
     - cron: "37 14 * * *"
   workflow_dispatch:
@@ -20,7 +20,6 @@ concurrency:
 
 permissions:
   contents: write
-  actions: read               # to see whether the resource team already ran today
 
 env:
   PRIVATE_REPO: jowlis/absolute-truth-private
@@ -28,23 +27,27 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180        # Actions minutes are free for public repositories
     steps:
       - uses: actions/checkout@v4
 
       - name: Kill switch
         id: kill
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
           if [ -f STOP ]; then echo "STOP file present: no run today."; echo "stop=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # The backup schedule skips itself if another resource run started in the last 20 hours.
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            since=$(date -u -d "20 hours ago" +%Y-%m-%dT%H:%M:%SZ)
-            count=$(gh api "repos/${{ github.repository }}/actions/workflows/resource-team.yml/runs?created=>=$since&per_page=100" \
-              --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
+          # One resource run per quota day (Gemini's free quota resets at 08:00 UTC).
+          # The backup schedule, and a start after a truth run that skipped itself, do nothing
+          # if a resource run already saved its work since the last reset.
+          # Starting by hand ("Run workflow") always runs.
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            if [ "$(date -u +%H)" -lt 8 ]; then reset="yesterday 08:00"; else reset="today 08:00"; fi
+            since=$(date -u -d "$reset" +%Y-%m-%dT%H:%M:%SZ)
+            count=$(gh api "repos/$PRIVATE_REPO/commits?since=$since&per_page=100" \
+              --jq '[.[] | select(.commit.message | startswith("Resource team run"))] | length')
             if [ "$count" -gt 0 ]; then
-              echo "The resource team already ran in the last 20 hours: no backup run needed."
+              echo "The resource team already ran since $since: no second run needed."
               echo "stop=true" >> "$GITHUB_OUTPUT"
             fi
           fi
@@ -69,6 +72,9 @@ jobs:
 
       - name: Run the resource team
         if: steps.kill.outputs.stop != 'true'
+        # Stop the run itself after 150 minutes, so the steps below (inbox, website, saving)
+        # always have time to finish. On Dec 4, 2026 a very slow model used up the whole job.
+        timeout-minutes: 150
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

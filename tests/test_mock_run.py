@@ -267,6 +267,43 @@ class MockRunTests(unittest.TestCase):
                                 .read_text(encoding="utf-8"))
         self.assertIn("cut off at the length limit", transcript[0]["messages"][2]["content"])
 
+    def test_refused_follow_up_ends_the_stage_without_crashing(self):
+        from agents.base import Rejected, Reply
+        d = temp_dir()
+        runner = mock_runner(d)
+        runner.run_cycle()                                       # genesis
+        agent = runner.agents["B"]                               # cycle 2 planner
+        calls = iter([1, 2])
+
+        def cut_off_then_refused(system, messages, tools):
+            if next(calls, None) == 1:
+                return Reply(text="", truncated=True, input_tokens=10, output_tokens=5)
+            raise Rejected("400 Invalid request (test)")
+
+        with mock.patch.object(agent, "_chat", cut_off_then_refused):
+            log = runner.run_cycle()
+        self.assertEqual(log["what_was_done"], "The planner did not produce a valid plan.")
+        transcript = json.loads((d / "runs" / "test" / "cycle_0002" / "transcript.json")
+                                .read_text(encoding="utf-8"))
+        self.assertIn("refused the follow-up", transcript[0]["errors"][0])
+
+    def test_model_too_slow_twice_is_given_up(self):
+        from agents.base import ProviderUnavailable, TooSlow
+        d = temp_dir()
+        runner = mock_runner(d, limits=dict(load_limits(), retry_wait_seconds=[0]))
+        agent = runner.agents["A"]
+        agent.models = agent.models[:1]                          # no backup model
+        tries = []
+
+        def too_slow(system, messages, tools):
+            tries.append(1)
+            raise TooSlow("the reply took longer than 1800 seconds (test)")
+
+        with mock.patch.object(agent, "_chat", too_slow):
+            with self.assertRaises(ProviderUnavailable):
+                runner.run_cycle()
+        self.assertEqual(len(tries), 2)                          # one retry, not three
+
     def test_worker_may_record_at_most_the_claim_limit(self):
         d = temp_dir()
         runner = mock_runner(d, limits=dict(load_limits(), max_claims_per_report=1))
