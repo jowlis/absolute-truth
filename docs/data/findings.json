@@ -5469,7 +5469,15 @@
    "F0152",
    "F0153",
    "F0154",
-   "F0156"
+   "F0156",
+   "F0157",
+   "F0158",
+   "F0159",
+   "F0160",
+   "F0161",
+   "F0162",
+   "F0163",
+   "F0164"
   ],
   "history": [
    {
@@ -5509,7 +5517,10 @@
    "F0137",
    "F0148",
    "F0149",
-   "F0152"
+   "F0152",
+   "F0157",
+   "F0158",
+   "F0160"
   ],
   "history": [
    {
@@ -5553,7 +5564,13 @@
    "F0150",
    "F0151",
    "F0153",
-   "F0156"
+   "F0156",
+   "F0159",
+   "F0160",
+   "F0161",
+   "F0162",
+   "F0163",
+   "F0164"
   ],
   "history": [
    {
@@ -5984,7 +6001,14 @@
   "needed_by": [
    "F0153",
    "F0155",
-   "F0156"
+   "F0156",
+   "F0159",
+   "F0161",
+   "F0162",
+   "F0164",
+   "F0166",
+   "F0167",
+   "F0168"
   ],
   "history": [
    {
@@ -6023,7 +6047,12 @@
   ],
   "needed_by": [
    "F0154",
-   "F0156"
+   "F0156",
+   "F0162",
+   "F0164",
+   "F0166",
+   "F0167",
+   "F0168"
   ],
   "history": [
    {
@@ -6061,7 +6090,8 @@
   ],
   "needed_by": [
    "F0154",
-   "F0156"
+   "F0156",
+   "F0164"
   ],
   "history": [
    {
@@ -6101,7 +6131,10 @@
   ],
   "needed_by": [
    "F0153",
-   "F0156"
+   "F0156",
+   "F0159",
+   "F0163",
+   "F0164"
   ],
   "history": [
    {
@@ -6140,7 +6173,9 @@
    "F0144"
   ],
   "needed_by": [
-   "F0156"
+   "F0156",
+   "F0158",
+   "F0164"
   ],
   "history": [
    {
@@ -6179,7 +6214,10 @@
    "F0151"
   ],
   "needed_by": [
-   "F0156"
+   "F0156",
+   "F0159",
+   "F0164",
+   "F0165"
   ],
   "history": [
    {
@@ -6217,7 +6255,8 @@
    "F0150"
   ],
   "needed_by": [
-   "F0156"
+   "F0156",
+   "F0164"
   ],
   "history": [
    {
@@ -6274,8 +6313,8 @@
   "confidence": 0.96,
   "refutation_condition": "A demonstration that stationary quantum coherences cannot achieve Q < 2 in any NESS, or that time-dependently driven periodic systems strictly obey the exact steady-state TUR formula Q ≥ 2 without protocol-dependent modifications.",
   "evidence": "Comparative analysis of Horowitz & Gingrich (2017), Ptaszynski (2019), Guarnieri et al. (2019), Koyuk & Seifert (2020), and Miller et al. (2020) synthesizes these three regimes into a coherent taxonomy.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0164",
   "needs_review": 0,
   "sources": [
    "https://arxiv.org/abs/1707.03805",
@@ -6286,7 +6325,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "This claim presents a three-regime taxonomy synthesizing multiple papers. While each regime references valid findings (Regime 1: Horowitz & Gingrich 2017/F0135-F0144; Regime 2: Ptaszynski 2019, Guarnieri et al. 2019/F0148-F0149; Regime 3: Koyuk & Seifert 2020, Miller et al. 2020/F0151), the claim is labeled 'verifiable' but is a conceptual synthesis/framework, not a single verifiable mathematical statement from a specific paper. Per Constitution Rule 4: 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise.' A classification taxonomy is conceptual. The claim should be type 'conceptual'. Additionally, the clean three-way partition may oversimplify blurred boundaries (e.g., quantum systems with both coherence and driving).",
   "created_at": "2026-12-06T13:35:10+00:00",
-  "updated_at": "2026-12-06T13:35:10+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
   "builds_on": [
    "F0135",
    "F0137",
@@ -6298,13 +6337,577 @@
    "F0153",
    "F0154"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0164"
+  ],
   "history": [
    {
     "cycle": 48,
     "event": "created as contested",
     "reason": "This claim presents a three-regime taxonomy synthesizing multiple papers. While each regime references valid findings (Regime 1: Horowitz & Gingrich 2017/F0135-F0144; Regime 2: Ptaszynski 2019, Guarnieri et al. 2019/F0148-F0149; Regime 3: Koyuk & Seifert 2020, Miller et al. 2020/F0151), the claim is labeled 'verifiable' but is a conceptual synthesis/framework, not a single verifiable mathematical statement from a specific paper. Per Constitution Rule 4: 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise.' A classification taxonomy is conceptual. The claim should be type 'conceptual'. Additionally, the clean three-way partition may oversimplify blurred boundaries (e.g., quantum systems with both coherence and driving).",
     "at": "2026-12-06T13:35:10+00:00"
+   },
+   {
+    "cycle": 49,
+    "event": "status contested -> superseded (replaced by F0164)",
+    "reason": "F0156 was marked 'verifiable' and 'contested' but is a structural taxonomy/classification of TUR regimes, which Constitution Rule 4 requires to be type 'conceptual'. Claim 8 provides the corrected conceptual finding with explicit regime definitions, precise literature mapping, and acknowledgment that the taxonomy itself makes no universal quantitative prediction. | reviewer: F0156 is indeed a structural taxonomy and analytical framework, which Constitution Rule 4 mandates must be classified as 'conceptual' rather than 'verifiable'. Superseding it with Claim 8 corrects this classification.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0157",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Shiraishi-Saito-Tasaki (2016) universal trade-off: For any heat engine described by a Markov process with transition rates satisfying local detailed balance, the entropy production rate σ and heat current J_Q satisfy σ ≥ J_Q² / (χ k_B T_h T_c), where χ is the Onsager coefficient. This implies efficiency η and power P obey η ≤ η_C / (1 + (P / (η_C J_Q))²) where η_C = 1 - T_c/T_h is Carnot efficiency. A heat engine with nonvanishing power (P > 0) can never attain Carnot efficiency. Domain: Markov processes, arbitrary distance from equilibrium, no symmetry assumptions.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A Markov process heat engine with local detailed balance that achieves η = η_C while producing P > 0, or a mathematical error in the derivation of σ ≥ J_Q² / (χ k_B T_h T_c).",
+  "evidence": "arXiv:1605.00356v3 proves a general lower bound for dissipation in terms of square of heat current, establishing nonvanishing current implies dissipation, leading to universal power-efficiency trade-off.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1605.00356v3 (Shiraishi, Saito, Tasaki, 2016)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately summarizes the Shiraishi, Saito, & Tasaki (2016) universal trade-off relation between power and efficiency for Markovian heat engines with local detailed balance, backed by precise domain assumptions and refutation conditions.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Accurately summarizes the Shiraishi, Saito, & Tasaki (2016) universal trade-off relation between power and efficiency for Markovian heat engines with local detailed balance, backed by precise domain assumptions and refutation conditions.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0158",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Pietzonka & Seifert (2017/2018) power-efficiency-constancy trade-off: For steady-state heat engines operating between two reservoirs at temperatures T_h and T_c, the precision of power output (constancy) ε_P = Var(P)/⟨P⟩² satisfies ε_P ≥ 2k_B / ΔS_tot × f(η/η_C) where f(x) = (1-x)²/x² for x ∈ (0,1). Equivalently, the trade-off relation is ⟨P⟩²/Var(P) ≤ (ΔS_tot/2k_B) × (η/η_C)²/(1-η/η_C)². Only two of {high power, high efficiency, high constancy} can be simultaneously achieved. Domain: Autonomous steady-state heat engines with time-independent driving, Markovian dynamics.",
+  "type": "verifiable",
+  "confidence": 0.94,
+  "refutation_condition": "A steady-state heat engine operating at η/η_C > 0 with ⟨P⟩²/Var(P) > (ΔS_tot/2k_B) × (η/η_C)²/(1-η/η_C)², or a counterexample Markovian steady-state engine violating the bound.",
+  "evidence": "arXiv:1705.05817v3 proves universal bound unifying power, efficiency, and constancy for steady-state heat engines; illustrated with quantum dot solar cell and Brownian gyrator models.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1705.05817v3 (Pietzonka, Seifert, 2017/2018)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Correctly captures the Pietzonka & Seifert (2017/2018) power-efficiency-constancy trade-off for autonomous steady-state heat engines, with sound verifiable structure and appropriate citations.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0152"
+  ],
+  "needed_by": [
+   "F0167"
+  ],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Correctly captures the Pietzonka & Seifert (2017/2018) power-efficiency-constancy trade-off for autonomous steady-state heat engines, with sound verifiable structure and appropriate citations.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0159",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Miller et al. (2020) slowly-driven quantum heat engine TUR: For quantum heat engines operating in the periodic slow-driving regime (quasi-static limit), the power fluctuations satisfy Var(P)/⟨P⟩² ≥ (2/ΔS_cycle) - C_Q, where ΔS_cycle is entropy production per cycle and C_Q ≥ 0 is a quantum correction term from non-adiabatic coherence. Unlike steady-state engines where Var(P)/⟨P⟩² diverges as η → η_C, slowly-driven engines allow finite power with small fluctuations near Carnot efficiency. Domain: Periodically driven quantum systems, slow-driving (τ → ∞), Lindblad master equation with time-dependent Hamiltonian H(t)=H(t+T).",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "A slowly-driven periodic quantum heat engine where Var(P)/⟨P⟩² < (2/ΔS_cycle) - C_Q, or proof that steady-state TUR bound Var(P)/⟨P⟩² ≥ 2/ΔS_tot holds for all periodic engines near Carnot efficiency.",
+  "evidence": "arXiv:2006.07316v5 analyzes slow-driving regime TUR, showing less restrictive bound than steady-state, illustrated with single-ion heat engine model. Matches F0153 (supported, confidence 0.85).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2006.07316v5 (Miller, Mohammady, Perarnau-Llobet, Guarnieri, 2020)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Well-formulated verifiable claim on the slow-driving quantum heat engine TUR from Miller et al. (2020), correctly identifying the non-adiabatic quantum correction term C_Q and build links.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0151",
+   "F0153"
+  ],
+  "needed_by": [
+   "F0165"
+  ],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Well-formulated verifiable claim on the slow-driving quantum heat engine TUR from Miller et al. (2020), correctly identifying the non-adiabatic quantum correction term C_Q and build links.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0160",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Koyuk & Seifert (2018) generalized TUR for periodically driven systems: For time-periodically driven Markov jump processes and overdamped Langevin systems with period T, the uncertainty product for time-integrated currents satisfies Q = Var(J_τ) σ_eff τ / ⟨J_τ⟩² ≥ 2, where σ_eff = (1/T) ∫_0^T dt σ(t) p_ss(t)/p_ss^eff is an effective entropy production rate using an effective stationary distribution p_ss^eff. The conventional TUR (Q ≥ 2 with σ) is recovered for time-independent driving and fast-driving limit. Domain: Periodic driving, Markov jump processes and overdamped Langevin, finite τ, periodic steady state.",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A periodically driven Markov process satisfying the conditions for which the generalized TUR with σ_eff is violated, or proof that the conventional TUR with σ holds for all periodic protocols.",
+  "evidence": "arXiv:1809.02113v2 derives generalization of TUR to periodically driven systems, applies to work performed by changing energy levels in heat engines/molecular machines.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1809.02113v2 (Koyuk, Seifert, Pietzonka, 2018)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately formulates the Koyuk & Seifert (2018) generalized TUR for periodically driven systems using an effective stationary distribution and entropy production rate.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0137"
+  ],
+  "needed_by": [
+   "F0169"
+  ],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Accurately formulates the Koyuk & Seifert (2018) generalized TUR for periodically driven systems using an effective stationary distribution and entropy production rate.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0161",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Chun & Park (2025) finite-time quantum harmonic Otto engine power-efficiency trade-off: For a quantum harmonic oscillator Otto cycle with arbitrary finite-time adiabatic protocols, the power P and efficiency η satisfy P ≤ (η_C - η) × g(τ, coherence) where g is a protocol-dependent function. Power vanishes as η approaches the quantum mechanical efficiency bound η_Q ≤ η_C (strictly smaller due to quantum coherence generation). Maximum power is achieved when quantum coherence generation during adiabats is minimized. Domain: Finite-time quantum Otto cycle, harmonic oscillator working medium, phase-space quasi-probability representation, arbitrary time-dependent adiabatic protocols.",
+  "type": "verifiable",
+  "confidence": 0.88,
+  "refutation_condition": "A finite-time quantum harmonic Otto engine achieving η = η_Q with P > 0, or a protocol where coherence generation increases power at maximum efficiency.",
+  "evidence": "arXiv:2501.11317v1 derives universal trade-off using phase-space approach, shows power vanishes at quantum efficiency bound, identifies coherence minimization as condition for maximum power.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2501.11317v1 (Chun, Park, 2025)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Faithfully represents the Chun & Park (2025) finite-time quantum harmonic Otto engine power-efficiency trade-off and phase-space quantum efficiency bound.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Faithfully represents the Chun & Park (2025) finite-time quantum harmonic Otto engine power-efficiency trade-off and phase-space quantum efficiency bound.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0162",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Singh et al. (2022) TUR in maser heat engines with coherence: For nondegenerate three-level and degenerate four-level maser heat engines, the standard TUR (Q ≥ 2) is violated in the high-temperature limit for both three-level configurations. For the degenerate four-level engine, noise-induced coherence can either suppress or enhance relative power fluctuations depending on parametric regime. TUR is invariant under simultaneous rescaling of matter-field and system-bath couplings. Domain: Maser heat engines (three-level nondegenerate, four-level degenerate), Lindblad master equation, high-temperature limit.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "A maser heat engine in the high-temperature limit where standard TUR Q ≥ 2 holds for the three-level configurations, or a four-level engine where noise-induced coherence does not affect TUR violation/enhancement as predicted.",
+  "evidence": "arXiv:2211.08377v2 investigates TUR in maser engines, finds standard TUR violation in high-T limit for three-level, and coherence-dependent effects in four-level engines.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2211.08377v2 (Singh, Shaghaghi, Müstecaplıoğlu, Rosa, 2022)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Correctly states Singh et al. (2022) results on TUR violation in maser heat engines and noise-induced coherence effects in degenerate configurations.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0149"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Correctly states Singh et al. (2022) results on TUR violation in maser heat engines and noise-induced coherence effects in degenerate configurations.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0163",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "Lu et al. (2022) geometric TUR in periodically driven thermoelectric engines: For periodically driven thermoelectric heat engines, the TUR contains a Berry-phase-like geometric contribution: Q ≥ 2 + geometric_term, where the geometric term originates from non-vanishing geometric effects in the periodic protocol. This modified TUR allows periodically driven engines to outperform steady-state analogs in the power-efficiency-constancy trade-off. Domain: Generic thermoelectric heat engines, periodic control protocol, two-terminal quantum dot model, geometric phase contributions.",
+  "type": "verifiable",
+  "confidence": 0.88,
+  "refutation_condition": "A periodically driven thermoelectric engine where the geometric contribution to TUR vanishes identically for all protocols, or where the steady-state TUR bound is never exceeded.",
+  "evidence": "arXiv:2201.02477v1 uncovers Berry-phase-like geometric contribution to TUR in periodically driven engines, proves they can outperform steady-state analogs, illustrates with analytically solvable quantum dot model.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2201.02477v1 (Lu, Wang, Peng, Wang, Jiang, Ren, 2022)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately represents Lu et al. (2022) regarding the geometric Berry-phase-like contribution to the TUR in periodically driven thermoelectric engines.",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0151"
+  ],
+  "needed_by": [
+   "F0169"
+  ],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as supported",
+    "reason": "Accurately represents Lu et al. (2022) regarding the geometric Berry-phase-like contribution to the TUR in periodically driven thermoelectric engines.",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0164",
+  "cycle": 49,
+  "task_id": "T32",
+  "statement": "F0156 is a conceptual structural taxonomy of TUR regimes, not a verifiable claim. It should be type 'conceptual' (Constitution Rule 4: classification taxonomies and analytical frameworks are conceptual). The three regimes are: (1) Classical steady-state Markov: Var(J_τ)/⟨J_τ⟩² ≥ 2/(σ τ) for all τ > 0 (Horowitz & Gingrich 2017); (2) Quantum steady-state Lindblad: Q ≥ 2 preserved under KMS detailed balance and [ρ_ss, H] = 0; Q < 2 allowed with stationary coherences (Ptaszynski 2019, Guarnieri et al. 2019); (3) Time-dependent/periodic driving: Q ≥ 2 replaced by protocol-dependent bounds (Koyuk & Seifert 2020, Miller et al. 2020), enabling cyclic engines to bypass steady-state trade-offs. This taxonomy describes the structural landscape but makes no universal quantitative prediction itself.",
+  "type": "conceptual",
+  "confidence": 0.95,
+  "refutation_condition": "Demonstration that this three-regime taxonomy mischaracterizes the published literature (e.g., steady-state quantum TURs are not captured by regime 2, or time-dependent bounds don't enable bypassing steady-state trade-offs), or that a single universal TUR formula covers all three regimes without modification.",
+  "evidence": "Synthesis of F0135-F0154: F0152 (classical finite-time), F0148/F0149 (quantum steady-state coherence effects), F0153/F0154 (time-dependent driving), F0151 (fluctuation-theorem TUR). F0156 originally marked verifiable/contested; correction to conceptual type aligns with Constitution Rule 4.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0149",
+   "F0150",
+   "F0151",
+   "F0152",
+   "F0153",
+   "F0154",
+   "F0156"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Correctly reformulates finding F0156 as a conceptual structural taxonomy in compliance with Constitution Rule 4 (classification taxonomies and analytical frameworks are conceptual).",
+  "created_at": "2026-12-07T14:16:48+00:00",
+  "updated_at": "2026-12-07T14:16:48+00:00",
+  "builds_on": [
+   "F0135",
+   "F0137",
+   "F0148",
+   "F0149",
+   "F0150",
+   "F0151",
+   "F0152",
+   "F0153",
+   "F0154",
+   "F0156"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 49,
+    "event": "created as conceptual",
+    "reason": "Correctly reformulates finding F0156 as a conceptual structural taxonomy in compliance with Constitution Rule 4 (classification taxonomies and analytical frameworks are conceptual).",
+    "at": "2026-12-07T14:16:48+00:00"
+   },
+   {
+    "cycle": 49,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0156 (check whether to rely on F0164)",
+    "at": "2026-12-07T14:16:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0165",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "For single-ion heat engines operating in the periodic slow-driving regime (e.g., trapped 40Ca+ or 171Yb+ ion Otto/Stirling cycles), power output fluctuations Var(P) and mean power <P> satisfy the modified quantum TUR Var(P)/<P>² ≥ (2 / ΔS_cycle) - C_Q, where ΔS_cycle is the cycle entropy production and C_Q ≥ 0 accounts for non-adiabatic quantum corrections. Unlike steady-state engines where power relative variance diverges as efficiency approaches Carnot (η → η_C), trapped-ion cyclic engines allow finite, high-constancy power near Carnot efficiency, testable via motional phonon state tomographic readout.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "An experimental realization or open-system simulation of a single-ion heat engine in the slow-driving regime demonstrating that power relative fluctuations strictly obey the uncorrected steady-state TUR bound Var(P)/<P>² ≥ 2/ΔS_cycle with mandatory divergence at Carnot efficiency, disproving the existence of the quantum correction term C_Q.",
+  "evidence": "Derived theoretically by Miller, Mohammady, Perarnau-Llobet, and Guarnieri (2020, Phys. Rev. Lett. 125, 160602; arXiv:2006.07316) for periodically driven quantum systems and demonstrated explicitly for single-ion heat engines. Experimental single-ion heat engines have been built (Rossnagel et al. 2016 Science 352, 325; Lindenfels et al. 2019 Phys. Rev. Lett. 123, 080602), confirming single-particle thermodynamic cycles and motional phonon counting capabilities.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/2006.07316",
+   "https://doi.org/10.1103/PhysRevLett.125.160602",
+   "https://doi.org/10.1126/science.aad6320",
+   "https://doi.org/10.1103/PhysRevLett.123.080602"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately reflects Miller et al. (2020) PRL 125, 160602 on the modified TUR for slowly driven quantum heat engines, with correct mathematical form Var(P)/⟨P⟩² ≥ 2/ΔS_cycle - C_Q (C_Q ≥ 0). The distinction from steady-state TUR divergence at Carnot efficiency is correctly stated. Experimental platforms (Rossnagel 2016, Lindenfels 2019) exist and motional phonon tomography is a valid readout method. Refutation condition is precise and appropriate. Confidence 0.9 is honest given the theory is established but the exact experimental test of the C_Q term is pending.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0153",
+   "F0159"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as supported",
+    "reason": "Claim accurately reflects Miller et al. (2020) PRL 125, 160602 on the modified TUR for slowly driven quantum heat engines, with correct mathematical form Var(P)/⟨P⟩² ≥ 2/ΔS_cycle - C_Q (C_Q ≥ 0). The distinction from steady-state TUR divergence at Carnot efficiency is correctly stated. Experimental platforms (Rossnagel 2016, Lindenfels 2019) exist and motional phonon tomography is a valid readout method. Refutation condition is precise and appropriate. Confidence 0.9 is honest given the theory is established but the exact experimental test of the C_Q term is pending.",
+    "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0166",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "In autonomous and driven superconducting circuit heat engines (transmon qubits and microwave resonators coupled to engineered thermal reservoirs), non-equilibrium steady states with stationary energy-basis coherences allow the heat current TUR parameter Q = Var(J_Q) σ τ / <J_Q>² to drop strictly below the classical lower bound of 2 (Q < 2). Measurement of microwave photon statistics and heat currents via cQED heterodyne/homodyne detection or threshold photon counting provides a direct protocol for experimental verification of coherence-induced TUR violations.",
+  "type": "verifiable",
+  "confidence": 0.88,
+  "refutation_condition": "An experimental measurement of heat current variance and entropy production in a steady-state superconducting transmon heat engine with non-zero stationary coherence showing Q ≥ 2 for all driving powers and coupling parameters, or a proof that microwave photon measurement backaction strictly enforces Q ≥ 2.",
+  "evidence": "Theoretical framework established by Guarnieri, Landi, Clark, and Goold (2019, Phys. Rev. Res. 1, 033021; arXiv:1901.10428) showing that non-commuting jump operators and stationary coherences break the classical rate function quadratic bound in Lindbladian NESS. Experimental superconducting heat engine platforms have been demonstrated (Ronzani et al. 2018 Nat. Phys. 14, 491; Senior et al. 2020 Phys. Rev. Lett. 125, 180601), providing the cQED architecture required for photon counting TUR tests.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1901.10428",
+   "https://doi.org/10.1103/PhysRevResearch.1.033021",
+   "https://doi.org/10.1038/s41567-018-0144-x",
+   "https://doi.org/10.1103/PhysRevLett.125.180601"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim correctly summarizes Guarnieri et al. (2019) Phys. Rev. Res. 1, 033021 on Q < 2 violations in Lindbladian NESS with stationary coherences, and maps it to superconducting circuit platforms (Ronzani 2018, Senior 2020) with cQED photon counting as the measurement protocol. The TUR parameter Q = Var(J_Q)στ/⟨J_Q⟩² is correctly defined. Refutation condition is sharp (experimental Q ≥ 2 for all parameters or proof of measurement backaction enforcing Q ≥ 2). Confidence 0.88 appropriately reflects that the platform-specific demonstration is a proposal, not yet realized.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as supported",
+    "reason": "Claim correctly summarizes Guarnieri et al. (2019) Phys. Rev. Res. 1, 033021 on Q < 2 violations in Lindbladian NESS with stationary coherences, and maps it to superconducting circuit platforms (Ronzani 2018, Senior 2020) with cQED photon counting as the measurement protocol. The TUR parameter Q = Var(J_Q)στ/⟨J_Q⟩² is correctly defined. Refutation condition is sharp (experimental Q ≥ 2 for all parameters or proof of measurement backaction enforcing Q ≥ 2). Confidence 0.88 appropriately reflects that the platform-specific demonstration is a proposal, not yet realized.",
+    "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0167",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "In double quantum dot (DQD) thermoelectric heat engines attached to source and drain leads at distinct chemical potentials and temperatures, coherent inter-dot electron tunneling (matrix element t_c) generates stationary quantum coherence in the energy eigenbasis. In the regime where coherent tunneling dominates over lead relaxation (t_c >> Γ), unitary Rabi oscillations suppress Poissonian shot noise relative to dissipative tunneling transitions, yielding a TUR ratio Q = Var(I) σ τ / <I>² < 2 (down to Q ≈ 1 in the coherent limit), thereby bypassing the Pietzonka-Seifert classical power-efficiency-constancy trade-off.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "Full counting statistics (FCS) measurement of electronic current noise and entropy production in a coherent double quantum dot thermoelectric engine demonstrating that Q = Var(I) σ τ / <I>² ≥ 2 for all ratios of t_c/Γ, or proof that Coulomb interactions strictly prevent Q < 2 in double dot setups.",
+  "evidence": "Proved theoretically by Ptaszynski (2018 Phys. Rev. B 98, 085425; arXiv:1805.11301) using exact Levitov-Lesovik non-interacting transport formulas and quantum master equations for interacting electrons, and expanded in Ptaszynski (2019 Phys. Rev. B 100, 035415). DQD thermoelectric heat engines have been realized experimentally (Josefsson et al. 2018 Nat. Nanotech. 13, 920), establishing platform feasibility.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1805.11301",
+   "https://doi.org/10.1103/PhysRevB.98.085425",
+   "https://doi.org/10.1103/PhysRevB.100.035415",
+   "https://doi.org/10.1038/s41565-018-0200-5"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim faithfully represents Ptaszynski (2018 PRB 98, 085425; 2019 PRB 100, 035415) on coherence-enhanced constancy in double quantum dots, with the correct regime (t_c >> Γ), mechanism (unitary Rabi oscillations suppressing Poissonian noise), and predicted Q ≈ 1 in the coherent limit. Experimental platform (Josefsson 2018 Nat. Nanotech.) is established. The bypass of the Pietzonka-Seifert trade-off (F0158) is correctly noted. Refutation condition (FCS measurement showing Q ≥ 2 for all t_c/Γ or proof that Coulomb interactions prevent Q < 2) is exact. Confidence 0.92 is justified by the strength of the theoretical derivation and platform maturity.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149",
+   "F0158"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as supported",
+    "reason": "Claim faithfully represents Ptaszynski (2018 PRB 98, 085425; 2019 PRB 100, 035415) on coherence-enhanced constancy in double quantum dots, with the correct regime (t_c >> Γ), mechanism (unitary Rabi oscillations suppressing Poissonian noise), and predicted Q ≈ 1 in the coherent limit. Experimental platform (Josefsson 2018 Nat. Nanotech.) is established. The bypass of the Pietzonka-Seifert trade-off (F0158) is correctly noted. Refutation condition (FCS measurement showing Q ≥ 2 for all t_c/Γ or proof that Coulomb interactions prevent Q < 2) is exact. Confidence 0.92 is justified by the strength of the theoretical derivation and platform maturity.",
+    "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0168",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "For open quantum systems governed by Markovian Lindblad master equations dρ/dt = -i[H, ρ] + D(ρ), the classical thermodynamic uncertainty relation ratio Q = Var(J) σ τ / <J>² ≥ 2 is preserved if the Lindbladian satisfies KMS detailed balance and the steady state commutes with the system Hamiltonian ([ρ_ss, H] = 0). When non-commuting jump operators or non-vanishing stationary coherences ([ρ_ss, H] ≠ 0) are present, tilted Liouvillian large-deviation analysis proves that Q < 2 can be attained, establishing stationary quantum coherence as a thermodynamic resource for noise suppression.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "A rigorous mathematical proof showing that all finite-dimensional Lindblad master equations satisfy Q ≥ 2 regardless of whether [ρ_ss, H] = 0 or [ρ_ss, H] ≠ 0, or an open quantum system experiment demonstrating that stationary coherences cannot lower current noise relative to entropy production.",
+  "evidence": "Proven by Guarnieri et al. (2019 Phys. Rev. Res. 1, 033021) and Ptaszynski (2018 PRB / 2019 PRB). The tilted Liouvillian L_k(z) for current counting shows that quantum coherence alters the curvature of the scaled cumulant generating function λ(k), invalidating the classical quadratic rate function bound I(j) ≤ σ/(4<j>²)(j - <j>)².",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://arxiv.org/abs/1901.10428",
+   "https://doi.org/10.1103/PhysRevResearch.1.033021",
+   "https://doi.org/10.1103/PhysRevB.98.085425"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim is a precise restatement of the core theoretical result in F0149 (Guarnieri et al. 2019; Ptaszynski 2018/2019): Q ≥ 2 holds under KMS detailed balance and [ρ_ss, H] = 0; violations Q < 2 occur with non-commuting jump operators or stationary coherences ([ρ_ss, H] ≠ 0). This is a verifiable mathematical claim about Lindbladian structure. Refutation condition (universal proof of Q ≥ 2 or experimental demonstration that coherences cannot lower noise) is correct. Confidence 0.92 matches the rigor of the tilted-Liouvillian derivation.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as supported",
+    "reason": "Claim is a precise restatement of the core theoretical result in F0149 (Guarnieri et al. 2019; Ptaszynski 2018/2019): Q ≥ 2 holds under KMS detailed balance and [ρ_ss, H] = 0; violations Q < 2 occur with non-commuting jump operators or stationary coherences ([ρ_ss, H] ≠ 0). This is a verifiable mathematical claim about Lindbladian structure. Refutation condition (universal proof of Q ≥ 2 or experimental demonstration that coherences cannot lower noise) is correct. Confidence 0.92 matches the rigor of the tilted-Liouvillian derivation.",
+    "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0169",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "In periodically driven quantum dot thermoelectric engines subjected to cyclic gate voltage and temperature protocols, the uncertainty product for time-integrated charge currents satisfies the geometric quantum TUR Q = Var(J) σ_eff τ / <J>² ≥ 2 + Q_geo, where Q_geo is a geometric Berry-phase-like contribution derived from the curvature of the driving protocol in control parameter space. Depending on the cycle direction and protocol geometry, Q_geo can modify the trade-off, enabling cyclic quantum dot engines to achieve higher current constancy than steady-state analogs.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "Demonstration that for all cyclic driving protocols in quantum dot thermoelectrics, Q_geo vanishes identically or fails to alter the effective TUR bound below or above the steady-state value 2.",
+  "evidence": "Derived by Lu, Wang, Jiang, and Ren (2022 Phys. Rev. Lett. 128, 100609) using geometric phase theory in non-equilibrium thermodynamics and full counting statistics for periodically driven open quantum systems.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://doi.org/10.1103/PhysRevLett.128.100609"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim accurately captures Lu et al. (2022) PRL 128, 100609 on the geometric quantum TUR for periodically driven thermoelectric engines (quantum dot model). The formula Q ≥ 2 + Q_geo with Berry-phase-like Q_geo from protocol curvature in control space is correctly stated, including the sign dependence on cycle direction enabling higher constancy (lower effective bound) than steady-state analogs. Refutation condition (Q_geo vanishes or fails to alter the bound for all protocols) is appropriate. Confidence 0.9 is warranted by the peer-reviewed derivation.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0160",
+   "F0163"
+  ],
+  "needed_by": [
+   "F0170"
+  ],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as supported",
+    "reason": "Claim accurately captures Lu et al. (2022) PRL 128, 100609 on the geometric quantum TUR for periodically driven thermoelectric engines (quantum dot model). The formula Q ≥ 2 + Q_geo with Berry-phase-like Q_geo from protocol curvature in control space is correctly stated, including the sign dependence on cycle direction enabling higher constancy (lower effective bound) than steady-state analogs. Refutation condition (Q_geo vanishes or fails to alter the bound for all protocols) is appropriate. Confidence 0.9 is warranted by the peer-reviewed derivation.",
+    "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0170",
+  "cycle": 50,
+  "task_id": "T34",
+  "statement": "A structural taxonomy of leading experimental platforms for testing quantum Thermodynamic Uncertainty Relations partitions experimental feasibility into three distinct regimes: (1) Trapped Ion Engines (motional phonon state readout, periodic slow-driving TUR, non-divergent power fluctuations near Carnot efficiency); (2) Superconducting Circuit Engines (cQED microwave photon counting, NESS quantum TUR violations Q < 2 via driven transmon coherences); (3) Quantum Dot Thermoelectrics (full electron counting statistics, steady-state coherence-enhanced constancy Q < 2 and cyclic geometric TUR Q_geo).",
+  "type": "conceptual",
+  "confidence": 0.92,
+  "refutation_condition": "Demonstration that this three-platform classification fails to encompass the major experimental avenues for testing quantum TURs, or that none of these three platforms can experimentally distinguish Q < 2 from Q ≥ 2 due to fundamental measurement backaction limits.",
+  "evidence": "Synthesized from experimental heat engine realizations and TUR proposals across trapped ions (Rossnagel 2016, Miller 2020), superconducting circuits (Ronzani 2018, Guarnieri 2019), and quantum dots (Josefsson 2018, Ptaszynski 2018, Lu 2022).",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "https://doi.org/10.1126/science.aad6320",
+   "https://doi.org/10.1038/s41567-018-0144-x",
+   "https://doi.org/10.1038/s41565-018-0200-5",
+   "https://doi.org/10.1103/PhysRevLett.125.160602",
+   "https://doi.org/10.1103/PhysRevResearch.1.033021",
+   "https://doi.org/10.1103/PhysRevB.98.085425",
+   "https://doi.org/10.1103/PhysRevLett.128.100609"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim is correctly typed as 'conceptual' (Constitution Rule 4: taxonomies are conceptual). It synthesizes the five verifiable claims and established literature (F0164, experimental papers, theoretical proposals) into a three-platform classification that accurately partitions the leading experimental avenues. Refutation condition addresses both completeness and fundamental measurability limits. Confidence 0.92 reflects the quality of the synthesis.",
+  "created_at": "2026-12-07T14:27:46+00:00",
+  "updated_at": "2026-12-07T14:27:46+00:00",
+  "builds_on": [
+   "F0164",
+   "F0165",
+   "F0166",
+   "F0167",
+   "F0168",
+   "F0169"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 50,
+    "event": "created as conceptual",
+    "reason": "Claim is correctly typed as 'conceptual' (Constitution Rule 4: taxonomies are conceptual). It synthesizes the five verifiable claims and established literature (F0164, experimental papers, theoretical proposals) into a three-platform classification that accurately partitions the leading experimental avenues. Refutation condition addresses both completeness and fundamental measurability limits. Confidence 0.92 reflects the quality of the synthesis.",
+    "at": "2026-12-07T14:27:46+00:00"
+   },
+   {
+    "cycle": 50,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0164",
+    "at": "2026-12-07T14:27:46+00:00"
    }
   ]
  }

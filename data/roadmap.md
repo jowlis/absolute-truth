@@ -1,4 +1,4 @@
-# Roadmap (version 44, cycle 48)
+# Roadmap (version 47, cycle 51)
 
 **Mission:** Absolute Truth
 
@@ -165,10 +165,19 @@ Legend: ○ proposed  ▶ active  ✓ done  ✗ abandoned
     - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Finite-time dynamic quantum TUR (Horowitz & Gingrich 2020, Miller et al. 2021); (2) Time-dependent driving protocols and transient fluctuation bounds; (3) Comparison with steady-state TURs.
     - Why it matters: Third focused task in the T29 split. Finite-time TURs extend the steady-state results to driven, time-dependent protocols relevant for quantum heat engines and control.
     - Last change (cycle 48, Nemotron): active -> done. worker and reviewer agree the goal was met
-  - ○ **[T32] Catalogue and verify operational trade-offs in quantum heat engines via TURs** (proposed)
+  - ✓ **[T32] Catalogue and verify operational trade-offs in quantum heat engines via TURs** (done)
     - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Power-efficiency-dissipation trade-offs in quantum heat engines derived from TURs; (2) Universal bounds on engine performance (e.g., power-efficiency uncertainty relations); (3) Experimental proposals or demonstrations.
     - Why it matters: Final focused task in the T29 split. Connects TUR formalism to operational thermodynamic tasks, completing the M3 quantum non-equilibrium thermodynamics catalogue.
+    - Last change (cycle 49, Gemini): active -> done. worker and reviewer agree the goal was met
   - ✓ **[T33] Resolve contested F0138: Correct Gingrich et al. (2016) classical TUR proof statement** (done)
     - Goal: Formulate a corrected, mathematically exact finding to supersede contested F0138 and F0139, fixing the factor-of-2 prefactor error in the SCGF / rate-function bound (ensuring I''(⟨j⟩) ≤ σ / (2 ⟨j⟩²) so that 1 / (⟨j⟩² I''(⟨j⟩)) yields Var(J_τ)/⟨J_τ⟩² ≥ 2 / (σ τ)) and maintaining strictly consistent current normalization throughout.
     - Why it matters: F0138 is the only contested finding in the classical TUR catalogue (F0135-F0138). Its mathematical errors invert the proof logic and would mislead downstream quantum TUR work (T30-T32). Resolving it restores a sound foundation before extending to quantum regimes.
     - Last change (cycle 45, Gemini): active -> done. worker and reviewer agree the goal was met
+  - ✓ **[T34] Catalogue experimental proposals and demonstrations of quantum TURs in heat engines** (done)
+    - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Experimental proposals for testing quantum TURs in single-ion heat engines (trapped ions); (2) Superconducting circuit heat engine implementations and TUR tests; (3) Quantum dot thermoelectric heat engines and TUR measurements; (4) Experimental demonstrations of TUR violations via quantum coherence (Ptaszynski 2019, Guarnieri et al. 2019 predictions); (5) Current experimental status, quantitative predictions, and feasibility assessments for each platform.
+    - Why it matters: Cycle 49 (T32) completed the theoretical catalogue of quantum heat engine TURs and trade-offs (F0157-F0163). The natural next step is to map theoretical predictions to experimental reality, establishing which bounds have been tested, which are testable with current technology, and what quantitative signatures distinguish quantum from classical thermodynamic behavior. This completes the M3 arc from abstract bounds to empirical verification.
+    - Last change (cycle 50, Nemotron): active -> done. worker and reviewer agree the goal was met
+  - ▶ **[T35] Catalogue and verify non-Markovian and strong-coupling Quantum TURs** (active)
+    - Goal: Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Non-Markovian quantum TURs and memory-induced fluctuation bounds (e.g., Strasberg 2019, Potts & Samuels 2021); (2) Strong-coupling quantum thermodynamic bounds and bath-correlation effects on entropy production and current variance; (3) Comparison of Markovian vs non-Markovian bounds and conditions under which memory effects enhance or suppress relative current fluctuations Q.
+    - Why it matters: Extends M3 quantum non-equilibrium thermodynamics (T27-T34) beyond the weak-coupling Markovian limit, establishing how environmental memory, reservoir correlations, and strong coupling modify fundamental precision and fluctuation bounds in open quantum systems.
+    - Last change (cycle 51, Gemini): proposed -> active. chosen by the planner: Following the successful cataloguing of steady-state, cyclic, and experimental quantum heat engine TURs (T29-T34), the natural next step in M3 physical information and thermodynamic bounds is extending the framework to non-Markovian open systems and strong reservoir coupling.
