@@ -32,6 +32,12 @@ class AdapterTests(unittest.TestCase):
                          {"name": "run_python", "arguments": '{"code": "print(1)"}'})
         self.assertEqual(out[2], {"role": "tool", "tool_call_id": "c1", "content": "1"})
 
+    def test_empty_reply_without_tool_calls_is_never_sent_empty(self):
+        out = _to_openai([{"role": "user", "content": "task"},
+                          {"role": "assistant", "content": "", "tool_calls": [], "raw": None},
+                          {"role": "user", "content": "again"}])
+        self.assertTrue(out[1]["content"])
+
 
 
 class FakeStream:
@@ -102,6 +108,17 @@ class StreamingTests(unittest.TestCase):
         reply = self.run_stream(FakeStream([chunk(content="x" * 40)]))
         self.assertGreater(reply.input_tokens, 0)
         self.assertEqual(reply.output_tokens, 11)
+
+    def test_refused_request_is_rejected_not_retried(self):
+        from agents.openai_compat_agent import _http as httpx
+        import openai
+        from agents.base import Rejected
+        response = httpx.Response(400, request=httpx.Request("POST", "https://example.invalid"))
+        error = openai.BadRequestError("Invalid request", response=response, body=None)
+        with self.mock.patch.object(self.agent.client.chat.completions, "create",
+                                    side_effect=error):
+            with self.assertRaises(Rejected):
+                self.agent._chat("system", [{"role": "user", "content": "hi"}], [])
 
     def test_connection_dropping_mid_stream_is_temporary(self):
         from agents.base import Transient

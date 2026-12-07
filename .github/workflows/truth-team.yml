@@ -10,6 +10,10 @@ on:
     # quota resets (midnight Pacific = 08:00 UTC in winter, 07:00 in summer) and before
     # the busy US daytime. An odd minute avoids the crowded start of the hour.
     - cron: "43 3 * * *"
+    # Backup start: 07:13 UTC. GitHub sometimes starts a scheduled run a whole day late or
+    # drops it (Nov 30 and Dec 2, 2026). Whichever start comes first does the day's run;
+    # the other one sees the day's results and skips itself (see "Already ran today?").
+    - cron: "13 7 * * *"
   workflow_dispatch:
     inputs:
       cycles:
@@ -51,8 +55,25 @@ jobs:
             sleep $(( reset - now ))
           fi
 
+      - name: Already ran today?
+        # Gemini's free quota day starts at 08:00 UTC. A scheduled start (the main one or the
+        # backup) skips itself if a truth run already saved results since then.
+        # Starting by hand ("Run workflow") always runs.
+        id: today
+        if: steps.kill.outputs.stop != 'true' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d "today 08:00" +%Y-%m-%dT%H:%M:%SZ)
+          count=$(gh api "repos/${{ github.repository }}/commits?since=$since&per_page=100" \
+            --jq '[.[] | select(.commit.message | startswith("Truth team run"))] | length')
+          if [ "$count" -gt 0 ]; then
+            echo "The truth team already ran since $since: no second run today."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Private folder
-        if: steps.kill.outputs.stop != 'true'
+        if: steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           repository: ${{ env.PRIVATE_REPO }}
@@ -60,28 +81,28 @@ jobs:
           path: private
 
       - uses: actions/setup-python@v5
-        if: steps.kill.outputs.stop != 'true'
+        if: steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         with:
           python-version: "3.13"
           cache: pip
 
       - name: Install
-        if: steps.kill.outputs.stop != 'true'
+        if: steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Run the truth team
-        if: steps.kill.outputs.stop != 'true'
+        if: steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: python run.py --team truth --cycles "${{ inputs.cycles || '3' }}"
 
       - name: Build the website
-        if: always() && steps.kill.outputs.stop != 'true'
+        if: always() && steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         run: python website/build.py
 
       - name: Save results
-        if: always() && steps.kill.outputs.stop != 'true'
+        if: always() && steps.kill.outputs.stop != 'true' && steps.today.outputs.skip != 'true'
         run: |
           git config --global user.name "absolute-truth-bot"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"

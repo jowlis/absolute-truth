@@ -10,7 +10,8 @@ import time
 
 import openai
 
-from agents.base import Agent, RateLimited, Reply, ToolCall, Transient, estimate_tokens
+from agents.base import (Agent, RateLimited, Rejected, Reply, ToolCall, TooSlow, Transient,
+                         estimate_tokens)
 
 try:  # the HTTP library the openai package uses (httpx2 in recent versions, httpx before)
     import httpx2 as _http
@@ -51,6 +52,8 @@ class OpenAICompatAgent(Agent):
                 text, calls, usage, finish = self._collect(stream)
         except openai.RateLimitError as e:
             raise RateLimited(str(e)) from e
+        except openai.BadRequestError as e:
+            raise Rejected(f"{type(e).__name__}: {e}") from e
         except (openai.InternalServerError, openai.APIConnectionError) as e:  # incl. timeouts
             raise Transient(f"{type(e).__name__}: {e}") from e
         except NETWORK_ERRORS as e:   # a connection problem in the middle of the stream
@@ -94,7 +97,7 @@ class OpenAICompatAgent(Agent):
                         slot["arguments"] += tc.function.arguments or ""
             now = time.monotonic()
             if now - started > limit:
-                raise Transient(f"the reply took longer than {limit} seconds")
+                raise TooSlow(f"the reply took longer than {limit} seconds")
             if now - last_note > 60:
                 written = sum(len(p) for p in parts)
                 self.say(f"{self.cfg['model']} is still working "
@@ -130,7 +133,11 @@ def _to_openai(messages: list) -> list:
         if m["role"] == "user":
             out.append({"role": "user", "content": m["content"]})
         elif m["role"] == "assistant":
-            item = {"role": "assistant", "content": m["content"] or ""}
+            # Some providers refuse an empty assistant message (HTTP 400). A reply can be
+            # empty when the model spent its whole output limit thinking, so say so.
+            content = m["content"] or ("" if m.get("tool_calls") else
+                                       "[this reply was cut off before any answer text]")
+            item = {"role": "assistant", "content": content}
             if m.get("tool_calls"):
                 item["tool_calls"] = [
                     {"id": c.id, "type": "function",

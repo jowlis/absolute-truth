@@ -3,7 +3,7 @@
 Read this together with `CLAUDE.md` (the principles every session follows) and `README.md`
 (how to run and read everything). This file records what was decided, why, where things
 stand, and what to watch, so that any new session or Claude Project can continue without
-losing anything. Last updated: 2026-11-27.
+losing anything. Last updated: 2026-12-07.
 
 ## Where everything lives
 
@@ -71,6 +71,14 @@ losing anything. Last updated: 2026-11-27.
   day's quota. The resource team starts when the truth run ends (`workflow_run`), so
   truth always comes first; a backup schedule at 14:37 UTC runs it only if no resource
   run started in the last 20 hours (e.g. GitHub dropped the truth run).
+  Changed 2026-12-07 after a check of the Actions history: GitHub gave no truth run on
+  Nov 30 (the schedule change that morning skipped the day), started Dec 1's 18 hours late
+  and Dec 2's 23 hours late (it appeared at 03:03 UTC on Dec 3). Now the truth team has a
+  backup start at 07:13 UTC; whichever start comes first runs, and any scheduled start skips
+  itself if a "Truth team run" commit exists since 08:00 UTC that day (one run per Gemini
+  quota day). The resource team uses the same rule (a "Resource team run" commit in the
+  private repository since the last 08:00 UTC reset) for its backup schedule and for
+  starts after a truth run that skipped itself. Starting by hand always runs.
 - **Website publishes everything the truth team does**, including full transcripts.
   Resource proposals are not published (they were briefly planned to be, then made private).
 - **Resource proposals are answered in `owner_notes.md`** (private repository), section
@@ -120,6 +128,13 @@ losing anything. Last updated: 2026-11-27.
   Isabelle/HOL" without the agents being able to check; cycle 14 began re-examining this.
 - Reviewers increasingly apply the agents' own rubric (F0012) to compute confidence.
 - One run of 3 cycles used up to 54 of the 60 requests allowed per run.
+- Resource team, early December: Gemma answers 503 once at the start of most runs, then
+  429, and works after the 45-second retry: harmless. The real failures were Mistral
+  (Dec 3: a reply cut off at the length limit, then "400 Invalid request" on the follow-up,
+  probably because the cut-off reply was empty; Dec 4: thought for over 30 minutes twice
+  and the job hit its 2-hour limit). Since 2026-12-07 an empty reply is never sent back
+  empty, a refused follow-up ends only that stage, a model too slow twice in a row is given
+  up for the run, and the run step stops after 150 minutes so saving always has time.
 
 ## Ideas raised but not decided
 

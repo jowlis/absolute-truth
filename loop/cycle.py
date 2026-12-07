@@ -19,7 +19,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from agents.base import ProviderUnavailable, transcript_safe
+from agents.base import ProviderUnavailable, Rejected, transcript_safe
 from core import integrity, recorder, verdicts
 from core.budget import BudgetExceeded, DailyQuotaReached
 from core.killswitch import StopRequested
@@ -309,9 +309,17 @@ class CycleRunner:
         messages.append({"role": "user", "content": prompt})
         obj, errors = None, ["no reply"]
         try:
-            for _attempt in range(2):
-                text = agent.converse(system, messages, toolbox,
-                                      self.limits["max_tool_steps_per_turn"], purpose=stage)
+            for attempt in range(2):
+                try:
+                    text = agent.converse(system, messages, toolbox,
+                                          self.limits["max_tool_steps_per_turn"], purpose=stage)
+                except Rejected as e:
+                    if attempt == 0:
+                        raise              # the first request failing points to a real bug
+                    # The follow-up was refused: this stage has no usable reply.
+                    errors = [f"the provider refused the follow-up request ({str(e)[:150]})"]
+                    self.say(f"{stage}: {errors[0]}")
+                    return None
                 obj, parse_error = schemas.parse_reply(text)
                 if parse_error and agent.last_truncated:
                     parse_error = ("your reply was cut off at the length limit before the JSON "
