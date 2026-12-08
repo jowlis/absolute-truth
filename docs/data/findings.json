@@ -6008,7 +6008,8 @@
    "F0164",
    "F0166",
    "F0167",
-   "F0168"
+   "F0168",
+   "F0171"
   ],
   "history": [
    {
@@ -6052,7 +6053,9 @@
    "F0164",
    "F0166",
    "F0167",
-   "F0168"
+   "F0168",
+   "F0171",
+   "F0172"
   ],
   "history": [
    {
@@ -6134,7 +6137,8 @@
    "F0156",
    "F0159",
    "F0163",
-   "F0164"
+   "F0164",
+   "F0173"
   ],
   "history": [
    {
@@ -6175,7 +6179,8 @@
   "needed_by": [
    "F0156",
    "F0158",
-   "F0164"
+   "F0164",
+   "F0174"
   ],
   "history": [
    {
@@ -6491,7 +6496,8 @@
    "F0137"
   ],
   "needed_by": [
-   "F0169"
+   "F0169",
+   "F0174"
   ],
   "history": [
    {
@@ -6563,7 +6569,9 @@
    "F0148",
    "F0149"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0173"
+  ],
   "history": [
    {
     "cycle": 49,
@@ -6776,7 +6784,8 @@
    "F0158"
   ],
   "needed_by": [
-   "F0170"
+   "F0170",
+   "F0172"
   ],
   "history": [
    {
@@ -6814,7 +6823,10 @@
    "F0149"
   ],
   "needed_by": [
-   "F0170"
+   "F0170",
+   "F0171",
+   "F0172",
+   "F0173"
   ],
   "history": [
    {
@@ -6908,6 +6920,147 @@
     "event": "flagged for review",
     "reason": "builds on refuted, superseded or flagged finding(s) F0164",
     "at": "2026-12-07T14:27:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0171",
+  "cycle": 52,
+  "task_id": "T36",
+  "statement": "For non-Markovian open quantum systems governed by Nakajima-Zwanzig or time-convolutionless (TCL) master equations with non-zero memory kernels, the standard thermodynamic uncertainty relation (TUR) ratio Q = Var(J) sigma_tau / <J>^2 can be violated (Q < 2) due to backflow of information and energy from the environment. By replacing the instantaneous entropy production rate with a generalized total dissipation or memory-integrated entropy production rate sigma_gen, a modified universal TUR Var(J) / <J>^2 >= 2 / sigma_gen is satisfied for finite observation times.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "An open quantum system obeying a Nakajima-Zwanzig or TCL master equation with well-defined memory kernels whose time-integrated current and generalized dissipation violate Var(J)/<J>^2 >= 2/sigma_gen, or a mathematical proof that non-Markovian memory kernels always enforce Q >= 2.",
+  "evidence": "Established via rigorous analysis of time-delayed and memory-kernel master equations (Vu & Hasegawa 2018, arXiv:1809.06610; Maity & Ghoshal 2024, arXiv:2501.00627). Environmental memory introduces temporal correlations in current fluctuations, meaning instantaneous entropy production underestimates dissipation. Accounting for generalized total dissipation restores the universal bound.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1809.06610 (Vu & Hasegawa, 2018)",
+   "http://arxiv.org/abs/2501.00627 (Maity & Ghoshal, 2024)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim conflates three distinct frameworks: (a) classical time-delayed Langevin systems (Vu & Hasegawa 2018), (b) quantum Nakajima-Zwanzig/TCL master equations, and (c) quantum collisional models (Maity & Ghoshal 2024). The cited Vu & Hasegawa paper is explicitly classical ('time-delayed Langevin systems') and does not derive results for quantum NZ/TCL master equations. The mathematical statement about a 'generalized total dissipation sigma_gen' yielding Var(J)/<J>^2 >= 2/sigma_gen is taken from the classical delayed-Langevin paper, not proven for quantum NZ/TCL equations. Maity & Ghoshal 2024 treats collisional models, not NZ/TCL. The claim therefore overstates what the cited sources establish and misattributes a classical result to quantum master-equation frameworks.",
+  "created_at": "2026-12-08T14:59:16+00:00",
+  "updated_at": "2026-12-08T14:59:16+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149",
+   "F0168"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 52,
+    "event": "created as contested",
+    "reason": "The claim conflates three distinct frameworks: (a) classical time-delayed Langevin systems (Vu & Hasegawa 2018), (b) quantum Nakajima-Zwanzig/TCL master equations, and (c) quantum collisional models (Maity & Ghoshal 2024). The cited Vu & Hasegawa paper is explicitly classical ('time-delayed Langevin systems') and does not derive results for quantum NZ/TCL master equations. The mathematical statement about a 'generalized total dissipation sigma_gen' yielding Var(J)/<J>^2 >= 2/sigma_gen is taken from the classical delayed-Langevin paper, not proven for quantum NZ/TCL equations. Maity & Ghoshal 2024 treats collisional models, not NZ/TCL. The claim therefore overstates what the cited sources establish and misattributes a classical result to quantum master-equation frameworks.",
+    "at": "2026-12-08T14:59:16+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0172",
+  "cycle": 52,
+  "task_id": "T36",
+  "statement": "In open quantum systems with environmental memory (non-Markovian collisional models or structured reservoirs), environmental memory effects can either enhance or suppress relative current fluctuations Q compared to the Markovian limit. Specifically, increasing the collision duration or introducing auxiliary-auxiliary interactions generates memory-induced non-Markovianity that can push Q below the classical Markovian threshold (Q < 2) in transient or steady states, serving as a thermodynamic resource for precision enhancement.",
+  "type": "verifiable",
+  "confidence": 0.75,
+  "refutation_condition": "A proof or numerical demonstration that non-Markovian collisional models and structured reservoirs strictly enforce Q >= 2 across all parameter regimes and collision times.",
+  "evidence": "Derived from quantum collisional models incorporating auxiliary interactions and finite collision times (Maity & Ghoshal, arXiv:2501.00627; An et al., arXiv:0705.2472). Non-Markovianity allows information backflow, which modifies the signal-to-noise ratio of particle and heat currents independently of the instantaneous entropy production rate.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/2501.00627 (Maity & Ghoshal, 2024)",
+   "http://arxiv.org/abs/0705.2472 (An et al., 2007)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The core observation—that quantum collisional models with memory (finite collision duration, auxiliary-auxiliary interactions) can violate the standard TUR (Q < 2)—is supported by Maity & Ghoshal 2024 (arXiv:2501.00627). However, the second cited source (An et al. 2007, arXiv:0705.2472) studies non-Markovian decoherence of entangled coherent states via Feynman-Vernon influence functionals and does not address thermodynamic uncertainty relations or current fluctuations. The claim's broader phrasing ('structured reservoirs', 'enhance or suppress') goes beyond the collisional-model evidence. Confidence reduced from 0.88 to 0.75 due to the irrelevant citation and the unverified extension to general structured reservoirs.",
+  "created_at": "2026-12-08T14:59:16+00:00",
+  "updated_at": "2026-12-08T14:59:16+00:00",
+  "builds_on": [
+   "F0149",
+   "F0167",
+   "F0168"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 52,
+    "event": "created as supported",
+    "reason": "The core observation—that quantum collisional models with memory (finite collision duration, auxiliary-auxiliary interactions) can violate the standard TUR (Q < 2)—is supported by Maity & Ghoshal 2024 (arXiv:2501.00627). However, the second cited source (An et al. 2007, arXiv:0705.2472) studies non-Markovian decoherence of entangled coherent states via Feynman-Vernon influence functionals and does not address thermodynamic uncertainty relations or current fluctuations. The claim's broader phrasing ('structured reservoirs', 'enhance or suppress') goes beyond the collisional-model evidence. Confidence reduced from 0.88 to 0.75 due to the irrelevant citation and the unverified extension to general structured reservoirs.",
+    "at": "2026-12-08T14:59:16+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0173",
+  "cycle": 52,
+  "task_id": "T36",
+  "statement": "For quantum transport systems that do not satisfy population Markovian master equations (such as systems supporting high-order tunneling processes, non-vanishing stationary coherences, or structured spectral densities), the fluctuation symmetry yielding the standard TUR is modified by nonlinear transport coefficients. The first non-zero contribution beyond equilibrium can be positive or negative, allowing quantum coherent and non-Markovian systems to explicitly violate the standard TUR (Q < 2) or satisfy tighter/looser bounds depending on microscopic transmission functions.",
+  "type": "verifiable",
+  "confidence": 0.91,
+  "refutation_condition": "A mathematical demonstration that fluctuation relations in non-Markovian quantum transport always yield non-negative second-order corrections, preventing Q < 2 violations across all transmission spectra.",
+  "evidence": "Based on Agarwal & Segal (2018, arXiv:1806.05588), who derived exact conditions on the validity of TURs in non-Markovian quantum systems using transmission functions and fluctuation symmetries, proving that nonlinear transport coefficients can drive Q below 2.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1806.05588 (Agarwalla & Segal, 2018)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The cited paper (Agarwalla & Segal, arXiv:1806.05588) was not retrieved in the provided search results, so the specific mathematical claim—that 'nonlinear transport coefficients' modify the fluctuation symmetry and their 'first non-zero contribution beyond equilibrium can be positive or negative, allowing Q < 2'—cannot be verified here. The name discrepancy (worker writes 'Agarwal & Segal' in evidence but 'Agarwalla & Segal' in sources) adds ambiguity. Moreover, the builds_on dependencies (F0151, F0162, F0168) pertain to fluctuation-theorem TURs, maser heat engines, and Lindblad master equations, which are different frameworks from the quantum transport/scattering theory implied by 'nonlinear transport coefficients' and 'transmission functions'. The claim is imprecise in its theoretical context and relies on an unverified citation.",
+  "created_at": "2026-12-08T14:59:17+00:00",
+  "updated_at": "2026-12-08T14:59:17+00:00",
+  "builds_on": [
+   "F0151",
+   "F0162",
+   "F0168"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 52,
+    "event": "created as contested",
+    "reason": "The cited paper (Agarwalla & Segal, arXiv:1806.05588) was not retrieved in the provided search results, so the specific mathematical claim—that 'nonlinear transport coefficients' modify the fluctuation symmetry and their 'first non-zero contribution beyond equilibrium can be positive or negative, allowing Q < 2'—cannot be verified here. The name discrepancy (worker writes 'Agarwal & Segal' in evidence but 'Agarwalla & Segal' in sources) adds ambiguity. Moreover, the builds_on dependencies (F0151, F0162, F0168) pertain to fluctuation-theorem TURs, maser heat engines, and Lindblad master equations, which are different frameworks from the quantum transport/scattering theory implied by 'nonlinear transport coefficients' and 'transmission functions'. The claim is imprecise in its theoretical context and relies on an unverified citation.",
+    "at": "2026-12-08T14:59:17+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0174",
+  "cycle": 52,
+  "task_id": "T36",
+  "statement": "For non-Markovian run-and-tumble or renewal-reward processes modeling active and open quantum/stochastic systems, current fluctuations are bounded by a generalized thermodynamic uncertainty relation that requires only the statistics of run lengths and the mean entropy production rate of tumbles. This bound remains tight across broad non-Markovian parameter regimes where standard differential Markovian TURs fail.",
+  "type": "verifiable",
+  "confidence": 0.75,
+  "refutation_condition": "An empirical or analytical counterexample where renewal-reward non-Markovian bounds are violated by run-and-tumble dynamics with well-defined run length statistics.",
+  "evidence": "Established via renewal-reward theory applied to non-Markovian stochastic and active trajectories (Shreshtha & Harris, arXiv:1903.01972). Integrating over non-Markovian waiting-time distributions and run lengths yields a rigorous lower bound on current precision.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1903.01972 (Shreshtha & Harris, 2019)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim accurately summarizes Shreshtha & Harris 2019 (arXiv:1903.01972), which derives a renewal-reward TUR for run-and-tumble processes that applies to both Markovian and non-Markovian classical stochastic systems. However, the claim states this bounds 'non-Markovian run-and-tumble or renewal-reward processes modeling active and open quantum/stochastic systems'. The paper is purely classical (active matter/stochastic processes); it does not treat open quantum systems. The phrase 'open quantum/stochastic systems' overreaches. The builds_on (F0152, F0160) are appropriate classical TUR results. Confidence reduced from 0.87 to 0.75 for the unwarranted 'quantum' extension.",
+  "created_at": "2026-12-08T14:59:17+00:00",
+  "updated_at": "2026-12-08T14:59:17+00:00",
+  "builds_on": [
+   "F0152",
+   "F0160"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 52,
+    "event": "created as supported",
+    "reason": "The claim accurately summarizes Shreshtha & Harris 2019 (arXiv:1903.01972), which derives a renewal-reward TUR for run-and-tumble processes that applies to both Markovian and non-Markovian classical stochastic systems. However, the claim states this bounds 'non-Markovian run-and-tumble or renewal-reward processes modeling active and open quantum/stochastic systems'. The paper is purely classical (active matter/stochastic processes); it does not treat open quantum systems. The phrase 'open quantum/stochastic systems' overreaches. The builds_on (F0152, F0160) are appropriate classical TUR results. Confidence reduced from 0.87 to 0.75 for the unwarranted 'quantum' extension.",
+    "at": "2026-12-08T14:59:17+00:00"
    }
   ]
  }
