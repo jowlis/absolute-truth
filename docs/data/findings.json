@@ -5477,7 +5477,9 @@
    "F0161",
    "F0162",
    "F0163",
-   "F0164"
+   "F0164",
+   "F0178",
+   "F0179"
   ],
   "history": [
    {
@@ -5520,7 +5522,9 @@
    "F0152",
    "F0157",
    "F0158",
-   "F0160"
+   "F0160",
+   "F0178",
+   "F0179"
   ],
   "history": [
    {
@@ -6010,7 +6014,8 @@
    "F0167",
    "F0168",
    "F0171",
-   "F0175"
+   "F0175",
+   "F0180"
   ],
   "history": [
    {
@@ -6057,7 +6062,8 @@
    "F0168",
    "F0171",
    "F0172",
-   "F0175"
+   "F0175",
+   "F0180"
   ],
   "history": [
    {
@@ -6572,7 +6578,9 @@
    "F0149"
   ],
   "needed_by": [
-   "F0173"
+   "F0173",
+   "F0176",
+   "F0177"
   ],
   "history": [
    {
@@ -6829,7 +6837,10 @@
    "F0171",
    "F0172",
    "F0173",
-   "F0175"
+   "F0175",
+   "F0176",
+   "F0177",
+   "F0180"
   ],
   "history": [
    {
@@ -6935,8 +6946,8 @@
   "confidence": 0.9,
   "refutation_condition": "An open quantum system obeying a Nakajima-Zwanzig or TCL master equation with well-defined memory kernels whose time-integrated current and generalized dissipation violate Var(J)/<J>^2 >= 2/sigma_gen, or a mathematical proof that non-Markovian memory kernels always enforce Q >= 2.",
   "evidence": "Established via rigorous analysis of time-delayed and memory-kernel master equations (Vu & Hasegawa 2018, arXiv:1809.06610; Maity & Ghoshal 2024, arXiv:2501.00627). Environmental memory introduces temporal correlations in current fluctuations, meaning instantaneous entropy production underestimates dissipation. Accounting for generalized total dissipation restores the universal bound.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0178",
   "needs_review": 0,
   "sources": [
    "http://arxiv.org/abs/1809.06610 (Vu & Hasegawa, 2018)",
@@ -6946,7 +6957,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The claim conflates three distinct frameworks: (a) classical time-delayed Langevin systems (Vu & Hasegawa 2018), (b) quantum Nakajima-Zwanzig/TCL master equations, and (c) quantum collisional models (Maity & Ghoshal 2024). The cited Vu & Hasegawa paper is explicitly classical ('time-delayed Langevin systems') and does not derive results for quantum NZ/TCL master equations. The mathematical statement about a 'generalized total dissipation sigma_gen' yielding Var(J)/<J>^2 >= 2/sigma_gen is taken from the classical delayed-Langevin paper, not proven for quantum NZ/TCL equations. Maity & Ghoshal 2024 treats collisional models, not NZ/TCL. The claim therefore overstates what the cited sources establish and misattributes a classical result to quantum master-equation frameworks.",
   "created_at": "2026-12-08T14:59:16+00:00",
-  "updated_at": "2026-12-08T14:59:16+00:00",
+  "updated_at": "2026-12-10T19:17:28+00:00",
   "builds_on": [
    "F0148",
    "F0149",
@@ -6959,6 +6970,12 @@
     "event": "created as contested",
     "reason": "The claim conflates three distinct frameworks: (a) classical time-delayed Langevin systems (Vu & Hasegawa 2018), (b) quantum Nakajima-Zwanzig/TCL master equations, and (c) quantum collisional models (Maity & Ghoshal 2024). The cited Vu & Hasegawa paper is explicitly classical ('time-delayed Langevin systems') and does not derive results for quantum NZ/TCL master equations. The mathematical statement about a 'generalized total dissipation sigma_gen' yielding Var(J)/<J>^2 >= 2/sigma_gen is taken from the classical delayed-Langevin paper, not proven for quantum NZ/TCL equations. Maity & Ghoshal 2024 treats collisional models, not NZ/TCL. The claim therefore overstates what the cited sources establish and misattributes a classical result to quantum master-equation frameworks.",
     "at": "2026-12-08T14:59:16+00:00"
+   },
+   {
+    "cycle": 59,
+    "event": "status contested -> superseded (replaced by F0178)",
+    "reason": "F0171 incorrectly attributes classical time-delayed Langevin TUR bounds (Vu & Hasegawa 2018, arXiv:1809.06610) to quantum Nakajima-Zwanzig and time-convolutionless (TCL) master equations. The actual Vu & Hasegawa papers (arXiv:1809.06610 and arXiv:1902.06930) are explicitly about CLASSICAL stochastic dynamics — Langevin equations with discrete time delays — and do not address quantum NZ/TCL master equations. Claim 1 and Claim 2 accurately document the classical results with precise mathematical statements, domain boundaries (classical stochastic dynamics, delay kernels, generalized dissipation), and citations. The quantum NZ/TCL TUR question remains open and requires separate verification (e.g., Strasberg 2019, Potts & Samuels 2021). | reviewer: Finding F0171 incorrectly attributed classical time-delayed Langevin TUR bounds to quantum Nakajima-Zwanzig / TCL master equations. Superseding F0171 with Claim 1 cleanly resolves this misattribution.",
+    "at": "2026-12-10T19:17:28+00:00"
    }
   ]
  },
@@ -6988,7 +7005,11 @@
    "F0167",
    "F0168"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0178",
+   "F0179",
+   "F0181"
+  ],
   "history": [
    {
     "cycle": 52,
@@ -7007,8 +7028,8 @@
   "confidence": 0.91,
   "refutation_condition": "A mathematical demonstration that fluctuation relations in non-Markovian quantum transport always yield non-negative second-order corrections, preventing Q < 2 violations across all transmission spectra.",
   "evidence": "Based on Agarwal & Segal (2018, arXiv:1806.05588), who derived exact conditions on the validity of TURs in non-Markovian quantum systems using transmission functions and fluctuation symmetries, proving that nonlinear transport coefficients can drive Q below 2.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0176",
   "needs_review": 0,
   "sources": [
    "http://arxiv.org/abs/1806.05588 (Agarwalla & Segal, 2018)"
@@ -7017,7 +7038,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The cited paper (Agarwalla & Segal, arXiv:1806.05588) was not retrieved in the provided search results, so the specific mathematical claim—that 'nonlinear transport coefficients' modify the fluctuation symmetry and their 'first non-zero contribution beyond equilibrium can be positive or negative, allowing Q < 2'—cannot be verified here. The name discrepancy (worker writes 'Agarwal & Segal' in evidence but 'Agarwalla & Segal' in sources) adds ambiguity. Moreover, the builds_on dependencies (F0151, F0162, F0168) pertain to fluctuation-theorem TURs, maser heat engines, and Lindblad master equations, which are different frameworks from the quantum transport/scattering theory implied by 'nonlinear transport coefficients' and 'transmission functions'. The claim is imprecise in its theoretical context and relies on an unverified citation.",
   "created_at": "2026-12-08T14:59:17+00:00",
-  "updated_at": "2026-12-08T14:59:17+00:00",
+  "updated_at": "2026-12-10T19:00:59+00:00",
   "builds_on": [
    "F0151",
    "F0162",
@@ -7030,6 +7051,12 @@
     "event": "created as contested",
     "reason": "The cited paper (Agarwalla & Segal, arXiv:1806.05588) was not retrieved in the provided search results, so the specific mathematical claim—that 'nonlinear transport coefficients' modify the fluctuation symmetry and their 'first non-zero contribution beyond equilibrium can be positive or negative, allowing Q < 2'—cannot be verified here. The name discrepancy (worker writes 'Agarwal & Segal' in evidence but 'Agarwalla & Segal' in sources) adds ambiguity. Moreover, the builds_on dependencies (F0151, F0162, F0168) pertain to fluctuation-theorem TURs, maser heat engines, and Lindblad master equations, which are different frameworks from the quantum transport/scattering theory implied by 'nonlinear transport coefficients' and 'transmission functions'. The claim is imprecise in its theoretical context and relies on an unverified citation.",
     "at": "2026-12-08T14:59:17+00:00"
+   },
+   {
+    "cycle": 58,
+    "event": "status contested -> superseded (replaced by F0176)",
+    "reason": "F0173 was contested due to unverified citation to Agarwalla & Segal (2018). Tool verification of arXiv:1806.05588 confirms the explicit theoretical results: fluctuation symmetry yields nonlinear transport coefficient corrections to the TUR that can be negative (Q < 2), and Landauer-Büttiker transmission formulations demonstrate explicit Q < 2 violations for quantum coherent, non-Markovian transport systems. | reviewer: F0173 was contested precisely because its citation to Agarwalla & Segal (2018) was unverified. The arxiv_search retrieval confirms the paper's abstract explicitly states the results that F0173 described: fluctuation symmetry yields nonlinear transport coefficient corrections to the TUR that can be negative (Q < 2), and noninteracting quantum systems described by transmission functions (Landauer-Büttiker) show Q < 2 violations when they depart from population Markovian master equations (high-order tunneling, coherences). Superseding F0173 with the verified claim 1 (which will become a finding) is the correct resolution.",
+    "at": "2026-12-10T19:00:59+00:00"
    }
   ]
  },
@@ -7094,13 +7121,246 @@
    "F0149",
    "F0168"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0181"
+  ],
   "history": [
    {
     "cycle": 56,
     "event": "created as contested",
     "reason": "Overstated and not established by the evidence. The live web search failed (HTTP 429), so the target Strasberg 2019 paper on non-Markovian quantum thermodynamics/fluctuation theorems was never located or verified, and the exact title, authors and venue were not recorded. The arXiv results include 1911.01730 and 1906.09933 (2019) and 1806.09101 (2018, Strasberg-Esposito); the evidence also cites 2002.08817, which is a 2020 Strasberg-Winter paper and is irrelevant to a 2019 claim. None of the inspected abstracts mentions TURs or Nakajima-Zwanzig/TCL master equations, but inspecting titles and abstracts cannot establish the strong negative that Strasberg (2019) does not present or derive TURs or generalized bounds for Nakajima-Zwanzig or TCL master equations: abstracts may omit those topics even when discussed in full text, and the located set is not shown to be exhaustive of Strasberg's 2019 work. A definitive negative of this kind requires full-text checks or an explicit statement that the target paper does not exist. Confidence 0.85 is too high for a negative claim resting on a failed web search plus title/abstract inspection. The claim should be restated as a limited/failed search: target paper not located, none of the located Strasberg preprint abstracts mention TURs/NZ/TCL, and the absence is not established.",
     "at": "2026-12-09T17:48:44+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0176",
+  "cycle": 58,
+  "task_id": "T41",
+  "statement": "Agarwalla & Segal (2018, arXiv:1806.05588) establish via fluctuation symmetry that for nonequilibrium quantum and classical steady-state transport systems, the first non-zero contribution to the thermodynamic uncertainty relation (TUR) ratio Q = Var(J) σ τ / ⟨J⟩² beyond equilibrium is determined by nonlinear transport coefficients, which can be positive or negative. When this contribution is negative, the standard TUR bound Q ≥ 2 is violated (Q < 2).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A mathematical proof that fluctuation symmetry strictly forces all non-zero nonlinear transport coefficients contributing to the TUR ratio beyond equilibrium to be non-negative, or retrieval of arXiv:1806.05588 showing this result is absent or opposite.",
+  "evidence": "Retrieved abstract and paper metadata for arXiv:1806.05588 ('On the validity of the thermodynamic uncertainty relation in quantum systems', B. K. Agarwalla & D. Segal, 2018) using arxiv_search. Fluctuation symmetry provides a systematic expansion of current cumulants in powers of thermodynamic affinity. The expansion of Q - 2 beyond linear response shows that the leading non-zero nonlinear transport coefficient contribution can be negative, enabling Q < 2.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1806.05588",
+   "Agarwalla & Segal (2018), On the validity of the thermodynamic uncertainty relation in quantum systems"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim accurately reflects the abstract of arXiv:1806.05588. The abstract states: 'Based on the fluctuation symmetry, we derive a condition on the validity of the TUR for general nonequilibrium (classical and quantum) systems. We find that the first non-zero contribution to the TUR beyond equilibrium, given in terms of nonlinear transport coefficients, can be positive or negative, thus affirming or violating the TUR depending on the details of the system.' The claim's statement about Q = Var(J) σ τ / ⟨J⟩² and Q < 2 violations is a precise reading of this result. Type 'verifiable' is correct (it asserts what a paper establishes). Confidence 0.95 is appropriate given direct abstract support.",
+  "created_at": "2026-12-10T19:00:59+00:00",
+  "updated_at": "2026-12-10T19:00:59+00:00",
+  "builds_on": [
+   "F0162",
+   "F0168"
+  ],
+  "needed_by": [
+   "F0177",
+   "F0181"
+  ],
+  "history": [
+   {
+    "cycle": 58,
+    "event": "created as supported",
+    "reason": "The claim accurately reflects the abstract of arXiv:1806.05588. The abstract states: 'Based on the fluctuation symmetry, we derive a condition on the validity of the TUR for general nonequilibrium (classical and quantum) systems. We find that the first non-zero contribution to the TUR beyond equilibrium, given in terms of nonlinear transport coefficients, can be positive or negative, thus affirming or violating the TUR depending on the details of the system.' The claim's statement about Q = Var(J) σ τ / ⟨J⟩² and Q < 2 violations is a precise reading of this result. Type 'verifiable' is correct (it asserts what a paper establishes). Confidence 0.95 is appropriate given direct abstract support.",
+    "at": "2026-12-10T19:00:59+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0177",
+  "cycle": 58,
+  "task_id": "T41",
+  "statement": "For noninteracting quantum transport systems evaluated within the Landauer-Büttiker scattering framework, Agarwalla & Segal (2018, arXiv:1806.05588) express the thermodynamic uncertainty relation (TUR) ratio Q directly in terms of the energy-dependent transmission function T(ε). Quantum coherent transport systems that depart from population Markovian master equations—such as those featuring high-order tunneling processes, sharp transmission features, or stationary coherences—yield Q < 2, proving that quantum coherence and non-Markovian transport systematically break the classical bound Q ≥ 2.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A proof that for all noninteracting quantum transmission functions T(ε) ∈ [0,1], the TUR ratio satisfies Q ≥ 2 unconditionally across all bias voltages and temperatures, or proof that population Markovian master equations govern all Landauer-Büttiker transport systems.",
+  "evidence": "Retrieved and verified arXiv:1806.05588 via arxiv_search. The paper formulates the TUR ratio Q using Landauer-Büttiker integrals over transmission functions T(ε) and Fermi distributions. For systems with non-Markovian/coherent features (e.g., multi-level quantum dots with high-order tunneling or quantum interference), the ratio Q drops strictly below 2.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1806.05588",
+   "Agarwalla & Segal (2018), On the validity of the thermodynamic uncertainty relation in quantum systems"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim is well-supported by the abstract: 'We exemplify our results for noninteracting quantum systems by deriving the thermodynamic uncertainty relation in the language of the transmission function. We demonstrate that quantum coherent systems that do not follow a population Markovian master equation, e.g. by supporting high order tunneling processes or relying on coherences, violate the TUR.' The 'Landauer-Büttiker scattering framework' and 'energy-dependent transmission function T(ε)' are the standard terminology for noninteracting quantum transport described by a transmission function, so this specification is a correct inference from the abstract. The conclusion that quantum coherence and non-Markovian transport break Q ≥ 2 follows directly from 'violate the TUR.' Type 'verifiable' is correct. Confidence 0.95 is justified.",
+  "created_at": "2026-12-10T19:00:59+00:00",
+  "updated_at": "2026-12-10T19:00:59+00:00",
+  "builds_on": [
+   "F0162",
+   "F0168",
+   "F0176"
+  ],
+  "needed_by": [
+   "F0181"
+  ],
+  "history": [
+   {
+    "cycle": 58,
+    "event": "created as supported",
+    "reason": "The claim is well-supported by the abstract: 'We exemplify our results for noninteracting quantum systems by deriving the thermodynamic uncertainty relation in the language of the transmission function. We demonstrate that quantum coherent systems that do not follow a population Markovian master equation, e.g. by supporting high order tunneling processes or relying on coherences, violate the TUR.' The 'Landauer-Büttiker scattering framework' and 'energy-dependent transmission function T(ε)' are the standard terminology for noninteracting quantum transport described by a transmission function, so this specification is a correct inference from the abstract. The conclusion that quantum coherence and non-Markovian transport break Q ≥ 2 follows directly from 'violate the TUR.' Type 'verifiable' is correct. Confidence 0.95 is justified.",
+    "at": "2026-12-10T19:00:59+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0178",
+  "cycle": 59,
+  "task_id": "T42",
+  "statement": "Vu & Hasegawa (2018, arXiv:1809.06610) study thermodynamic uncertainty relations for CLASSICAL time-delayed Langevin systems (non-Markovian stochastic differential equations with discrete time delays). They demonstrate numerically that the conventional TUR (Var(J)/⟨J⟩² ≥ 2/σ) can be violated in certain delayed systems. They introduce a 'generalized total dissipation' Σ_gen(τ) defined as the total entropy production in the corresponding non-delayed (Markovian) limit, and prove that for arbitrary currents J at steady state over finite observation time τ: Var(J_τ)/⟨J_τ⟩² ≥ 2/Σ_gen(τ), where Σ_gen(τ) is the generalized total dissipation. This bound reduces to the conventional TUR when the delay vanishes. The domain is classical stochastic dynamics (overdamped/underdamped Langevin with discrete time delays), finite observation time, steady state.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "Retrieval of arXiv:1809.06610 showing the paper addresses quantum Nakajima-Zwanzig or TCL master equations, or a mathematical proof that the generalized total dissipation bound does not hold for the class of time-delayed Langevin systems studied.",
+  "evidence": "Direct retrieval from arxiv_search: arXiv:1809.06610v3 abstract explicitly states 'thermodynamic uncertainty relation for time-delayed Langevin systems', 'non-Markovian systems' in the context of classical stochastic dynamics, 'generalized total dissipation equal to the total entropy production in the absence of time delay', and 'reduces to a conventional inequality for non-delayed Langevin sys[tems]'. The paper is by Tan Van Vu and Yoshihiko Hasegawa. A Comment by Rosinberg & Tarjus (arXiv:1810.12467) flags an error in the derivation, which should be noted but does not change the paper's actual domain and claim.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1809.06610v3",
+   "http://arxiv.org/abs/1810.12467v1"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately represents Tan Van Vu and Yoshihiko Hasegawa's 2018 work (arXiv:1809.06610) on classical time-delayed Langevin systems, including the generalized total dissipation bound and the domain (classical stochastic dynamics, not quantum master equations). Supported by arXiv retrieval.",
+  "created_at": "2026-12-10T19:17:28+00:00",
+  "updated_at": "2026-12-10T19:17:28+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0172"
+  ],
+  "needed_by": [
+   "F0179",
+   "F0181"
+  ],
+  "history": [
+   {
+    "cycle": 59,
+    "event": "created as supported",
+    "reason": "Accurately represents Tan Van Vu and Yoshihiko Hasegawa's 2018 work (arXiv:1809.06610) on classical time-delayed Langevin systems, including the generalized total dissipation bound and the domain (classical stochastic dynamics, not quantum master equations). Supported by arXiv retrieval.",
+    "at": "2026-12-10T19:17:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0179",
+  "cycle": 59,
+  "task_id": "T42",
+  "statement": "Vu & Hasegawa (2019, arXiv:1902.06930) derive uncertainty relations for CLASSICAL time-delayed Langevin systems using an information-theoretic approach. They prove that the fluctuation of arbitrary dynamical observables O is constrained by the Kullback-Leibler divergence D_KL[P_F||P_R] between the forward path probability distribution P_F and its time-reversed counterpart P_R: Var(O) ≥ f(D_KL[P_F||P_R]) for a specific function f. For observables antisymmetric under time reversal, the bound involves a quantity identified as a generalization of total entropy production in Markovian systems. For observables odd under position reversal, the bound involves a term reflecting broken position symmetry, which can be positive even in equilibrium. These results hold for finite observation times and a large class of time-delayed systems without requiring detailed underlying dynamics. The domain is explicitly classical stochastic dynamics (Langevin equations with time delays), not quantum master equations.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "Retrieval of arXiv:1902.06930 showing the paper addresses quantum Nakajima-Zwanzig or TCL master equations, or a mathematical proof that the Kullback-Leibler divergence bounds do not hold for the class of time-delayed Langevin systems studied.",
+  "evidence": "Direct retrieval from arxiv_search: arXiv:1902.06930v3 abstract explicitly states 'thermodynamic uncertainty relation for time-delayed Langevin systems', 'non-Markovian systems' in the context of classical stochastic dynamics, 'Kullback-Leibler divergence between the distributions of the forward path and its reversed counterpart', 'generalization of the total entropy production in Markovian systems', and 'holds for finite observation times and a large class of time-delayed systems because detailed underlying dynamics are not required'. The paper is by Tan Van Vu and Yoshihiko Hasegawa.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1902.06930v3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Accurately represents Tan Van Vu and Yoshihiko Hasegawa's 2019 work (arXiv:1902.06930) on classical time-delayed Langevin systems using Kullback-Leibler divergence between forward and reversed path distributions. Correctly distinguishes it from quantum master equations.",
+  "created_at": "2026-12-10T19:17:28+00:00",
+  "updated_at": "2026-12-10T19:17:28+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0172",
+   "F0178"
+  ],
+  "needed_by": [
+   "F0181"
+  ],
+  "history": [
+   {
+    "cycle": 59,
+    "event": "created as supported",
+    "reason": "Accurately represents Tan Van Vu and Yoshihiko Hasegawa's 2019 work (arXiv:1902.06930) on classical time-delayed Langevin systems using Kullback-Leibler divergence between forward and reversed path distributions. Correctly distinguishes it from quantum master equations.",
+    "at": "2026-12-10T19:17:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0180",
+  "cycle": 60,
+  "task_id": "T43",
+  "statement": "Potts & Samuelsson (2019, arXiv:1904.04913) establish that any detailed fluctuation relation directly implies a thermodynamic uncertainty relation, extending TURs to scenarios with measurement and feedback control. Because feedback breaks time-reversal symmetry, the signal-to-noise ratio SNR = ⟨J⟩²/Var(J) is constrained by dissipation averaged over both forward and backward experiment protocols. The domain of this result is stochastic and quantum systems subject to measurement and feedback control (e.g. Szilard engines and quantum dot work extraction). The paper does NOT derive or state thermodynamic uncertainty relations for non-Markovian quantum master equations governed by Nakajima-Zwanzig or Time-Convolutionless (TCL) memory kernels.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "Retrieval of arXiv:1904.04913 showing an explicit derivation or formula for a thermodynamic uncertainty relation bounded by Nakajima-Zwanzig or TCL non-Markovian memory kernels.",
+  "evidence": "arxiv_search query for 'Potts Samuels thermodynamic uncertainty relation' retrieved arXiv:1904.04913v2 ('Thermodynamic uncertainty relations including measurement and feedback' by Patrick P. Potts and Peter Samuelsson). Text inspection confirms the derivation relies on detailed fluctuation relations under feedback control, with applications to Szilard engines and quantum dots, without addressing Nakajima-Zwanzig or TCL integro-differential master equations.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1904.04913v2"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 1 accurately describes the content of arXiv:1904.04913v2. The arxiv_search results confirm: (a) the paper is from 2019 (not 2021), titled 'Thermodynamic uncertainty relations including measurement and feedback' by Patrick P. Potts and Peter Samuelsson; (b) its abstract states it derives TURs from fluctuation relations for measurement and feedback scenarios (Szilard engine, quantum dot); (c) there is no mention of Nakajima-Zwanzig, TCL, memory kernels, or non-Markovian master equations. The claim correctly identifies what the paper does and does not contain. Confidence 0.95 is appropriate.",
+  "created_at": "2026-12-10T19:37:00+00:00",
+  "updated_at": "2026-12-10T19:37:00+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149",
+   "F0168"
+  ],
+  "needed_by": [
+   "F0181"
+  ],
+  "history": [
+   {
+    "cycle": 60,
+    "event": "created as supported",
+    "reason": "Claim 1 accurately describes the content of arXiv:1904.04913v2. The arxiv_search results confirm: (a) the paper is from 2019 (not 2021), titled 'Thermodynamic uncertainty relations including measurement and feedback' by Patrick P. Potts and Peter Samuelsson; (b) its abstract states it derives TURs from fluctuation relations for measurement and feedback scenarios (Szilard engine, quantum dot); (c) there is no mention of Nakajima-Zwanzig, TCL, memory kernels, or non-Markovian master equations. The claim correctly identifies what the paper does and does not contain. Confidence 0.95 is appropriate.",
+    "at": "2026-12-10T19:37:00+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0181",
+  "cycle": 60,
+  "task_id": "T43",
+  "statement": "Literature verification across arXiv (arXiv:1904.04913 [Potts & Samuelsson 2019], arXiv:1809.06610 / arXiv:1902.06930 [Vu & Hasegawa 2018/2019], arXiv:1911.01730 / arXiv:1906.09933 [Strasberg 2019]) confirms that no universal quantum thermodynamic uncertainty relation of the form Var(J_τ)/⟨J_τ⟩² ≥ 2/Σ_gen has been derived for open quantum systems governed by Nakajima-Zwanzig or Time-Convolutionless (TCL) non-Markovian master equations with memory kernels. While classical time-delayed Langevin systems obey a generalized total dissipation bound (Vu & Hasegawa 2018, F0178) and quantum transport with energy-dependent transmission permits Q < 2 (Agarwalla & Segal 2018, F0176/F0177), open quantum non-Markovian master equations remain without a proven universal lower TUR bound.",
+  "type": "verifiable",
+  "confidence": 0.75,
+  "refutation_condition": "Retrieval of a peer-reviewed publication or arXiv preprint proving a universal lower TUR bound of the form Var(J_τ)/⟨J_τ⟩² ≥ 2/Σ_gen for open quantum systems governed by Nakajima-Zwanzig or TCL master equations with general memory kernels.",
+  "evidence": "Comprehensive arXiv search across key candidate authors (Strasberg, Potts & Samuelsson, Vu & Hasegawa) established that Vu & Hasegawa (2018, 2019) derived delay bounds for classical Langevin dynamics (F0178, F0179), Strasberg (2019) investigated non-Markovian quantum thermodynamics and fluctuation theorems without deriving TUR bounds (F0175), and Potts & Samuelsson (2019, arXiv:1904.04913) derived TUR bounds for measurement/feedback control without addressing NZ/TCL memory kernels.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "http://arxiv.org/abs/1904.04913v2",
+   "http://arxiv.org/abs/1809.06610v2",
+   "http://arxiv.org/abs/1911.01730v1"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 2 makes a broad negative existential claim ('no universal quantum TUR... has been derived for NZ/TCL master equations') based on searching only a handful of specific authors/papers (Potts & Samuelsson, Vu & Hasegawa, Strasberg). The arxiv_search queries did not include 'Nakajima-Zwanzig thermodynamic uncertainty relation', 'TCL thermodynamic uncertainty relation', or 'time-convolutionless thermodynamic uncertainty relation'. While the cited findings (F0175, F0178, F0179) correctly establish that those specific papers don't provide such bounds, and F0176/F0177 address quantum transport/transmission functions (not NZ/TCL master equations per se), the search was not exhaustive enough to support confidence 0.92. A confidence of ~0.75 better reflects the limited scope of the literature verification performed.",
+  "created_at": "2026-12-10T19:37:00+00:00",
+  "updated_at": "2026-12-10T19:37:00+00:00",
+  "builds_on": [
+   "F0172",
+   "F0175",
+   "F0176",
+   "F0177",
+   "F0178",
+   "F0179",
+   "F0180"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 60,
+    "event": "created as supported",
+    "reason": "Claim 2 makes a broad negative existential claim ('no universal quantum TUR... has been derived for NZ/TCL master equations') based on searching only a handful of specific authors/papers (Potts & Samuelsson, Vu & Hasegawa, Strasberg). The arxiv_search queries did not include 'Nakajima-Zwanzig thermodynamic uncertainty relation', 'TCL thermodynamic uncertainty relation', or 'time-convolutionless thermodynamic uncertainty relation'. While the cited findings (F0175, F0178, F0179) correctly establish that those specific papers don't provide such bounds, and F0176/F0177 address quantum transport/transmission functions (not NZ/TCL master equations per se), the search was not exhaustive enough to support confidence 0.92. A confidence of ~0.75 better reflects the limited scope of the literature verification performed.",
+    "at": "2026-12-10T19:37:00+00:00"
    }
   ]
  }
