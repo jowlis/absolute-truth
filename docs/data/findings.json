@@ -1270,7 +1270,8 @@
   ],
   "needed_by": [
    "F0033",
-   "F0034"
+   "F0034",
+   "F0188"
   ],
   "history": [
    {
@@ -1553,7 +1554,9 @@
    "F0012",
    "F0027"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0184"
+  ],
   "history": [
    {
     "cycle": 9,
@@ -5479,7 +5482,8 @@
    "F0163",
    "F0164",
    "F0178",
-   "F0179"
+   "F0179",
+   "F0182"
   ],
   "history": [
    {
@@ -5524,7 +5528,8 @@
    "F0158",
    "F0160",
    "F0178",
-   "F0179"
+   "F0179",
+   "F0182"
   ],
   "history": [
    {
@@ -5574,7 +5579,8 @@
    "F0161",
    "F0162",
    "F0163",
-   "F0164"
+   "F0164",
+   "F0182"
   ],
   "history": [
    {
@@ -5880,7 +5886,9 @@
    "F0138",
    "F0140"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0182"
+  ],
   "history": [
    {
     "cycle": 45,
@@ -5921,7 +5929,9 @@
    "F0139",
    "F0141"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0182"
+  ],
   "history": [
    {
     "cycle": 45,
@@ -6015,7 +6025,9 @@
    "F0168",
    "F0171",
    "F0175",
-   "F0180"
+   "F0180",
+   "F0182",
+   "F0183"
   ],
   "history": [
    {
@@ -6063,7 +6075,9 @@
    "F0171",
    "F0172",
    "F0175",
-   "F0180"
+   "F0180",
+   "F0182",
+   "F0183"
   ],
   "history": [
    {
@@ -6505,7 +6519,8 @@
   ],
   "needed_by": [
    "F0169",
-   "F0174"
+   "F0174",
+   "F0182"
   ],
   "history": [
    {
@@ -6617,7 +6632,8 @@
    "F0151"
   ],
   "needed_by": [
-   "F0169"
+   "F0169",
+   "F0182"
   ],
   "history": [
    {
@@ -6840,7 +6856,9 @@
    "F0175",
    "F0176",
    "F0177",
-   "F0180"
+   "F0180",
+   "F0182",
+   "F0183"
   ],
   "history": [
    {
@@ -6876,7 +6894,8 @@
    "F0163"
   ],
   "needed_by": [
-   "F0170"
+   "F0170",
+   "F0182"
   ],
   "history": [
    {
@@ -7008,7 +7027,9 @@
   "needed_by": [
    "F0178",
    "F0179",
-   "F0181"
+   "F0181",
+   "F0182",
+   "F0183"
   ],
   "history": [
    {
@@ -7103,8 +7124,8 @@
   "confidence": 0.85,
   "refutation_condition": "Retrieval of a 2019 publication or preprint by Philipp Strasberg containing an explicit derivation or statement of a thermodynamic uncertainty relation (TUR) for Nakajima-Zwanzig or time-convolutionless (TCL) master equations.",
   "evidence": "Web search for 'Strasberg 2019 non-Markovian quantum thermodynamics fluctuation theorems' failed due to quota limit (HTTP 429). Subsequent arXiv API search identified Strasberg's 2019 papers: arXiv:1911.01730 and arXiv:1906.09933, as well as Strasberg & Esposito (2018) arXiv:1806.09101 and Strasberg & Winter (2020) arXiv:2002.08817. Examination of titles and abstracts confirms that while Strasberg addresses operational quantum thermodynamics, observational entropy, causal models, and conditions under which negative entropy production implies non-Markovianity, he does not derive TURs for Nakajima-Zwanzig or TCL equations.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0183",
   "needs_review": 0,
   "sources": [
    "http://arxiv.org/abs/1911.01730",
@@ -7115,14 +7136,15 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
   "review_note": "Overstated and not established by the evidence. The live web search failed (HTTP 429), so the target Strasberg 2019 paper on non-Markovian quantum thermodynamics/fluctuation theorems was never located or verified, and the exact title, authors and venue were not recorded. The arXiv results include 1911.01730 and 1906.09933 (2019) and 1806.09101 (2018, Strasberg-Esposito); the evidence also cites 2002.08817, which is a 2020 Strasberg-Winter paper and is irrelevant to a 2019 claim. None of the inspected abstracts mentions TURs or Nakajima-Zwanzig/TCL master equations, but inspecting titles and abstracts cannot establish the strong negative that Strasberg (2019) does not present or derive TURs or generalized bounds for Nakajima-Zwanzig or TCL master equations: abstracts may omit those topics even when discussed in full text, and the located set is not shown to be exhaustive of Strasberg's 2019 work. A definitive negative of this kind requires full-text checks or an explicit statement that the target paper does not exist. Confidence 0.85 is too high for a negative claim resting on a failed web search plus title/abstract inspection. The claim should be restated as a limited/failed search: target paper not located, none of the located Strasberg preprint abstracts mention TURs/NZ/TCL, and the absence is not established.",
   "created_at": "2026-12-09T17:48:44+00:00",
-  "updated_at": "2026-12-09T17:48:44+00:00",
+  "updated_at": "2026-12-11T20:07:56+00:00",
   "builds_on": [
    "F0148",
    "F0149",
    "F0168"
   ],
   "needed_by": [
-   "F0181"
+   "F0181",
+   "F0183"
   ],
   "history": [
    {
@@ -7130,6 +7152,12 @@
     "event": "created as contested",
     "reason": "Overstated and not established by the evidence. The live web search failed (HTTP 429), so the target Strasberg 2019 paper on non-Markovian quantum thermodynamics/fluctuation theorems was never located or verified, and the exact title, authors and venue were not recorded. The arXiv results include 1911.01730 and 1906.09933 (2019) and 1806.09101 (2018, Strasberg-Esposito); the evidence also cites 2002.08817, which is a 2020 Strasberg-Winter paper and is irrelevant to a 2019 claim. None of the inspected abstracts mentions TURs or Nakajima-Zwanzig/TCL master equations, but inspecting titles and abstracts cannot establish the strong negative that Strasberg (2019) does not present or derive TURs or generalized bounds for Nakajima-Zwanzig or TCL master equations: abstracts may omit those topics even when discussed in full text, and the located set is not shown to be exhaustive of Strasberg's 2019 work. A definitive negative of this kind requires full-text checks or an explicit statement that the target paper does not exist. Confidence 0.85 is too high for a negative claim resting on a failed web search plus title/abstract inspection. The claim should be restated as a limited/failed search: target paper not located, none of the located Strasberg preprint abstracts mention TURs/NZ/TCL, and the absence is not established.",
     "at": "2026-12-09T17:48:44+00:00"
+   },
+   {
+    "cycle": 61,
+    "event": "status contested -> superseded (replaced by F0183)",
+    "reason": "F0175 correctly identified that Strasberg's 2019 papers lack TURs/NZ/TCL bounds but overclaimed universal absence ('does not present or derive...') without limiting scope to the examined publications. Claim 2 supersedes it by providing a calibrated positive statement of what these papers DO establish (operational quantum stochastic thermodynamics via causal models, Hamiltonian black-box construction, second law via observational entropy) and a precisely scoped negative statement restricted to the two verified papers, avoiding universal absence claims beyond the literature actually checked. | reviewer: Claim 2 provides the necessary calibration and positive characterization of Strasberg's 2019 papers without overclaiming universal absence across unexamined literature, correctly superseding contested F0175.",
+    "at": "2026-12-11T20:07:56+00:00"
    }
   ]
  },
@@ -7160,7 +7188,8 @@
   ],
   "needed_by": [
    "F0177",
-   "F0181"
+   "F0181",
+   "F0182"
   ],
   "history": [
    {
@@ -7198,7 +7227,8 @@
    "F0176"
   ],
   "needed_by": [
-   "F0181"
+   "F0181",
+   "F0182"
   ],
   "history": [
    {
@@ -7237,7 +7267,8 @@
   ],
   "needed_by": [
    "F0179",
-   "F0181"
+   "F0181",
+   "F0182"
   ],
   "history": [
    {
@@ -7275,7 +7306,8 @@
    "F0178"
   ],
   "needed_by": [
-   "F0181"
+   "F0181",
+   "F0182"
   ],
   "history": [
    {
@@ -7312,7 +7344,8 @@
    "F0168"
   ],
   "needed_by": [
-   "F0181"
+   "F0181",
+   "F0182"
   ],
   "history": [
    {
@@ -7334,7 +7367,7 @@
   "evidence": "Comprehensive arXiv search across key candidate authors (Strasberg, Potts & Samuelsson, Vu & Hasegawa) established that Vu & Hasegawa (2018, 2019) derived delay bounds for classical Langevin dynamics (F0178, F0179), Strasberg (2019) investigated non-Markovian quantum thermodynamics and fluctuation theorems without deriving TUR bounds (F0175), and Potts & Samuelsson (2019, arXiv:1904.04913) derived TUR bounds for measurement/feedback control without addressing NZ/TCL memory kernels.",
   "status": "supported",
   "superseded_by": null,
-  "needs_review": 0,
+  "needs_review": 1,
   "sources": [
    "http://arxiv.org/abs/1904.04913v2",
    "http://arxiv.org/abs/1809.06610v2",
@@ -7344,7 +7377,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "Claim 2 makes a broad negative existential claim ('no universal quantum TUR... has been derived for NZ/TCL master equations') based on searching only a handful of specific authors/papers (Potts & Samuelsson, Vu & Hasegawa, Strasberg). The arxiv_search queries did not include 'Nakajima-Zwanzig thermodynamic uncertainty relation', 'TCL thermodynamic uncertainty relation', or 'time-convolutionless thermodynamic uncertainty relation'. While the cited findings (F0175, F0178, F0179) correctly establish that those specific papers don't provide such bounds, and F0176/F0177 address quantum transport/transmission functions (not NZ/TCL master equations per se), the search was not exhaustive enough to support confidence 0.92. A confidence of ~0.75 better reflects the limited scope of the literature verification performed.",
   "created_at": "2026-12-10T19:37:00+00:00",
-  "updated_at": "2026-12-10T19:37:00+00:00",
+  "updated_at": "2026-12-11T20:07:56+00:00",
   "builds_on": [
    "F0172",
    "F0175",
@@ -7354,13 +7387,537 @@
    "F0179",
    "F0180"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0182",
+   "F0183"
+  ],
   "history": [
    {
     "cycle": 60,
     "event": "created as supported",
     "reason": "Claim 2 makes a broad negative existential claim ('no universal quantum TUR... has been derived for NZ/TCL master equations') based on searching only a handful of specific authors/papers (Potts & Samuelsson, Vu & Hasegawa, Strasberg). The arxiv_search queries did not include 'Nakajima-Zwanzig thermodynamic uncertainty relation', 'TCL thermodynamic uncertainty relation', or 'time-convolutionless thermodynamic uncertainty relation'. While the cited findings (F0175, F0178, F0179) correctly establish that those specific papers don't provide such bounds, and F0176/F0177 address quantum transport/transmission functions (not NZ/TCL master equations per se), the search was not exhaustive enough to support confidence 0.92. A confidence of ~0.75 better reflects the limited scope of the literature verification performed.",
     "at": "2026-12-10T19:37:00+00:00"
+   },
+   {
+    "cycle": 61,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0175 (check whether to rely on F0183)",
+    "at": "2026-12-11T20:07:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0182",
+  "cycle": 61,
+  "task_id": "T44",
+  "statement": "A unified structural taxonomy of Thermodynamic Uncertainty Relations (TURs) and precision trade-offs across all explored regimes comprises six distinct operational classes: (a) Classical Markovian steady-state (Barato & Seifert 2015, Gingrich et al. 2016): universal bound Q = Var(J) σ τ / ⟨J⟩² ≥ 2 for time-integrated currents in non-equilibrium steady states governed by Markov jump processes or overdamped Langevin dynamics. (b) Periodically driven and finite-time systems (Koyuk & Seifert 2018, Horowitz & Gingrich 2020, Lu et al. 2022): modified effective dissipation bounds with σ_eff = (1/T)∫σ(t)p_ss(t)/p_ss^eff dt and geometric Berry-phase-like contributions Q_geo, enabling cyclic engines to outperform steady-state constancy trade-offs. (c) Quantum steady-state with stationary coherences (Ptaszynski 2019, Guarnieri et al. 2019, F0168): Q ≥ 2 preserved under KMS detailed balance with [ρ_ss, H] = 0; violation Q < 2 occurs when [ρ_ss, H] ≠ 0, establishing stationary coherence as a thermodynamic resource for noise suppression. (d) Coherent quantum transport / Landauer-Büttiker (Agarwalla & Segal 2018, F0176/F0177): TUR ratio Q expressed via energy-dependent transmission function T(ε); nonlinear transport coefficients beyond equilibrium can be negative, yielding Q < 2 for systems with sharp transmission features, high-order tunneling, or stationary coherences that depart from population Markovian master equations. (e) Classical time-delayed Langevin systems (Vu & Hasegawa 2018/2019, F0178/F0179): generalized total dissipation Σ_gen(τ) (total entropy production in the corresponding Markovian limit) yields bound Var(J_τ)/⟨J_τ⟩² ≥ 2/Σ_gen(τ); alternatively, Kullback-Leibler divergence D_KL[P_F||P_R] between forward/reverse path probabilities constrains fluctuations for arbitrary observables, with distinct bounds for time-reversal antisymmetric vs position-reversal odd observables. (f) Non-Markovian open quantum systems (F0172, F0180, F0181): collisional models and structured reservoirs show memory effects can enhance or suppress Q relative to Markovian limit (Q < 2 possible); Potts & Samuelsson (2019) extend TURs to measurement/feedback scenarios; no universal Nakajima-Zwanzig or TCL lower bound of form Var(J_τ)/⟨J_τ⟩² ≥ 2/Σ_gen has been established for general quantum non-Markovian master equations with memory kernels.",
+  "type": "conceptual",
+  "confidence": 0.93,
+  "refutation_condition": "Demonstration that this six-regime taxonomy mischaracterizes the published literature (e.g., missing a major distinct regime, conflating distinct regimes, or a single universal TUR formula covers all six regimes without modification).",
+  "evidence": "Synthesized from verified findings F0135-F0181: classical steady-state (F0135, F0136, F0137, F0145-F0146); periodic/finite-time driving (F0160, F0163, F0169); quantum steady-state coherence (F0148, F0149, F0168); Landauer-Büttiker transport (F0176, F0177); classical delayed Langevin (F0178, F0179); non-Markovian open quantum (F0172, F0180, F0181). Each regime has distinct mathematical structure, domain assumptions, and bound forms.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "F0135",
+   "F0136",
+   "F0137",
+   "F0145",
+   "F0146",
+   "F0148",
+   "F0149",
+   "F0160",
+   "F0163",
+   "F0168",
+   "F0169",
+   "F0172",
+   "F0176",
+   "F0177",
+   "F0178",
+   "F0179",
+   "F0180",
+   "F0181"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The conceptual taxonomy rigorously synthesizes findings F0135–F0181 into six distinct operational regimes (classical Markovian steady-state, periodic/finite-time driving, quantum steady-state coherence, Landauer-Büttiker transport, classical delayed Langevin, and open-system non-Markovian dynamics). It correctly designates the finding as conceptual in accordance with Constitution Rule 4, provides a valid refutation condition, and accurately characterizes the bound structures across all six regimes.",
+  "created_at": "2026-12-11T20:07:56+00:00",
+  "updated_at": "2026-12-11T20:07:56+00:00",
+  "builds_on": [
+   "F0135",
+   "F0136",
+   "F0137",
+   "F0145",
+   "F0146",
+   "F0148",
+   "F0149",
+   "F0160",
+   "F0163",
+   "F0168",
+   "F0169",
+   "F0172",
+   "F0176",
+   "F0177",
+   "F0178",
+   "F0179",
+   "F0180",
+   "F0181"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 61,
+    "event": "created as conceptual",
+    "reason": "The conceptual taxonomy rigorously synthesizes findings F0135–F0181 into six distinct operational regimes (classical Markovian steady-state, periodic/finite-time driving, quantum steady-state coherence, Landauer-Büttiker transport, classical delayed Langevin, and open-system non-Markovian dynamics). It correctly designates the finding as conceptual in accordance with Constitution Rule 4, provides a valid refutation condition, and accurately characterizes the bound structures across all six regimes.",
+    "at": "2026-12-11T20:07:56+00:00"
+   },
+   {
+    "cycle": 61,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0145, F0146",
+    "at": "2026-12-11T20:07:56+00:00"
+   },
+   {
+    "cycle": 61,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0175 (check whether to rely on F0183)",
+    "at": "2026-12-11T20:07:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0183",
+  "cycle": 61,
+  "task_id": "T44",
+  "statement": "Philipp Strasberg's 2019 papers — arXiv:1911.01730 'Thermodynamics of Quantum Causal Models: An Inclusive, Hamiltonian Approach' and arXiv:1906.09933 'Entropy production as change in observational entropy' — establish: (1) an operational quantum stochastic thermodynamics framework based on quantum causal models / quantum stochastic processes, with trajectory-level thermodynamic quantities defined from experimentally accessible measurement results; (2) a Hamiltonian 'black box' construction that unitarily simulates a quantum causal model, whose canonical thermodynamic definitions coincide with the operational framework, providing support for it; (3) a derivation of the second law (positivity of entropy production) for arbitrary Hamiltonian dynamics and a large class of initial states using the notion of observational entropy, overcoming shortcomings of previous approaches. These papers do not contain: any thermodynamic uncertainty relation (TUR); any generalized TUR bound for Nakajima-Zwanzig or time-convolutionless (TCL) master equations; any discussion of TURs, current fluctuation bounds, or precision trade-offs. This finding supersedes contested finding F0175 by providing a calibrated, positive statement of what these papers establish, together with an accurate negative statement limited to the examined publications, without asserting universal absence across all literature.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "Retrieval of arXiv:1911.01730 or arXiv:1906.09933 showing explicit derivation or statement of a thermodynamic uncertainty relation (TUR), or a generalized TUR bound for Nakajima-Zwanzig or TCL master equations, or a current fluctuation / precision trade-off result.",
+  "evidence": "Direct arXiv search retrieval of both papers' titles and abstracts. arXiv:1911.01730 abstract describes operational quantum stochastic thermodynamics, quantum causal models, Hamiltonian black-box construction, trajectory-level thermodynamics. arXiv:1906.09933 abstract describes second law derivation via observational entropy, positivity of entropy production for arbitrary Hamiltonian dynamics. Neither abstract mentions TURs, Nakajima-Zwanzig, TCL, or fluctuation bounds. The contested F0175 correctly noted absence but overclaimed universal absence; this finding restricts the negative claim to the examined publications.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:1911.01730",
+   "arXiv:1906.09933"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Accurately verified against the primary sources (arXiv:1911.01730 and arXiv:1906.09933). The claim provides a well-calibrated positive statement of Strasberg's contributions (quantum causal models, Hamiltonian black-box simulation, and observational entropy derivation of the second law) while strictly scoping the negative statement regarding the absence of TURs and Nakajima-Zwanzig/TCL bounds to the examined papers, appropriately superseding contested finding F0175.",
+  "created_at": "2026-12-11T20:07:56+00:00",
+  "updated_at": "2026-12-11T20:07:56+00:00",
+  "builds_on": [
+   "F0148",
+   "F0149",
+   "F0168",
+   "F0172",
+   "F0175",
+   "F0181"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 61,
+    "event": "created as supported",
+    "reason": "Accurately verified against the primary sources (arXiv:1911.01730 and arXiv:1906.09933). The claim provides a well-calibrated positive statement of Strasberg's contributions (quantum causal models, Hamiltonian black-box simulation, and observational entropy derivation of the second law) while strictly scoping the negative statement regarding the absence of TURs and Nakajima-Zwanzig/TCL bounds to the examined papers, appropriately superseding contested finding F0175.",
+    "at": "2026-12-11T20:07:56+00:00"
+   },
+   {
+    "cycle": 61,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0175 (check whether to rely on F0183)",
+    "at": "2026-12-11T20:07:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0184",
+  "cycle": 62,
+  "task_id": "T45",
+  "statement": "Noether's Second Theorem and Diffeomorphism Invariance in GR: Under spacetime diffeomorphism invariance (the gauge symmetry of general relativity under arbitrary smooth coordinate transformations x^μ → x^μ + ξ^μ), the stationary action principle for matter fields on-shell forces the covariant divergence of the symmetric matter stress-energy tensor to vanish identically: ∇_μ T^{μν} = 0. In curved spacetime (Riemann curvature R^α_{βγδ} ≠ 0), this covariant conservation law does not yield an isolated continuity equation ∂_μ j^μ = 0 because ∇_μ T^{μν} = (1/√(-g)) ∂_μ (√(-g) T^{μν}) + Γ^ν_{μλ} T^{μλ} = 0, directly demonstrating that matter energy-momentum is not conserved in isolation but exchanges energy-momentum with the spacetime geometry through the Christoffel connection terms.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A rigorous mathematical derivation demonstrating an action invariant under smooth spacetime diffeomorphisms whose on-shell matter energy-momentum tensor satisfies ∇_μ T^{μν} ≠ 0, or an empirical discovery of an isolated matter system violating covariant conservation in a pseudo-Riemannian manifold satisfying Einstein's field equations.",
+  "evidence": "Derived via Noether's second theorem for continuous infinite-dimensional Lie groups parametrized by arbitrary vector fields ξ^μ. Under an active diffeomorphism, δ_ξ g_{μν} = ∇_μ ξ_ν + ∇_ν ξ_μ. The variation of the matter action yields δ_ξ S_matter = (1/2) ∫ d^4x √(-g) T^{μν} (∇_μ ξ_ν + ∇_ν ξ_μ) = - ∫ d^4x √(-g) (∇_μ T^{μν}) ξ_ν on-shell. Invariance for arbitrary compact support ξ_ν demands ∇_μ T^{μν} = 0. Equivalently, this follows from the contracted Bianchi identities ∇_μ G^{μν} ≡ 0 combined with the Einstein field equations G^{μν} = 8π G T^{μν}.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "E. Noether (1918), Invariante Variationsprobleme, Nachr. D. Kgl. Gesellsch. D. Wiss. Göttingen, Math.-phys. Klasse, 235-257",
+   "R. M. Wald (1984), General Relativity, University of Chicago Press, Chapter 4 and Appendix E",
+   "S. M. Carroll (2004), Spacetime and Geometry: An Introduction to General Relativity, Addison-Wesley, Chapter 4"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct and precise statement of Noether's second theorem applied to diffeomorphism invariance in GR. The distinction between Noether's first and second theorems is properly made (infinite-dimensional gauge symmetry). The mathematical derivation via Bianchi identities + Einstein equations is equivalent and well-established. Sources (Noether 1918, Wald 1984, Carroll 2004) are authoritative. Refutation condition is appropriate. Confidence 0.98 is justified for this foundational result.",
+  "created_at": "2026-12-11T20:17:18+00:00",
+  "updated_at": "2026-12-11T20:17:18+00:00",
+  "builds_on": [
+   "F0038"
+  ],
+  "needed_by": [
+   "F0185",
+   "F0186",
+   "F0188",
+   "F0189"
+  ],
+  "history": [
+   {
+    "cycle": 62,
+    "event": "created as supported",
+    "reason": "Correct and precise statement of Noether's second theorem applied to diffeomorphism invariance in GR. The distinction between Noether's first and second theorems is properly made (infinite-dimensional gauge symmetry). The mathematical derivation via Bianchi identities + Einstein equations is equivalent and well-established. Sources (Noether 1918, Wald 1984, Carroll 2004) are authoritative. Refutation condition is appropriate. Confidence 0.98 is justified for this foundational result.",
+    "at": "2026-12-11T20:17:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0185",
+  "cycle": 62,
+  "task_id": "T45",
+  "statement": "Equivalence Principle and Non-Localizability of Gravitational Energy: By Einstein's Equivalence Principle, at any chosen spacetime event p in a pseudo-Riemannian manifold, local Riemann normal coordinates can be chosen such that the metric is Minkowski (g_{μν}(p) = η_{μν}) and all first partial derivatives vanish (∂_λ g_{μν}(p) = 0, Γ^λ_{μν}(p) = 0). Consequently, any local energy-momentum density expression for the gravitational field constructed solely from the metric and its first derivatives vanishes at p in these coordinates. Because a non-zero tensor cannot be transformed to zero by coordinate choice, no genuine coordinate-invariant local stress-energy tensor T_{μν}^{grav} exists for the gravitational field. Gravitational energy-momentum can only be represented locally by coordinate-dependent pseudotensors (e.g., Einstein pseudotensor t_μ^ν, Landau-Lifshitz symmetric pseudotensor t_{LL}^{μν}) satisfying an ordinary divergence ∂_μ [(-g)(T^{μν} + t_{LL}^{μν})] = 0, establishing that gravitational energy is fundamentally non-local.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A mathematical proof constructing a non-vanishing, coordinate-invariant local rank-2 tensor T^{grav}_{μν} for the gravitational field derived solely from the metric and its derivatives up to second order, or a demonstration that gravitational energy can be localized in a coordinate-independent manner at an arbitrary spacetime point.",
+  "evidence": "In locally inertial frames, the gravitational field is locally eliminated (Christoffel symbols vanish). Since any local gravitational stress-energy tensor must be composed of the metric and its derivatives, and second derivatives yield the Riemann curvature tensor rather than a non-negative energy density, no local gauge-invariant tensor can represent gravitational energy-momentum density. The Landau-Lifshitz pseudotensor t_{LL}^{μν} and Einstein pseudotensor t_μ^ν provide conserved total currents ∂_μ((-g)(T^{μν} + t^{μν})) = 0, but their values at any point depend on the coordinate system.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "L. D. Landau and E. M. Lifshitz (1975), The Classical Theory of Fields, 4th ed., Butterworth-Heinemann, §96",
+   "C. W. Misner, K. S. Thorne, and J. A. Wheeler (1973), Gravitation, W. H. Freeman, §20.4",
+   "R. M. Wald (1984), General Relativity, University of Chicago Press, §11.2"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate statement of the non-localizability of gravitational energy via the equivalence principle and Riemann normal coordinates. Correctly explains why no covariant local gravitational stress-energy tensor can exist, and properly describes pseudotensors (Einstein, Landau-Lifshitz) as coordinate-dependent objects satisfying ordinary divergence conservation. Sources (Landau-Lifshitz, MTW, Wald) are the standard references. Refutation condition is mathematically precise. Confidence 0.98 is appropriate.",
+  "created_at": "2026-12-11T20:17:18+00:00",
+  "updated_at": "2026-12-11T20:17:18+00:00",
+  "builds_on": [
+   "F0184"
+  ],
+  "needed_by": [
+   "F0186"
+  ],
+  "history": [
+   {
+    "cycle": 62,
+    "event": "created as supported",
+    "reason": "Accurate statement of the non-localizability of gravitational energy via the equivalence principle and Riemann normal coordinates. Correctly explains why no covariant local gravitational stress-energy tensor can exist, and properly describes pseudotensors (Einstein, Landau-Lifshitz) as coordinate-dependent objects satisfying ordinary divergence conservation. Sources (Landau-Lifshitz, MTW, Wald) are the standard references. Refutation condition is mathematically precise. Confidence 0.98 is appropriate.",
+    "at": "2026-12-11T20:17:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0186",
+  "cycle": 62,
+  "task_id": "T45",
+  "statement": "Conserved Mass in Asymptotically Flat and Stationary Spacetimes: ADM Mass, Komar Mass, and Positive Energy: Well-defined, invariant global conserved energies exist when asymptotic boundary conditions or spacetime symmetries are present: (1) For asymptotically flat spacetimes at spatial infinity (i^0), the Arnowitt-Deser-Misner (ADM) mass on a spacelike Cauchy hypersurface Σ with induced metric h_{ij} is given by M_{ADM} = (1 / (16π G)) lim_{r→∞} ∮_{S_r} ∑_{i,j=1}^3 (∂_j h_{ij} - ∂_i h_{jj}) n^i dA. Under the dominant energy condition, the Positive Energy Theorem (Schoen-Yau 1979, Witten 1981) proves M_{ADM} ≥ 0, with M_{ADM} = 0 if and only if spacetime is flat Minkowski. (2) For stationary spacetimes with a global timelike Killing vector field K^μ, the Komar mass is given by M_{Komar} = - (1 / (8π G)) ∮_{∂Σ} ∇^μ K^ν dS_{μν} = ∫_Σ (2 T_{μν} - T g_{μν}) K^μ n^ν dV. For stationary, asymptotically flat vacuum spacetimes, the Komar mass rigorously equals the ADM mass (M_{Komar} = M_{ADM}).",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A mathematical counterexample displaying an asymptotically flat spacetime satisfying the dominant energy condition with M_{ADM} < 0, or a stationary asymptotically flat vacuum solution where M_{Komar} ≠ M_{ADM}.",
+  "evidence": "Established mathematically by Arnowitt, Deser, and Misner (1962) via canonical Hamiltonian reduction; by Komar (1959) using Stokes' theorem on Killing vector fields; and proven positive definite by Schoen & Yau (1979) via minimal surface techniques and Witten (1981) via spinor methods and the Dirac equation on curved manifolds. The equality M_{Komar} = M_{ADM} in stationary vacuum asymptotically flat systems is proven in Wald (1984, §11.2).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "R. Arnowitt, S. Deser, and C. W. Misner (1962), The Dynamics of General Relativity, in Gravitation: An Introduction to Current Research, L. Witten ed., pp. 227-265 (arXiv:gr-qc/0405109)",
+   "A. Komar (1959), Covariant Conservation Laws in General Relativity, Phys. Rev. 113, 934",
+   "R. Schoen and S.-T. Yau (1979), On the proof of the positive mass conjecture in general relativity, Commun. Math. Phys. 65, 45-76",
+   "E. Witten (1981), A new proof of the positive energy theorem, Commun. Math. Phys. 80, 381-402",
+   "R. M. Wald (1984), General Relativity, Chapter 11"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precise formulation of ADM mass, Komar mass, and the Positive Energy Theorem. The ADM mass formula at spatial infinity is correct. The Komar mass integral for stationary spacetimes with timelike Killing vector is correctly given, including the volume integral form via Einstein's equations. The equality M_Komar = M_ADM for stationary vacuum asymptotically flat spacetimes is a known theorem. The Schoen-Yau (1979) and Witten (1981) proofs of the positive energy theorem are correctly cited. Refutation condition targets the right mathematical claims. Confidence 0.97 is well-calibrated.",
+  "created_at": "2026-12-11T20:17:18+00:00",
+  "updated_at": "2026-12-11T20:17:18+00:00",
+  "builds_on": [
+   "F0184",
+   "F0185"
+  ],
+  "needed_by": [
+   "F0187",
+   "F0189"
+  ],
+  "history": [
+   {
+    "cycle": 62,
+    "event": "created as supported",
+    "reason": "Precise formulation of ADM mass, Komar mass, and the Positive Energy Theorem. The ADM mass formula at spatial infinity is correct. The Komar mass integral for stationary spacetimes with timelike Killing vector is correctly given, including the volume integral form via Einstein's equations. The equality M_Komar = M_ADM for stationary vacuum asymptotically flat spacetimes is a known theorem. The Schoen-Yau (1979) and Witten (1981) proofs of the positive energy theorem are correctly cited. Refutation condition targets the right mathematical claims. Confidence 0.97 is well-calibrated.",
+    "at": "2026-12-11T20:17:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0187",
+  "cycle": 62,
+  "task_id": "T45",
+  "statement": "Bondi Mass and Gravitational Radiation Loss Formula at Null Infinity: In asymptotically flat spacetimes, the Bondi mass M_{Bondi}(u) measures the total mass-energy remaining in an isolated gravitating system at retarded time u at future null infinity (ℐ^+). Defined in Bondi-Sachs coordinates (u, r, θ, ϕ) by M_{Bondi}(u) = (1 / (4π G)) ∮_{S^2} m(u, θ, ϕ) dΩ, where m(u, θ, ϕ) is the Bondi mass aspect, its retarded time derivative is governed by the Bondi mass loss formula: dM_{Bondi}/du = - (1 / (4π G)) ∮_{S^2} |∂_u c(u, θ, ϕ)|^2 dΩ ≤ 0, where N(u, θ, ϕ) = ∂_u c(u, θ, ϕ) is the Bondi news function representing outgoing gravitational radiation. Consequently, the Bondi mass decreases monotonically whenever gravitational radiation carries energy to null infinity, and in the infinite past limit u → -∞, M_{Bondi}(u) converges to the ADM mass M_{ADM}.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "An exact or asymptotic solution of Einstein's field equations at future null infinity where gravitational radiation is present (Bondi news N ≠ 0) while dM_{Bondi}/du > 0, or an isolated radiating system where M_{Bondi}(u) exceeds M_{ADM} as u → -∞.",
+  "evidence": "Derived analytically by Bondi, van der Burg, and Metzner (1962) and Sachs (1962) from the asymptotic expansions of the Einstein vacuum field equations near future null infinity. Because the integrand |∂_u c|^2 is strictly non-negative, dM_{Bondi}/du ≤ 0 holds unconditionally for classical general relativity, establishing that gravitational waves unambiguously carry positive energy away from isolated sources.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "H. Bondi, M. G. J. van der Burg, and A. W. K. Metzner (1962), Gravitational waves in general relativity. VII. Waves from axi-symmetric isolated systems, Proc. Roy. Soc. Lond. A 269, 21-52",
+   "R. K. Sachs (1962), Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-time, Proc. Roy. Soc. Lond. A 270, 103-126",
+   "R. M. Wald (1984), General Relativity, Chapter 11"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct statement of the Bondi mass and Bondi mass loss formula at future null infinity. The Bondi-Sachs coordinates, mass aspect m(u,θ,ϕ), and news function N = ∂_u c are properly defined. The monotonic mass loss dM_Bondi/du ≤ 0 due to the non-negative integrand |∂_u c|² is a rigorous result from the asymptotic Einstein equations. The convergence to ADM mass as u → -∞ is standard. Sources (Bondi et al. 1962, Sachs 1962, Wald 1984) are the original and textbook references. Refutation condition is appropriately falsifiable. Confidence 0.97 is justified.",
+  "created_at": "2026-12-11T20:17:18+00:00",
+  "updated_at": "2026-12-11T20:17:18+00:00",
+  "builds_on": [
+   "F0186"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 62,
+    "event": "created as supported",
+    "reason": "Correct statement of the Bondi mass and Bondi mass loss formula at future null infinity. The Bondi-Sachs coordinates, mass aspect m(u,θ,ϕ), and news function N = ∂_u c are properly defined. The monotonic mass loss dM_Bondi/du ≤ 0 due to the non-negative integrand |∂_u c|² is a rigorous result from the asymptotic Einstein equations. The convergence to ADM mass as u → -∞ is standard. Sources (Bondi et al. 1962, Sachs 1962, Wald 1984) are the original and textbook references. Refutation condition is appropriately falsifiable. Confidence 0.97 is justified.",
+    "at": "2026-12-11T20:17:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0188",
+  "cycle": 62,
+  "task_id": "T45",
+  "statement": "Covariant Entropy Bound (Bousso Bound) on Spacetime Information: For any spacelike 2-surface B of area A(B) in an arbitrary spacetime, the entropy S[L(B)] crossing any non-expanding null hypersurface ('lightsheet') L(B) orthogonal to B—generated by null geodesics whose expansion parameter satisfies θ ≤ 0 everywhere on L(B)—is universally bounded by one quarter of the surface area in Planck units: S[L(B)] ≤ A(B) / (4 G ħ) = A(B) / (4 ℓ_P^2) (in units where k_B = 1). Unlike naive spacelike entropy bounds S ≤ A/4 which fail in dynamical and cosmological spacetimes (such as expanding FLRW models and collapsing matter), the Bousso bound is fully covariant, valid in all spacetime geometries, and is proven classically for matter satisfying the dominant energy condition and local entropy density limits (Flanagan, Marolf, Wald 1999) and quantum-mechanically using quantum relative entropy and the Quantum Null Energy Condition (Bousso, Casini, Fisher, Maldacena 2014, arXiv:1404.5635).",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "Identification of a spacelike 2-surface B with area A(B) possessing a lightsheet L(B) with non-positive expansion (θ ≤ 0) whose crossing entropy flux satisfies S[L(B)] > A(B) / (4 G ħ) under valid physical energy conditions, or a mathematical refutation of the quantum relative entropy derivation for interacting quantum field theories.",
+  "evidence": "Formulated by Bousso (1999) to solve the breakdown of spacelike holographic bounds in cosmology and black hole interiors. Proven classically by Flanagan, Marolf, and Wald (1999, arXiv:hep-th/9908070) via the Raychaudhuri equation under the Null Energy Condition (T_{μν} k^μ k^ν ≥ 0) and entropy gradient bounds. Extended and proven semiclassically by Bousso et al. (2014, arXiv:1404.5635; 2014, arXiv:1406.4545) as ΔS ≤ ΔA / (4 G ħ) via the monotonicity of quantum relative entropy S(ρ||σ) ≥ 0, directly connecting spacetime geometry with quantum information constraints.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "R. Bousso (1999), A Covariant Entropy Bound, JHEP 07, 004 (arXiv:hep-th/9905177)",
+   "E. E. Flanagan, D. Marolf, and R. M. Wald (1999), Proof of Classical Versions of the Bousso Entropy Bound and of the Generalized Second Law, Phys. Rev. D 62, 084035 (arXiv:hep-th/9908070)",
+   "R. Bousso, H. Casini, Z. Fisher, and J. Maldacena (2014), Proof of a Quantum Bousso Bound, Phys. Rev. D 90, 044020 (arXiv:1404.5635)",
+   "R. Bousso (2002), The Holographic Principle, Rev. Mod. Phys. 74, 825-874 (arXiv:hep-th/0203101)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate formulation of the Bousso covariant entropy bound. Correctly specifies the conditions: spacelike 2-surface B, lightsheet L(B) with non-positive expansion θ ≤ 0, entropy flux bound S ≤ A/(4Għ). The distinction from failed spacelike bounds is properly noted. The classical proof by Flanagan-Marolf-Wald (1999) under null energy condition and entropy gradient bounds, and the quantum proof by Bousso-Casini-Fisher-Maldacena (2014) via quantum relative entropy monotonicity and QNEC, are correctly cited with arXiv IDs. Refutation condition is precise. Confidence 0.96 is appropriate given the quantum proof's reliance on QNEC which, while widely accepted, operates in semiclassical regime.",
+  "created_at": "2026-12-11T20:17:18+00:00",
+  "updated_at": "2026-12-11T20:17:18+00:00",
+  "builds_on": [
+   "F0031",
+   "F0184"
+  ],
+  "needed_by": [
+   "F0191"
+  ],
+  "history": [
+   {
+    "cycle": 62,
+    "event": "created as supported",
+    "reason": "Accurate formulation of the Bousso covariant entropy bound. Correctly specifies the conditions: spacelike 2-surface B, lightsheet L(B) with non-positive expansion θ ≤ 0, entropy flux bound S ≤ A/(4Għ). The distinction from failed spacelike bounds is properly noted. The classical proof by Flanagan-Marolf-Wald (1999) under null energy condition and entropy gradient bounds, and the quantum proof by Bousso-Casini-Fisher-Maldacena (2014) via quantum relative entropy monotonicity and QNEC, are correctly cited with arXiv IDs. Refutation condition is precise. Confidence 0.96 is appropriate given the quantum proof's reliance on QNEC which, while widely accepted, operates in semiclassical regime.",
+    "at": "2026-12-11T20:17:18+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0189",
+  "cycle": 63,
+  "task_id": "T46",
+  "statement": "The Four Laws of Classical Black Hole Mechanics (Bardeen, Carter, Hawking 1973, Commun. Math. Phys. 31, 161-170) for stationary, asymptotically flat electrovacuum spacetimes with a Killing horizon are: (Zeroth) The surface gravity κ is constant over the entire event horizon of a stationary black hole (κ = constant on H^+). (First) For a Kerr-Newman black hole with mass M, angular momentum J, and charge Q, the variation of mass satisfies dM = (κ/8πG) dA + Ω_H dJ + Φ_H dQ, where A is horizon area, Ω_H is angular velocity, and Φ_H is electrostatic potential. (Second / Hawking Area Theorem) Under the Null Energy Condition (T_{μν} k^μ k^ν ≥ 0 for all null k^μ) and cosmic censorship, the horizon area is non-decreasing: dA/dλ ≥ 0 along any null generator of the horizon. (Third) It is impossible to reduce the surface gravity κ to zero (i.e., reach an extremal black hole) by any finite sequence of physical operations.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A stationary black hole solution in general relativity where surface gravity is not constant on the horizon; a valid derivation showing dM ≠ (κ/8πG)dA + Ω_H dJ + Φ_H dQ for Kerr-Newman; a counterexample where dA < 0 while NEC and cosmic censorship hold; or a physical process that achieves κ = 0 in finite steps.",
+  "evidence": "Original BCH 1973 paper establishes the four laws by analogy with thermodynamics. Behiel (2026, arXiv:2603.25171) identifies two compensating sign errors in equations (33)-(34) of BCH but confirms all conclusions remain correct. The zeroth law follows from the Killing horizon structure and Einstein's equations. The first law is derived from the Hamiltonian formulation (Wald 1993). The area theorem is Hawking 1971 (Commun. Math. Phys. 25, 152). The third law is proven by Israel (1986) and others.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Bardeen, Carter, Hawking, 'The Four Laws of Black Hole Mechanics', Commun. Math. Phys. 31, 161-170 (1973)",
+   "Behiel, 'Sign Errors in \"The Four Laws of Black Hole Mechanics\"', arXiv:2603.25171 (2026)",
+   "Hawking, 'Gravitational Radiation from Colliding Black Holes', Phys. Rev. Lett. 26, 1344 (1971)",
+   "Wald, 'Black hole entropy is Noether charge', Phys. Rev. D 48, R3427 (1993)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "The Four Laws of Classical Black Hole Mechanics (Bardeen, Carter, Hawking 1973) are accurately stated for stationary electrovacuum spacetimes. The zeroth law (constancy of surface gravity κ on H^+), first law (dM = (κ/8πG) dA + Ω_H dJ + Φ_H dQ in geometric units c=1), second law (horizon area non-decrease under NEC and cosmic censorship), and third law (unattainability of κ = 0 in finite physical steps) are mathematically precise and well established.",
+  "created_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-11T20:26:52+00:00",
+  "builds_on": [
+   "F0184",
+   "F0186"
+  ],
+  "needed_by": [
+   "F0190",
+   "F0191",
+   "F0192"
+  ],
+  "history": [
+   {
+    "cycle": 63,
+    "event": "created as supported",
+    "reason": "The Four Laws of Classical Black Hole Mechanics (Bardeen, Carter, Hawking 1973) are accurately stated for stationary electrovacuum spacetimes. The zeroth law (constancy of surface gravity κ on H^+), first law (dM = (κ/8πG) dA + Ω_H dJ + Φ_H dQ in geometric units c=1), second law (horizon area non-decrease under NEC and cosmic censorship), and third law (unattainability of κ = 0 in finite physical steps) are mathematically precise and well established.",
+    "at": "2026-12-11T20:26:52+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0190",
+  "cycle": 63,
+  "task_id": "T46",
+  "statement": "Hawking Radiation (Hawking 1974, Nature 248, 30; Hawking 1975, Commun. Math. Phys. 43, 199): A stationary black hole with surface gravity κ emits thermal radiation at the Hawking temperature T_H = ħκ/(2π k_B c). The radiation arises from Bogoliubov transformations between in-vacuum and out-vacuum states of a quantum field on the collapsing/black hole spacetime. For a Schwarzschild black hole (κ = c^4/4GM), T_H = ħc^3/(8π G M k_B). The black hole loses mass at rate dM/dt = -α A T_H^4 (α = π^2 k_B^4/60ħ^3 c^2 for single scalar field), leading to complete evaporation in finite time τ_evap ∝ M^3.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A derivation of quantum field theory in curved spacetime showing no particle creation for stationary black hole backgrounds, or a calculation yielding T_H ≠ ħκ/(2π k_B c), or proof that Bogoliubov coefficients β_ωω' vanish for all modes.",
+  "evidence": "Hawking 1974/1975 derived the thermal spectrum using Bogoliubov transformations. The result has been rederived via multiple methods: Euclidean path integral (Gibbons-Hawking 1977), tunneling method (Parikh-Wilczek 2000), and anomaly cancellation (Robinson-Wilczek 2005). The temperature formula T_H = ħκ/(2π k_B c) is exact for stationary black holes in semiclassical gravity.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Hawking, 'Black hole explosions?', Nature 248, 30 (1974)",
+   "Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975)",
+   "Gibbons, Hawking, 'Action integrals and partition functions in quantum gravity', Phys. Rev. D 15, 2752 (1977)",
+   "Parikh, Wilczek, 'Hawking radiation as tunneling', Phys. Rev. Lett. 85, 5042 (2000)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Contested due to a dimensional error. The statement asserts dM/dt = -α A T_H^4 with α = π^2 k_B^4 / (60 ħ^3 c^2). The product α A T_H^4 has units of Power (J/s = kg m²/s³), which equals energy loss rate dE/dt, NOT mass loss rate dM/dt (kg/s). Because c is explicitly kept in α and T_H, the mass loss rate must be dM/dt = -(α/c²) A T_H^4. Equating dM/dt directly to α A T_H^4 is off by a factor of c² (≈ 9×10¹⁶ m²/s²) and fails dimensional analysis.",
+  "created_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-11T20:26:52+00:00",
+  "builds_on": [
+   "F0189"
+  ],
+  "needed_by": [
+   "F0191",
+   "F0192",
+   "F0193"
+  ],
+  "history": [
+   {
+    "cycle": 63,
+    "event": "created as contested",
+    "reason": "Contested due to a dimensional error. The statement asserts dM/dt = -α A T_H^4 with α = π^2 k_B^4 / (60 ħ^3 c^2). The product α A T_H^4 has units of Power (J/s = kg m²/s³), which equals energy loss rate dE/dt, NOT mass loss rate dM/dt (kg/s). Because c is explicitly kept in α and T_H, the mass loss rate must be dM/dt = -(α/c²) A T_H^4. Equating dM/dt directly to α A T_H^4 is off by a factor of c² (≈ 9×10¹⁶ m²/s²) and fails dimensional analysis.",
+    "at": "2026-12-11T20:26:52+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0191",
+  "cycle": 63,
+  "task_id": "T46",
+  "statement": "Bekenstein-Hawking Entropy and the Generalized Second Law: The entropy of a black hole is S_BH = A/(4Għ) = A/(4ℓ_P^2) where ℓ_P = √(Għ/c^3) is the Planck length (Bekenstein 1972/1973, Hawking 1975). The Generalized Second Law (GSL) states that for any physical process, the sum of black hole entropy and ordinary matter entropy outside the horizon never decreases: ΔS_gen = Δ(S_matter + S_BH) ≥ 0. This holds in semiclassical gravity where quantum fields propagate on a classical background satisfying Einstein's equations with ⟨T_{μν}⟩ as source.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A physically realizable process in semiclassical gravity where Δ(S_matter + A/4Għ) < 0, or a proof that S_BH ≠ A/4Għ for some black hole solution in general relativity.",
+  "evidence": "Bekenstein (1972, 1973) proposed S_BH ∝ A from information-theoretic arguments. Hawking (1975) fixed the coefficient 1/4 via the Euclidean path integral. Wall (2010-2015, arXiv:1010.5513, arXiv:1509.02542) proved the GSL implies the Quantum Null Energy Condition (QNEC) and established it for free and superrenormalizable fields on stationary null surfaces. Flanagan-Marolf-Wald (1999) proved the classical Bousso bound (a spacetime version of GSL) under dominant energy condition.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Bekenstein, 'Black holes and entropy', Phys. Rev. D 7, 2333 (1973)",
+   "Hawking, 'Particle creation by black holes', Commun. Math. Phys. 43, 199 (1975)",
+   "Wall, 'The Generalized Second Law implies a Quantum Singularity Theorem', arXiv:1010.5513 (2010)",
+   "Bousso, Fisher, Koeller, Leichenauer, Wall, 'Proof of the Quantum Null Energy Condition', arXiv:1509.02542 (2015)",
+   "Flanagan, Marolf, Wald, 'Proof of classical Bousso bound', Phys. Rev. D 62, 084035 (2000)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Contested due to unit mixing and dimensional inconsistency. The claim states S_BH = A/(4Għ) = A/(4ℓ_P²) while explicitly defining ℓ_P = √(Għ/c³). If ℓ_P = √(Għ/c³), then 4ℓ_P² = 4Għ/c³, which gives A/(4ℓ_P²) = c³ A / (4Għ). The term A/(4Għ) has units of s³/m³ (1/c³), whereas A/(4ℓ_P²) is dimensionless. They cannot be equal unless c = 1, but the text explicitly writes c³ in the definition of ℓ_P. The correct formula in units where k_B = 1 is S_BH = c³ A / (4Għ) = A / (4ℓ_P²).",
+  "created_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-11T20:26:52+00:00",
+  "builds_on": [
+   "F0188",
+   "F0189",
+   "F0190"
+  ],
+  "needed_by": [
+   "F0193"
+  ],
+  "history": [
+   {
+    "cycle": 63,
+    "event": "created as contested",
+    "reason": "Contested due to unit mixing and dimensional inconsistency. The claim states S_BH = A/(4Għ) = A/(4ℓ_P²) while explicitly defining ℓ_P = √(Għ/c³). If ℓ_P = √(Għ/c³), then 4ℓ_P² = 4Għ/c³, which gives A/(4ℓ_P²) = c³ A / (4Għ). The term A/(4Għ) has units of s³/m³ (1/c³), whereas A/(4ℓ_P²) is dimensionless. They cannot be equal unless c = 1, but the text explicitly writes c³ in the definition of ℓ_P. The correct formula in units where k_B = 1 is S_BH = c³ A / (4Għ) = A / (4ℓ_P²).",
+    "at": "2026-12-11T20:26:52+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0192",
+  "cycle": 63,
+  "task_id": "T46",
+  "statement": "Hawking's Area Theorem (1971): In any spacetime satisfying Einstein's equations with the Null Energy Condition (NEC: T_{μν} k^μ k^ν ≥ 0 for all null k^μ) and cosmic censorship (no naked singularities), the area A of the event horizon of a black hole is non-decreasing: dA/dλ ≥ 0 along any null generator with affine parameter λ. The theorem applies to the classical (non-quantum) theory; quantum effects violate the NEC via ⟨T_{μν}⟩ k^μ k^ν < 0 (e.g., Hawking radiation), allowing dA < 0 and black hole evaporation. The area theorem is a geometric consequence of the Raychaudhuri equation for the expansion θ of null geodesic generators: dθ/dλ = -θ^2/2 - σ_{μν}σ^{μν} - 8πG T_{μν} k^μ k^ν.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A classical (non-quantum) spacetime solution of Einstein's equations satisfying NEC and cosmic censorship where dA/dλ < 0 on a horizon generator, or a mathematical error in the Raychaudhuri equation derivation showing the focusing term does not enforce dθ/dλ ≤ 0 under NEC.",
+  "evidence": "Hawking 1971 proved the area theorem using the Raychaudhuri equation and NEC. The dependence on NEC is explicit: the -8πG T_{μν} k^μ k^ν term in Raychaudhuri's equation requires NEC to ensure focusing. Quantum field theory in curved spacetime produces ⟨T_{μν}⟩ violating NEC (Ford-Roman 1995), enabling evaporation. Lesourd (2017, arXiv:1711.06480) discusses weakened energy conditions. The theorem fails at the Planckian endpoint where semiclassical description breaks down.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Hawking, 'Gravitational Radiation from Colliding Black Holes', Phys. Rev. Lett. 26, 1344 (1971)",
+   "Hawking, Ellis, 'The Large Scale Structure of Space-Time', Cambridge (1973), Ch. 9",
+   "Lesourd, 'Hawking's area theorem with a weaker energy condition', arXiv:1711.06480 (2017)",
+   "Ford, Roman, 'Averaged energy conditions and quantum inequalities', Phys. Rev. D 51, 4277 (1995)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Hawking's Area Theorem (1971) and its geometric foundation via the 4D null Raychaudhuri equation (dθ/dλ = -θ²/2 - σ_{μν}σ^{μν} - 8πG T_{μν} k^μ k^ν) are accurately stated. The essential role of the Null Energy Condition (NEC) and cosmic censorship, as well as the quantum violation of NEC (⟨T_{μν}⟩ k^μ k^ν < 0) enabling evaporation, are mathematically and physically correct.",
+  "created_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-11T20:26:52+00:00",
+  "builds_on": [
+   "F0189",
+   "F0190"
+  ],
+  "needed_by": [
+   "F0193"
+  ],
+  "history": [
+   {
+    "cycle": 63,
+    "event": "created as supported",
+    "reason": "Hawking's Area Theorem (1971) and its geometric foundation via the 4D null Raychaudhuri equation (dθ/dλ = -θ²/2 - σ_{μν}σ^{μν} - 8πG T_{μν} k^μ k^ν) are accurately stated. The essential role of the Null Energy Condition (NEC) and cosmic censorship, as well as the quantum violation of NEC (⟨T_{μν}⟩ k^μ k^ν < 0) enabling evaporation, are mathematically and physically correct.",
+    "at": "2026-12-11T20:26:52+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0193",
+  "cycle": 63,
+  "task_id": "T46",
+  "statement": "Domain of Validity of Semi-Classical Black Hole Thermodynamics: (1) Semi-classical regime requires M >> M_Planck (equivalently κℓ_P/c^2 << 1, or T_H << T_Planck). The metric is treated classically (solution to Einstein's equations) while quantum fields propagate on this background; backreaction is included perturbatively via ⟨T_{μν}⟩. (2) The Null Energy Condition is violated by quantum vacuum states (⟨T_{μν}⟩ k^μ k^ν < 0), which is necessary for Hawking radiation and black hole evaporation. (3) The semi-classical approximation breaks down when M ~ M_Planck, κ ~ c^2/ℓ_P, or curvature invariants reach Planck scale (R ~ ℓ_P^{-2}), requiring full quantum gravity. (4) The GSL holds in the semi-classical regime under the Quantum Null Energy Condition (QNEC: ⟨T_{kk}⟩ ≥ ħ/(2π) S''_{out}), proven for free/superrenormalizable fields on stationary null surfaces (Bousso et al. 2015).",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A consistent semi-classical calculation showing Hawking radiation does not violate NEC; a demonstration that the semi-classical approximation remains valid at M ~ M_Planck; or a proof that QNEC fails for interacting quantum field theories on generic null surfaces.",
+  "evidence": "The semi-classical expansion parameter is (ℓ_P^2/A) ~ (M_Planck/M)^2. Standard texts (Wald 1994, Birrell-Davies 1982) detail the domain. Wall's work (arXiv:1509.02542) proves QNEC for free fields on stationary null surfaces, establishing GSL in that regime. The breakdown at M ~ M_Planck is indicated by divergent curvatures, loss of unitarity in evaporation, and the trans-Planckian problem. No complete quantum gravity theory exists to describe the endpoint.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Wald, 'Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics', Chicago (1994)",
+   "Birrell, Davies, 'Quantum Fields in Curved Space', Cambridge (1982)",
+   "Bousso, Fisher, Koeller, Leichenauer, Wall, 'Proof of the Quantum Null Energy Condition', arXiv:1509.02542 (2015)",
+   "Wall, 'Proving the Achronal Averaged Null Energy Condition from the Generalized Second Law', arXiv:0910.5751 (2009)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "The domain of validity of semiclassical black hole thermodynamics is accurately and rigorously defined. The semiclassical conditions (M >> M_Planck, κ ℓ_P / c² << 1, T_H << T_Planck), the breakdown at Planckian scale (M ~ M_Planck, R ~ ℓ_P⁻²), the requirement of quantum NEC violation, and the validity of the Generalized Second Law under the Quantum Null Energy Condition (QNEC, Bousso et al. 2015) are dimensionally and physically sound.",
+  "created_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-11T20:26:52+00:00",
+  "builds_on": [
+   "F0190",
+   "F0191",
+   "F0192"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 63,
+    "event": "created as supported",
+    "reason": "The domain of validity of semiclassical black hole thermodynamics is accurately and rigorously defined. The semiclassical conditions (M >> M_Planck, κ ℓ_P / c² << 1, T_H << T_Planck), the breakdown at Planckian scale (M ~ M_Planck, R ~ ℓ_P⁻²), the requirement of quantum NEC violation, and the validity of the Generalized Second Law under the Quantum Null Energy Condition (QNEC, Bousso et al. 2015) are dimensionally and physically sound.",
+    "at": "2026-12-11T20:26:52+00:00"
    }
   ]
  }

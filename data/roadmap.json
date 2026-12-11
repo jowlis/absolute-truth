@@ -1,6 +1,6 @@
 {
-  "version": 55,
-  "cycle": 60,
+  "version": 58,
+  "cycle": 63,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -1361,6 +1361,93 @@
         {
           "cycle": 60,
           "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Synthesize non-Markovian and memory TURs and resolve contested F0175",
+      "goal": "Deliver: (1) A comprehensive conceptual taxonomy synthesizing Thermodynamic Uncertainty Relations (TURs) and precision trade-offs across all explored regimes (classical Markovian steady-state, periodic/finite-time driving, quantum steady-state coherence, Landauer-Büttiker coherent transport, classical delayed Langevin, and open-system non-Markovian dynamics); (2) A properly calibrated literature finding to supersede contested finding F0175 regarding Philipp Strasberg's non-Markovian quantum thermodynamics work, accurately stating what those papers establish without overclaiming universal absence beyond the examined publications.",
+      "why": "Closes the quantum non-equilibrium thermodynamics sequence (T27–T43) with a rigorous structural synthesis, while eliminating the last remaining contested finding (F0175) in the non-Markovian investigation, ensuring dependency-tree soundness before moving to spacetime invariants and conservation laws.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 61,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Closes the quantum non-equilibrium thermodynamics sequence (T27–T43) with a rigorous structural synthesis, while eliminating the last remaining contested finding (F0175) in the non-Markovian investigation, ensuring dependency-tree soundness before moving to spacetime invariants and conservation laws."
+        },
+        {
+          "cycle": 61,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Nemotron's Cycle 60 review specifically recommended a synthesis finding to conclude the non-Markovian TUR investigation. Addressing this alongside superseding contested F0175 cleanly ties up all open threads in quantum non-equilibrium thermodynamics (T27–T43) and restores full dependency integrity to M3."
+        },
+        {
+          "cycle": 61,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Catalogue and verify spacetime conservation laws: Noether's theorem, diffeomorphism invariance, and gravitational energy in general relativity",
+      "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Noether's theorem in GR: diffeomorphism invariance yields the covariant conservation law ∇_μ T^{μν} = 0 for the matter energy-momentum tensor; (2) The non-localizability of gravitational energy and the pseudotensor problem (Einstein, Landau-Lifshitz, Komar); (3) Komar mass and ADM mass as well-defined conserved quantities for asymptotically flat and stationary spacetimes; (4) Bondi mass loss formula and gravitational radiation; (5) Covariant entropy bound (Bousso bound) as a spacetime information constraint.",
+      "why": "M3's goal is to catalogue empirical conservation laws, spacetime invariants, and physical information constraints. The quantum information and thermodynamic bounds (T6, T15-T44) are substantially complete. The missing pillar is general relativistic conservation laws and spacetime information bounds (holographic/covariant entropy bounds), which are fundamental physical invariants governing all observers.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 62,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "M3's goal is to catalogue empirical conservation laws, spacetime invariants, and physical information constraints. The quantum information and thermodynamic bounds (T6, T15-T44) are substantially complete. The missing pillar is general relativistic conservation laws and spacetime information bounds (holographic/covariant entropy bounds), which are fundamental physical invariants governing all observers."
+        },
+        {
+          "cycle": 62,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Cycle 61 completed the quantum non-equilibrium thermodynamics sequence (T27-T44) and resolved all contested findings. The roadmap's M3 (Physical Invariants) has covered quantum information bounds, quantum correlations, and quantum thermodynamics, but lacks the general relativistic conservation laws and spacetime information constraints that are fundamental physical invariants. This task initiates that missing pillar with a focused, literature-verifiable scope achievable in one session."
+        },
+        {
+          "cycle": 62,
+          "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T46",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Catalogue and verify Black Hole Thermodynamics: Four Laws of Black Hole Mechanics, Hawking Radiation, and Generalized Second Law",
+      "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) The four laws of classical black hole mechanics (zeroth, first, second/Hawking area theorem, third); (2) Hawking radiation and Hawking temperature T_H = ħκ/(2π k_B c); (3) Bekenstein-Hawking entropy and the Generalized Second Law ΔS_gen ≥ 0; (4) Domain of validity, semi-classical approximations, and energy condition requirements.",
+      "why": "Bridges general relativistic conservation laws (T45, F0184-F0188) with thermodynamic and quantum information bounds (T6, T27-T44), establishing fundamental physical invariants governing horizon entropy, temperature, and information in strong-field gravitational regimes.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 63,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Bridges general relativistic conservation laws (T45, F0184-F0188) with thermodynamic and quantum information bounds (T6, T27-T44), establishing fundamental physical invariants governing horizon entropy, temperature, and information in strong-field gravitational regimes."
+        },
+        {
+          "cycle": 63,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Following the successful verification of general relativistic spacetime conservation laws and mass invariants in T45 (F0184-F0188), black hole thermodynamics is the foundational theoretical bridge linking general relativity with quantum information and non-equilibrium thermodynamics (T6, T15-T44). Cataloguing these exact laws and their domain limits solidifies the physical invariants core of Milestone M3."
+        },
+        {
+          "cycle": 63,
+          "by": "Gemini",
           "change": "active -> done",
           "reason": "worker and reviewer agree the goal was met"
         }
