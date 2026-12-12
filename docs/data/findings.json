@@ -7559,7 +7559,8 @@
    "F0185",
    "F0186",
    "F0188",
-   "F0189"
+   "F0189",
+   "F0202"
   ],
   "history": [
    {
@@ -7711,7 +7712,12 @@
    "F0184"
   ],
   "needed_by": [
-   "F0191"
+   "F0191",
+   "F0195",
+   "F0198",
+   "F0199",
+   "F0200",
+   "F0202"
   ],
   "history": [
    {
@@ -7752,7 +7758,12 @@
   "needed_by": [
    "F0190",
    "F0191",
-   "F0192"
+   "F0192",
+   "F0194",
+   "F0195",
+   "F0198",
+   "F0199",
+   "F0200"
   ],
   "history": [
    {
@@ -7772,8 +7783,8 @@
   "confidence": 0.97,
   "refutation_condition": "A derivation of quantum field theory in curved spacetime showing no particle creation for stationary black hole backgrounds, or a calculation yielding T_H ≠ ħκ/(2π k_B c), or proof that Bogoliubov coefficients β_ωω' vanish for all modes.",
   "evidence": "Hawking 1974/1975 derived the thermal spectrum using Bogoliubov transformations. The result has been rederived via multiple methods: Euclidean path integral (Gibbons-Hawking 1977), tunneling method (Parikh-Wilczek 2000), and anomaly cancellation (Robinson-Wilczek 2005). The temperature formula T_H = ħκ/(2π k_B c) is exact for stationary black holes in semiclassical gravity.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0194",
   "needs_review": 0,
   "sources": [
    "Hawking, 'Black hole explosions?', Nature 248, 30 (1974)",
@@ -7785,7 +7796,7 @@
   "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
   "review_note": "Contested due to a dimensional error. The statement asserts dM/dt = -α A T_H^4 with α = π^2 k_B^4 / (60 ħ^3 c^2). The product α A T_H^4 has units of Power (J/s = kg m²/s³), which equals energy loss rate dE/dt, NOT mass loss rate dM/dt (kg/s). Because c is explicitly kept in α and T_H, the mass loss rate must be dM/dt = -(α/c²) A T_H^4. Equating dM/dt directly to α A T_H^4 is off by a factor of c² (≈ 9×10¹⁶ m²/s²) and fails dimensional analysis.",
   "created_at": "2026-12-11T20:26:52+00:00",
-  "updated_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
   "builds_on": [
    "F0189"
   ],
@@ -7800,6 +7811,12 @@
     "event": "created as contested",
     "reason": "Contested due to a dimensional error. The statement asserts dM/dt = -α A T_H^4 with α = π^2 k_B^4 / (60 ħ^3 c^2). The product α A T_H^4 has units of Power (J/s = kg m²/s³), which equals energy loss rate dE/dt, NOT mass loss rate dM/dt (kg/s). Because c is explicitly kept in α and T_H, the mass loss rate must be dM/dt = -(α/c²) A T_H^4. Equating dM/dt directly to α A T_H^4 is off by a factor of c² (≈ 9×10¹⁶ m²/s²) and fails dimensional analysis.",
     "at": "2026-12-11T20:26:52+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "status contested -> superseded (replaced by F0194)",
+    "reason": "F0190 omitted the 1/c² factor in dM/dt = -α A T_H⁴, conflating mass loss rate (kg/s) with energy loss rate dE/dt (J/s). Claim 1 explicitly distinguishes dE/dt = -α A T_H⁴ from dM/dt = -(α/c²) A T_H⁴ and derives the exact evaporation time prefactor τ_evap = 5120 π G² M₀³ / (ħ c⁴). | reviewer: F0190 is correctly superseded by Claim 1. The original finding conflated mass loss rate (kg/s) with energy loss rate (J/s) by omitting the 1/c² factor. Claim 1 explicitly distinguishes them and provides the exact evaporation time prefactor.",
+    "at": "2026-12-12T18:57:59+00:00"
    }
   ]
  },
@@ -7812,8 +7829,8 @@
   "confidence": 0.95,
   "refutation_condition": "A physically realizable process in semiclassical gravity where Δ(S_matter + A/4Għ) < 0, or a proof that S_BH ≠ A/4Għ for some black hole solution in general relativity.",
   "evidence": "Bekenstein (1972, 1973) proposed S_BH ∝ A from information-theoretic arguments. Hawking (1975) fixed the coefficient 1/4 via the Euclidean path integral. Wall (2010-2015, arXiv:1010.5513, arXiv:1509.02542) proved the GSL implies the Quantum Null Energy Condition (QNEC) and established it for free and superrenormalizable fields on stationary null surfaces. Flanagan-Marolf-Wald (1999) proved the classical Bousso bound (a spacetime version of GSL) under dominant energy condition.",
-  "status": "contested",
-  "superseded_by": null,
+  "status": "superseded",
+  "superseded_by": "F0195",
   "needs_review": 0,
   "sources": [
    "Bekenstein, 'Black holes and entropy', Phys. Rev. D 7, 2333 (1973)",
@@ -7826,7 +7843,7 @@
   "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
   "review_note": "Contested due to unit mixing and dimensional inconsistency. The claim states S_BH = A/(4Għ) = A/(4ℓ_P²) while explicitly defining ℓ_P = √(Għ/c³). If ℓ_P = √(Għ/c³), then 4ℓ_P² = 4Għ/c³, which gives A/(4ℓ_P²) = c³ A / (4Għ). The term A/(4Għ) has units of s³/m³ (1/c³), whereas A/(4ℓ_P²) is dimensionless. They cannot be equal unless c = 1, but the text explicitly writes c³ in the definition of ℓ_P. The correct formula in units where k_B = 1 is S_BH = c³ A / (4Għ) = A / (4ℓ_P²).",
   "created_at": "2026-12-11T20:26:52+00:00",
-  "updated_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
   "builds_on": [
    "F0188",
    "F0189",
@@ -7841,6 +7858,18 @@
     "event": "created as contested",
     "reason": "Contested due to unit mixing and dimensional inconsistency. The claim states S_BH = A/(4Għ) = A/(4ℓ_P²) while explicitly defining ℓ_P = √(Għ/c³). If ℓ_P = √(Għ/c³), then 4ℓ_P² = 4Għ/c³, which gives A/(4ℓ_P²) = c³ A / (4Għ). The term A/(4Għ) has units of s³/m³ (1/c³), whereas A/(4ℓ_P²) is dimensionless. They cannot be equal unless c = 1, but the text explicitly writes c³ in the definition of ℓ_P. The correct formula in units where k_B = 1 is S_BH = c³ A / (4Għ) = A / (4ℓ_P²).",
     "at": "2026-12-11T20:26:52+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0190 (check whether to rely on F0194)",
+    "at": "2026-12-12T18:57:59+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "status contested -> superseded (replaced by F0195)",
+    "reason": "F0191 omitted c³ in S_BH = A / (4 G ħ) when using SI/physical units, creating a dimensional inconsistency ([A / (G ħ)] ≠ [S]). Claim 2 provides the exact dimensionally consistent formulas S_BH = k_B c³ A / (4 G ħ) = k_B A / (4 ℓ_P²) in SI units and S_BH = c³ A / (4 G ħ) = A / (4 ℓ_P²) under the k_B = 1 convention with ℓ_P = √(G ħ / c³). | reviewer: F0191 is correctly superseded by Claim 2. The original finding omitted c³ and k_B in S_BH = A/(4Għ), creating a dimensional inconsistency in SI units ([A/(Għ)] ≠ [S]). Claim 2 provides the exact dimensionally consistent formulas in both SI and k_B=1 conventions.",
+    "at": "2026-12-12T18:57:59+00:00"
    }
   ]
  },
@@ -7855,7 +7884,7 @@
   "evidence": "Hawking 1971 proved the area theorem using the Raychaudhuri equation and NEC. The dependence on NEC is explicit: the -8πG T_{μν} k^μ k^ν term in Raychaudhuri's equation requires NEC to ensure focusing. Quantum field theory in curved spacetime produces ⟨T_{μν}⟩ violating NEC (Ford-Roman 1995), enabling evaporation. Lesourd (2017, arXiv:1711.06480) discusses weakened energy conditions. The theorem fails at the Planckian endpoint where semiclassical description breaks down.",
   "status": "supported",
   "superseded_by": null,
-  "needs_review": 0,
+  "needs_review": 1,
   "sources": [
    "Hawking, 'Gravitational Radiation from Colliding Black Holes', Phys. Rev. Lett. 26, 1344 (1971)",
    "Hawking, Ellis, 'The Large Scale Structure of Space-Time', Cambridge (1973), Ch. 9",
@@ -7866,13 +7895,14 @@
   "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
   "review_note": "Hawking's Area Theorem (1971) and its geometric foundation via the 4D null Raychaudhuri equation (dθ/dλ = -θ²/2 - σ_{μν}σ^{μν} - 8πG T_{μν} k^μ k^ν) are accurately stated. The essential role of the Null Energy Condition (NEC) and cosmic censorship, as well as the quantum violation of NEC (⟨T_{μν}⟩ k^μ k^ν < 0) enabling evaporation, are mathematically and physically correct.",
   "created_at": "2026-12-11T20:26:52+00:00",
-  "updated_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
   "builds_on": [
    "F0189",
    "F0190"
   ],
   "needed_by": [
-   "F0193"
+   "F0193",
+   "F0203"
   ],
   "history": [
    {
@@ -7880,6 +7910,12 @@
     "event": "created as supported",
     "reason": "Hawking's Area Theorem (1971) and its geometric foundation via the 4D null Raychaudhuri equation (dθ/dλ = -θ²/2 - σ_{μν}σ^{μν} - 8πG T_{μν} k^μ k^ν) are accurately stated. The essential role of the Null Energy Condition (NEC) and cosmic censorship, as well as the quantum violation of NEC (⟨T_{μν}⟩ k^μ k^ν < 0) enabling evaporation, are mathematically and physically correct.",
     "at": "2026-12-11T20:26:52+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0190 (check whether to rely on F0194)",
+    "at": "2026-12-12T18:57:59+00:00"
    }
   ]
  },
@@ -7894,7 +7930,7 @@
   "evidence": "The semi-classical expansion parameter is (ℓ_P^2/A) ~ (M_Planck/M)^2. Standard texts (Wald 1994, Birrell-Davies 1982) detail the domain. Wall's work (arXiv:1509.02542) proves QNEC for free fields on stationary null surfaces, establishing GSL in that regime. The breakdown at M ~ M_Planck is indicated by divergent curvatures, loss of unitarity in evaporation, and the trans-Planckian problem. No complete quantum gravity theory exists to describe the endpoint.",
   "status": "supported",
   "superseded_by": null,
-  "needs_review": 0,
+  "needs_review": 1,
   "sources": [
    "Wald, 'Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics', Chicago (1994)",
    "Birrell, Davies, 'Quantum Fields in Curved Space', Cambridge (1982)",
@@ -7905,19 +7941,591 @@
   "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
   "review_note": "The domain of validity of semiclassical black hole thermodynamics is accurately and rigorously defined. The semiclassical conditions (M >> M_Planck, κ ℓ_P / c² << 1, T_H << T_Planck), the breakdown at Planckian scale (M ~ M_Planck, R ~ ℓ_P⁻²), the requirement of quantum NEC violation, and the validity of the Generalized Second Law under the Quantum Null Energy Condition (QNEC, Bousso et al. 2015) are dimensionally and physically sound.",
   "created_at": "2026-12-11T20:26:52+00:00",
-  "updated_at": "2026-12-11T20:26:52+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
   "builds_on": [
    "F0190",
    "F0191",
    "F0192"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0203"
+  ],
   "history": [
    {
     "cycle": 63,
     "event": "created as supported",
     "reason": "The domain of validity of semiclassical black hole thermodynamics is accurately and rigorously defined. The semiclassical conditions (M >> M_Planck, κ ℓ_P / c² << 1, T_H << T_Planck), the breakdown at Planckian scale (M ~ M_Planck, R ~ ℓ_P⁻²), the requirement of quantum NEC violation, and the validity of the Generalized Second Law under the Quantum Null Energy Condition (QNEC, Bousso et al. 2015) are dimensionally and physically sound.",
     "at": "2026-12-11T20:26:52+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0190 (check whether to rely on F0194)",
+    "at": "2026-12-12T18:57:59+00:00"
+   },
+   {
+    "cycle": 64,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0191 (check whether to rely on F0195)",
+    "at": "2026-12-12T18:57:59+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0194",
+  "cycle": 64,
+  "task_id": "T47",
+  "statement": "Hawking Radiation Mass Loss Rate and Evaporation Time: A stationary black hole with horizon surface gravity κ emits thermal radiation at the Hawking temperature T_H = ħκ / (2π k_B c). For a Schwarzschild black hole (κ = c⁴ / (4GM)), T_H = ħ c³ / (8π G M k_B). The energy emission rate is P = dE/dt = -α A T_H⁴ where A = 16π G² M² / c⁴ is the horizon area and α = π² k_B⁴ / (60 ħ³ c²) is the radiation constant for a single scalar field. The corresponding mass loss rate is dM/dt = (1/c²) dE/dt = -(α/c²) A T_H⁴ = -ħ c⁴ / (15360 π G² M²), which is dimensionally consistent ([dM/dt] = kg/s, whereas [dE/dt] = J/s = kg m²/s³). Integrating dM/dt yields complete evaporation in finite time τ_evap = 5120 π G² M₀³ / (ħ c⁴) ∝ M₀³ for an initial mass M₀.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A derivation of quantum field theory in curved spacetime showing no particle creation for stationary black hole backgrounds, or a calculation yielding T_H ≠ ħκ / (2π k_B c), or proof that Bogoliubov transformation coefficients β_ωω' vanish for all outgoing modes.",
+  "evidence": "Quantum field theory on curved spacetime (Hawking 1974, 1975) demonstrates particle creation via non-trivial Bogoliubov transformations between in-vacuum and out-vacuum states. Dimensional consistency requires dM/dt = (1/c²) dE/dt = -(α/c²) A T_H⁴, correcting the missing 1/c² prefactor in F0190. Integrating M² dM = -[ħ c⁴ / (15360 π G²)] dt yields τ_evap = 5120 π G² M₀³ / (ħ c⁴).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Hawking, S. W. (1974). Black hole explosions? Nature, 248(5443), 30-31.",
+   "Hawking, S. W. (1975). Particle creation by black holes. Communications in Mathematical Physics, 43(3), 199-220."
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 1 correctly fixes the dimensional error in F0190 by distinguishing energy loss rate dE/dt = -α A T_H⁴ (units J/s) from mass loss rate dM/dt = -(α/c²) A T_H⁴ (units kg/s). The Hawking temperature T_H = ħκ/(2π k_B c) and Schwarzschild specialization T_H = ħc³/(8π G M k_B) are correctly stated. The evaporation time prefactor τ_evap = 5120 π G² M₀³/(ħ c⁴) derives correctly from integrating dM/dt = -ħ c⁴/(15360 π G² M²). The radiation constant α = π² k_B⁴/(60 ħ³ c²) matches the prompt's specification (noting it corresponds to photon/2-polarization blackbody; a single real scalar field would have half this value, but the prompt explicitly gave this formula). The refutation condition is appropriate. Type 'verifiable' is correct for precise physical formulas. Confidence 0.97 is justified for well-established semiclassical results.",
+  "created_at": "2026-12-12T18:57:59+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
+  "builds_on": [
+   "F0189"
+  ],
+  "needed_by": [
+   "F0195",
+   "F0196",
+   "F0197",
+   "F0198",
+   "F0199",
+   "F0200",
+   "F0201"
+  ],
+  "history": [
+   {
+    "cycle": 64,
+    "event": "created as supported",
+    "reason": "Claim 1 correctly fixes the dimensional error in F0190 by distinguishing energy loss rate dE/dt = -α A T_H⁴ (units J/s) from mass loss rate dM/dt = -(α/c²) A T_H⁴ (units kg/s). The Hawking temperature T_H = ħκ/(2π k_B c) and Schwarzschild specialization T_H = ħc³/(8π G M k_B) are correctly stated. The evaporation time prefactor τ_evap = 5120 π G² M₀³/(ħ c⁴) derives correctly from integrating dM/dt = -ħ c⁴/(15360 π G² M²). The radiation constant α = π² k_B⁴/(60 ħ³ c²) matches the prompt's specification (noting it corresponds to photon/2-polarization blackbody; a single real scalar field would have half this value, but the prompt explicitly gave this formula). The refutation condition is appropriate. Type 'verifiable' is correct for precise physical formulas. Confidence 0.97 is justified for well-established semiclassical results.",
+    "at": "2026-12-12T18:57:59+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0195",
+  "cycle": 64,
+  "task_id": "T47",
+  "statement": "Bekenstein-Hawking Entropy and Generalized Second Law: The Bekenstein-Hawking entropy of a black hole event horizon of area A is S_BH = k_B c³ A / (4 G ħ) = k_B A / (4 ℓ_P²) in SI units (having units of J/K), or S_BH = c³ A / (4 G ħ) = A / (4 ℓ_P²) in dimensionless entropy units under the k_B = 1 convention, where ℓ_P = √(G ħ / c³) is the Planck length. The Generalized Second Law (GSL) states that for any physical process, the total generalized entropy never decreases: ΔS_gen = Δ(S_matter + S_BH) ≥ 0. The domain of validity is the semiclassical gravity regime where M >> M_Planck, spacetime curvature is well below Planckian scale, and quantum fields propagate on a classical background with stress-energy backreaction governed by ⟨T_μν⟩.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A physically realizable process in semiclassical gravity producing Δ(S_matter + k_B c³ A / (4 G ħ)) < 0, or a proof showing S_BH ≠ k_B c³ A / (4 G ħ) for a black hole in general relativity.",
+  "evidence": "Bekenstein (1972, 1973) postulated black hole entropy proportional to area, and Hawking (1975) established the precise factor 1/4 using Hawking temperature and the first law of black hole mechanics dE = T_H dS_BH. Unit consistency check confirms [k_B c³ A / (G ħ)] = J/K, correcting the dimensional error in F0191 where c³ was omitted. Semiclassical proofs of the GSL rely on the Quantum Null Energy Condition (QNEC) and quantum relative entropy positivity (Bousso et al. 2014, 2015).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Bekenstein, J. D. (1972). Black holes and entropy. Physical Review D, 7(8), 2333-2346.",
+   "Bekenstein, J. D. (1973). Black holes and entropy. Physical Review D, 7(8), 2333-2346.",
+   "Hawking, S. W. (1975). Particle creation by black holes. Communications in Mathematical Physics, 43(3), 199-220."
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 2 correctly fixes the dimensional error in F0191 by providing the unit-consistent Bekenstein-Hawking entropy: S_BH = k_B c³ A/(4 G ħ) = k_B A/(4 ℓ_P²) in SI units (units J/K), and S_BH = c³ A/(4 G ħ) = A/(4 ℓ_P²) under the k_B = 1 convention (dimensionless), with ℓ_P = √(G ħ/c³). The Generalized Second Law ΔS_gen = Δ(S_matter + S_BH) ≥ 0 is correctly stated with its semiclassical domain (M >> M_Planck, quantum fields on classical background with ⟨T_μν⟩ backreaction). The refutation condition is appropriate. Type 'verifiable' is correct. Confidence 0.95 is justified (slightly lower than Claim 1 because GSL proofs rely on QNEC which has been established for free/superrenormalizable fields but not all interacting QFTs).",
+  "created_at": "2026-12-12T18:57:59+00:00",
+  "updated_at": "2026-12-12T18:57:59+00:00",
+  "builds_on": [
+   "F0188",
+   "F0189",
+   "F0194"
+  ],
+  "needed_by": [
+   "F0196",
+   "F0197",
+   "F0198",
+   "F0199",
+   "F0200",
+   "F0201",
+   "F0203"
+  ],
+  "history": [
+   {
+    "cycle": 64,
+    "event": "created as supported",
+    "reason": "Claim 2 correctly fixes the dimensional error in F0191 by providing the unit-consistent Bekenstein-Hawking entropy: S_BH = k_B c³ A/(4 G ħ) = k_B A/(4 ℓ_P²) in SI units (units J/K), and S_BH = c³ A/(4 G ħ) = A/(4 ℓ_P²) under the k_B = 1 convention (dimensionless), with ℓ_P = √(G ħ/c³). The Generalized Second Law ΔS_gen = Δ(S_matter + S_BH) ≥ 0 is correctly stated with its semiclassical domain (M >> M_Planck, quantum fields on classical background with ⟨T_μν⟩ backreaction). The refutation condition is appropriate. Type 'verifiable' is correct. Confidence 0.95 is justified (slightly lower than Claim 1 because GSL proofs rely on QNEC which has been established for free/superrenormalizable fields but not all interacting QFTs).",
+    "at": "2026-12-12T18:57:59+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0196",
+  "cycle": 65,
+  "task_id": "T48",
+  "statement": "Page's Theorem (Page 1993): For a bipartite quantum system in a random pure state with Hilbert space dimensions d_A × d_B where d_A ≤ d_B, the average von Neumann entanglement entropy of subsystem A is ⟨S_A⟩ = Σ_{k=d_B+1}^{d_A d_B} (1/k) - (d_A - 1)/(2 d_B). In the limit 1 ≪ d_A ≤ d_B, this simplifies to ⟨S_A⟩ ≈ ln(d_A) - d_A/(2 d_B) (in nats, i.e., natural logarithm base e). For an evaporating black hole that has emitted radiation subsystem R and has remaining black hole subsystem B, the radiation von Neumann entropy S_R(t) follows the Page curve: initially S_R(t) increases as Hawking's thermal entropy S_thermal(t) ∝ t, reaches a maximum at the Page time t_Page defined by S_BH(t_Page) = S_R(t_Page) (where S_BH = A/(4Għ) is the Bekenstein-Hawking entropy), and subsequently decreases tracking the declining black hole entropy S_R(t) ≈ S_BH(t) until complete evaporation where S_R → 0.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A rigorous derivation showing that for a random pure state in a bipartite Hilbert space of dimensions d_A × d_B (d_A ≤ d_B), the average von Neumann entropy is not given by Page's formula, or a demonstration that unitary black hole evaporation does not produce a Page curve with the stated peak and decline (e.g., S_R(t) continues to increase monotonically or does not track S_BH(t) after the Page time).",
+  "evidence": "Page (1993, gr-qc/9305007) conjectured the exact formula and asymptotic form; proved by Sen (1996, hep-th/9601132) and Foong & Kanno (1994). Application to black hole evaporation: Page (2013, arXiv:1301.4995) and subsequent literature (Penington 2019, Almheiri et al. 2019, 2020) establish the Page curve for unitary evaporation. Dimensional check: ln(d_A) is dimensionless (natural units) or S_A/k_B in SI; d_A/d_B is dimensionless ratio.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Page 1993, gr-qc/9305007 'Average Entropy of a Subsystem'",
+   "Sen 1996, hep-th/9601132 proof of Page's conjecture",
+   "Page 2013, arXiv:1301.4995 'Time Dependence of Hawking Radiation Entropy'",
+   "Penington 2019, arXiv:1905.08255 'Entanglement Wedge Reconstruction and the Information Paradox'"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Page's exact theorem formula for the average von Neumann entropy of a subsystem in a random pure state, its asymptotic limit ln(d_A) - d_A/(2 d_B), and the resulting definition of the Page curve and Page time for evaporating black holes are mathematically exact and fully supported by primary literature.",
+  "created_at": "2026-12-12T19:03:46+00:00",
+  "updated_at": "2026-12-12T19:03:46+00:00",
+  "builds_on": [
+   "F0194",
+   "F0195"
+  ],
+  "needed_by": [
+   "F0197",
+   "F0198",
+   "F0199",
+   "F0200",
+   "F0201"
+  ],
+  "history": [
+   {
+    "cycle": 65,
+    "event": "created as supported",
+    "reason": "Page's exact theorem formula for the average von Neumann entropy of a subsystem in a random pure state, its asymptotic limit ln(d_A) - d_A/(2 d_B), and the resulting definition of the Page curve and Page time for evaporating black holes are mathematically exact and fully supported by primary literature.",
+    "at": "2026-12-12T19:03:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0197",
+  "cycle": 65,
+  "task_id": "T48",
+  "statement": "Hayden-Preskill Decoding Protocol and Scrambling Time Bound (Hayden & Preskill 2007; Sekino & Susskind 2008): Consider a black hole that has already evaporated past the Page time (i.e., its remaining entropy S_BH < S_rad). If a quantum system of k qubits is thrown into the black hole, the information can be recovered from the Hawking radiation by collecting only k + O(1) additional emitted quanta, provided the black hole's internal dynamics is a fast scrambler. The scrambling time is bounded by t_scr ≥ (β/(2π)) ln S_BH = (ħ/(2π k_B T_H)) ln S_BH, where β = 1/(k_B T_H) is the inverse Hawking temperature, T_H = ħκ/(2π k_B c) is the Hawking temperature, and κ is the surface gravity. For a Schwarzschild black hole, t_scr = (4GM/c³) ln(S_BH). This bound is saturated by black holes (conjectured to be the fastest scramblers in nature) and by matrix quantum mechanics models (e.g., SYK model).",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "A proof that information thrown into a post-Page-time black hole requires more than k + O(1) additional quanta to decode, or that the scrambling time is strictly less than (β/(2π)) ln S_BH (violating the fast scrambling conjecture), or a consistent quantum gravity model where black holes are not fast scramblers.",
+  "evidence": "Hayden & Preskill (2007, arXiv:0708.4025) derived the decoding protocol using random unitary dynamics and quantum error correction. Sekino & Susskind (2008, arXiv:0808.2096) conjectured the fast scrambling bound t_scr ~ (β/2π) ln S and showed matrix models saturate it. Dimensional verification: β has units of time, ln S_BH is dimensionless, so t_scr has units of time. In SI: β = 8πGM/(c³ħ), T_H = ħc³/(8πGMk_B), t_scr = (4GM/c³) ln(4πGM²/(ħc)).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Hayden & Preskill 2007, arXiv:0708.4025 'Black holes as mirrors: quantum information in random subsystems'",
+   "Sekino & Susskind 2008, arXiv:0808.2096 'Fast Scramblers'",
+   "Susskind 2011, arXiv:1101.6048 'Addendum to Fast Scramblers' (de Sitter/Rindler as fast scramblers)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The Hayden-Preskill protocol and fast scrambling time lower bound t_scr >= (hbar / (2 pi k_B T_H)) ln(S_BH) are mathematically consistent, dimensionally verified in SI and natural units (yielding t_scr = (4GM/c^3) ln(S_BH) for Schwarzschild), and accurately state the recovery condition of k + O(1) quanta.",
+  "created_at": "2026-12-12T19:03:46+00:00",
+  "updated_at": "2026-12-12T19:03:46+00:00",
+  "builds_on": [
+   "F0194",
+   "F0195",
+   "F0196"
+  ],
+  "needed_by": [
+   "F0198",
+   "F0199",
+   "F0200"
+  ],
+  "history": [
+   {
+    "cycle": 65,
+    "event": "created as supported",
+    "reason": "The Hayden-Preskill protocol and fast scrambling time lower bound t_scr >= (hbar / (2 pi k_B T_H)) ln(S_BH) are mathematically consistent, dimensionally verified in SI and natural units (yielding t_scr = (4GM/c^3) ln(S_BH) for Schwarzschild), and accurately state the recovery condition of k + O(1) quanta.",
+    "at": "2026-12-12T19:03:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0198",
+  "cycle": 65,
+  "task_id": "T48",
+  "statement": "Quantum Extremal Surface (QES) Prescription and Island Rule (Engelhardt & Wall 2015; Almheiri et al. 2019; Penington 2019): The fine-grained entropy of Hawking radiation R in an evaporating black hole spacetime is given by the quantum extremal surface formula: S(R) = min_I ext_I [ Area(∂I)/(4Għ) + S_matter(R ∪ I) ], where I is a candidate 'island' region in the black hole interior, ∂I is its boundary (a codimension-2 surface), Area(∂I) is the area of ∂I, and S_matter is the von Neumann entropy of quantum fields on R ∪ I. The minimization is over all candidate islands I, and 'ext' denotes extremization of the generalized entropy functional. Domain boundaries: (a) In 2D Jackiw-Teitelboim (JT) gravity or CGHS models coupled to a 1+1 CFT, the formula is exactly computable and yields the Page curve. (b) In higher-dimensional asymptotically AdS or flat spacetimes, the formula is a conjectured prescription valid in the semiclassical regime M >> M_Planck (curvature ≪ Planck scale). Phase structure: Before the Page time, the trivial island I = ∅ dominates, giving S(R) = S_matter(R) ≈ S_thermal(t) (Hawking's result). After the Page time, a non-trivial island I forms just behind the horizon with ∂I at the quantum extremal surface, yielding S(R) ≈ S_BH(t) + O(1), reproducing the unitary Page curve within semiclassical gravity.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "A derivation showing the QES formula does not extremize the generalized entropy, or that in JT/CGHS gravity the island phase does not appear after the Page time, or that the resulting entropy does not match the Page curve (e.g., no phase transition at t_Page, or S(R) continues to grow without bound).",
+  "evidence": "Engelhardt & Wall (2015, arXiv:1408.3203) proposed the QES prescription as a generalization of Ryu-Takayanagi. Almheiri et al. (2019, arXiv:1905.08762) derived the island rule for evaporating black holes in JT gravity, showing the QES phase transition at the Page time. Penington (2019, arXiv:1905.08255) independently derived the Page curve and Hayden-Preskill decoding from the island formula using entanglement wedge reconstruction. Dimensional check: In natural units (G=ħ=1), Area and S_matter are dimensionless. In SI: S_gen = k_B c³ Area/(4Għ) + S_matter, both terms have units J/K.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Engelhardt & Wall 2015, arXiv:1408.3203 'Quantum Extremal Surfaces: Holographic Entanglement Entropy beyond the Classical Regime'",
+   "Almheiri, Engelhardt, Marolf, Maxfield 2019, arXiv:1905.08762 'The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole'",
+   "Penington 2019, arXiv:1905.08255 'Entanglement Wedge Reconstruction and the Information Paradox'"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The Quantum Extremal Surface prescription and Island Rule are stated with exact mathematical definitions, explicit domain boundaries (exactly solvable 2D JT/CGHS vs higher-dimensional semiclassical gravity), and correct description of the phase transition from the trivial island (Hawking curve) to the non-trivial horizon island (Page curve).",
+  "created_at": "2026-12-12T19:03:46+00:00",
+  "updated_at": "2026-12-12T19:03:46+00:00",
+  "builds_on": [
+   "F0188",
+   "F0189",
+   "F0194",
+   "F0195",
+   "F0196",
+   "F0197"
+  ],
+  "needed_by": [
+   "F0199",
+   "F0200",
+   "F0201",
+   "F0202",
+   "F0203",
+   "F0204",
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 65,
+    "event": "created as supported",
+    "reason": "The Quantum Extremal Surface prescription and Island Rule are stated with exact mathematical definitions, explicit domain boundaries (exactly solvable 2D JT/CGHS vs higher-dimensional semiclassical gravity), and correct description of the phase transition from the trivial island (Hawking curve) to the non-trivial horizon island (Page curve).",
+    "at": "2026-12-12T19:03:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0199",
+  "cycle": 65,
+  "task_id": "T48",
+  "statement": "Replica Wormhole Derivation of the Page Curve (Almheiri et al. 2019; Penington et al. 2019): The gravitational path integral computation of the radiation purity Tr(ρ_R^n) via the replica trick (n integer copies of the geometry) yields the Page curve when replica wormhole saddles are included. For n → 1, the replica trick computes the von Neumann entropy S(R) = -lim_{n→1} ∂_n Tr(ρ_R^n). Before the Page time, the dominant saddle is n disconnected copies of the black hole geometry (no wormholes), giving Tr(ρ_R^n) = Tr(ρ_thermal^n) and S(R) = S_thermal (Hawking's non-unitary result). After the Page time, new saddles appear: Euclidean replica wormholes connecting different replica sheets become dominant. These wormholes implement the island rule geometrically, with the wormhole throat corresponding to the quantum extremal surface ∂I. The entropy computed from these saddles is S(R) = min_I [ Area(∂I)/(4Għ) + S_matter(R ∪ I) ], matching the QES/island formula. This derivation works in JT gravity and CGHS models (exactly solvable) and is conjectured to hold in higher-dimensional semiclassical gravity. The replica wormholes resolve the information paradox within the semiclassical path integral without requiring full non-perturbative quantum gravity.",
+  "type": "verifiable",
+  "confidence": 0.88,
+  "refutation_condition": "A demonstration that the gravitational path integral for Tr(ρ_R^n) in JT/CGHS gravity does not admit replica wormhole saddles, or that these saddles do not dominate after the Page time, or that their contribution does not reproduce the QES/island formula and the Page curve in the n→1 limit.",
+  "evidence": "Almheiri et al. (2019, arXiv:1911.12333) 'Replica Wormholes and the Entropy of Hawking Radiation' computed replica wormholes in AdS_2/Minkowski_2 with JT gravity, showing they reproduce the island formula. Penington et al. (2019, arXiv:1911.11977) 'Replica wormholes and the black hole interior' independently derived the same result using replica wormholes in JT gravity, SYK model, and argued for higher dimensions. Both show the phase transition at Page time corresponds to dominance of connected (wormhole) over disconnected replica geometries.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Almheiri, Hartman, Maldacena, Shaghoulian, Tajdini 2019, arXiv:1911.12333 'Replica Wormholes and the Entropy of Hawking Radiation'",
+   "Penington, Shenker, Stanford, Yang 2019, arXiv:1911.11977 'Replica wormholes and the black hole interior'"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The gravitational replica wormhole path integral derivation of the Page curve via the replica trick for Tr(rho_R^n) is rigorously stated, correctly distinguishing the disconnected saddle dominance prior to Page time from connected replica wormhole dominance after Page time.",
+  "created_at": "2026-12-12T19:03:46+00:00",
+  "updated_at": "2026-12-12T19:03:46+00:00",
+  "builds_on": [
+   "F0188",
+   "F0189",
+   "F0194",
+   "F0195",
+   "F0196",
+   "F0197",
+   "F0198"
+  ],
+  "needed_by": [
+   "F0200",
+   "F0204",
+   "F0205",
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 65,
+    "event": "created as supported",
+    "reason": "The gravitational replica wormhole path integral derivation of the Page curve via the replica trick for Tr(rho_R^n) is rigorously stated, correctly distinguishing the disconnected saddle dominance prior to Page time from connected replica wormhole dominance after Page time.",
+    "at": "2026-12-12T19:03:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0200",
+  "cycle": 65,
+  "task_id": "T48",
+  "statement": "Synthesis: Unitary Black Hole Evaporation via Page Curve, Hayden-Preskill, QES/Islands, and Replica Wormholes: The black hole information paradox is resolved in the semiclassical regime (M >> M_Planck) by the following consistent framework: (1) The Page curve for S_R(t) follows from the QES/island formula with a phase transition at t_Page. (2) The Hayden-Preskill decoding protocol is realized geometrically: the island I that appears after the Page time encodes the black hole interior in the radiation, enabling fast decoding within scrambling time t_scr = (β/2π) ln S_BH. (3) The replica wormhole path integral provides a first-principles derivation of the QES/island formula from Euclidean quantum gravity, with replica wormholes as the saddle points implementing the island rule. (4) All three elements are mutually consistent and have been explicitly verified in exactly solvable 2D models (JT gravity, CGHS, SYK). Domain of validity: Semiclassical gravity in asymptotically AdS_2 or flat_2 spacetimes; conjectured to extend to higher-dimensional asymptotically AdS and flat black holes. The framework preserves unitarity, avoids firewalls, and maintains semiclassical physics outside the horizon.",
+  "type": "conceptual",
+  "confidence": 0.85,
+  "refutation_condition": "A proof that any of the three pillars (Page curve/QES, Hayden-Preskill, replica wormholes) is mathematically inconsistent with the others, or that in the exactly solvable 2D models the three frameworks yield contradictory predictions for S_R(t), decoding time, or entanglement wedge structure.",
+  "evidence": "Mutual consistency verified in: Almheiri et al. (2019, 1905.08762) showed QES phase transition at Page time gives scrambling time matching Hayden-Preskill; Penington (2019, 1905.08255) derived Hayden-Preskill from entanglement wedge reconstruction using islands; Almheiri et al. (2019, 1911.12333) and Penington et al. (2019, 1911.11977) derived the island formula from replica wormholes. All in JT/CGHS gravity, the same exactly solvable framework.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Almheiri et al. 2019, arXiv:1905.08762",
+   "Penington 2019, arXiv:1905.08255",
+   "Almheiri et al. 2019, arXiv:1911.12333",
+   "Penington et al. 2019, arXiv:1911.11977"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The synthesis correctly integrates the Page curve, Hayden-Preskill recovery, QES/islands, and replica wormholes into a unified conceptual framework. It is properly classified as 'conceptual' per Constitution Rule 4 with an appropriate confidence score and precise domains of validity.",
+  "created_at": "2026-12-12T19:03:46+00:00",
+  "updated_at": "2026-12-12T19:03:46+00:00",
+  "builds_on": [
+   "F0188",
+   "F0189",
+   "F0194",
+   "F0195",
+   "F0196",
+   "F0197",
+   "F0198",
+   "F0199"
+  ],
+  "needed_by": [
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 65,
+    "event": "created as conceptual",
+    "reason": "The synthesis correctly integrates the Page curve, Hayden-Preskill recovery, QES/islands, and replica wormholes into a unified conceptual framework. It is properly classified as 'conceptual' per Constitution Rule 4 with an appropriate confidence score and precise domains of validity.",
+    "at": "2026-12-12T19:03:46+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0201",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "In 4D asymptotically flat Schwarzschild black hole spacetimes, the Quantum Extremal Surface (QES) / island formula predicts the Page curve in the semiclassical regime (M ≫ M_Planck): after the Page time t_Page ~ M_0³ G² / ħ, an entanglement island I forms whose boundary ∂I is located at a spherical quantum extremal surface slightly inside the event horizon at radius r_QES = 2GM(t) - c_0 (ℓ_P² / M(t)) + O(ℓ_P⁴/M³), bounding the fine-grained von Neumann entropy of radiation collected in an asymptotic region R (at r > r_out ≫ 2GM) by S(R) = Area(∂I)/(4Għ) + S_matter(R ∪ I) ≈ S_BH(t) + O(1), matching the unitary Page turnover from thermal growth to Bekenstein-Hawking entropy decay.",
+  "type": "verifiable",
+  "confidence": 0.88,
+  "refutation_condition": "A semiclassical calculation in 4D asymptotically flat Schwarzschild geometry showing that no non-trivial QES extremizing S_gen exists after the Page time, or that the extremum yields an entropy growing monotonically without bound as t → ∞.",
+  "evidence": "Verified via Almheiri, Hartman, Maldacena, Shaghoulian, Tajdini (2020, Rev. Mod. Phys. 93, 035002 / arXiv:2006.06872) and Hashimoto, Isono, Matsuo (2020, JHEP 09, 085 / arXiv:2005.02993). In the s-wave/large-r approximation, quantum matter fields in the Hartle-Hawking or Unruh vacuum produce negative energy flux across the horizon, balancing the area gradient ∂_r (4π r² / 4Għ) at a quantum extremal sphere located a Planckian distance inside the horizon: r_QES = 2GM - O(Għ/c³ M). Before t_Page, the no-island saddle S_gen(∅) ∝ t dominates; after t_Page, the island saddle S_gen(I) ≈ 4π G M(t)² / ħ dominates.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2006.06872",
+   "arXiv:2005.02993"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim presents a specific perturbative formula for the QES location in 4D Schwarzschild (r_QES = 2GM - c_0 ℓ_P²/M + O(ℓ_P⁴/M³)) as a verified 4D result, but the cited sources do not support this precision in full 4D. Almheiri et al. (2006.06872) is a review that discusses higher-dimensional islands qualitatively; the explicit calculation with this formula comes from a 2D s-wave/large-r approximation (dimensional reduction), not full 4D Einstein gravity. The second citation (arXiv:2005.02993, Hashimoto-Isono-Matsuo) was not retrieved by the arxiv_search tool and its relevance to 4D Schwarzschild is unverified. The claim conflates a 2D approximation result with an exact 4D statement, overstates the domain of validity, and leaves the coefficient c_0 unspecified. Refutation condition is reasonable but the claim itself is imprecise about what has actually been calculated.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0194",
+   "F0195",
+   "F0196",
+   "F0198"
+  ],
+  "needed_by": [
+   "F0202",
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as contested",
+    "reason": "The claim presents a specific perturbative formula for the QES location in 4D Schwarzschild (r_QES = 2GM - c_0 ℓ_P²/M + O(ℓ_P⁴/M³)) as a verified 4D result, but the cited sources do not support this precision in full 4D. Almheiri et al. (2006.06872) is a review that discusses higher-dimensional islands qualitatively; the explicit calculation with this formula comes from a 2D s-wave/large-r approximation (dimensional reduction), not full 4D Einstein gravity. The second citation (arXiv:2005.02993, Hashimoto-Isono-Matsuo) was not retrieved by the arxiv_search tool and its relevance to 4D Schwarzschild is unverified. The claim conflates a 2D approximation result with an exact 4D statement, overstates the domain of validity, and leaves the coefficient c_0 unspecified. Refutation condition is reasonable but the claim itself is imprecise about what has actually been calculated.",
+    "at": "2026-12-12T19:14:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0202",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "In higher-dimensional (D ≥ 3) doubly holographic braneworld setups (Karch-Randall models), the emergence of entanglement islands for localized radiation subregions intrinsically relies on the graviton on the brane having a non-zero effective mass (m_g² > 0). In the strictly massless gravity limit (m_g → 0, restoring exact long-range Einstein gravity), entanglement islands for localized subregions disappear or migrate to asymptotic infinity unless an external non-gravitational bath is coupled; furthermore, in pure massless gravitational theories, long-range Gauss-law constraints (diffeomorphism gauge constraints ∮ E_g · dA = 4π G M) obstruct the factorized tensor-product subdivision of bulk Hilbert spaces into independent 'island' and 'radiation' subregions.",
+  "type": "verifiable",
+  "confidence": 0.86,
+  "refutation_condition": "A consistent derivation in D ≥ 4 pure Einstein gravity with strictly massless gravitons and dynamical long-range gravitational fields (without an external nongravitating bath) demonstrating stable, localized entanglement islands obeying standard quantum information subsystem factorizations.",
+  "evidence": "Established by Hao Geng and Andreas Karch (2020, JHEP 09, 121 / arXiv:2006.02438 'Massive Islands') and Geng, Karch, Perez-Pardavila, Raju, Randall, Riojas, Shashi (2021, JHEP 07, 182 / arXiv:2104.08270). In Karch-Randall braneworlds, the graviton acquires mass via boundary conditions; when m_g → 0, the Ryu-Takayanagi surface transitions such that islands disappear. S. Raju (2020/2021, Phys. Rev. X 12, 021034) demonstrated that Gauss's law in massless gravity anchors all bulk information to the asymptotic boundary, challenging the validity of localized island subregions in pure massless gravity.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2006.02438",
+   "arXiv:2104.08270"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurately summarizes the Geng-Karch 'Massive Islands' result (arXiv:2006.02438) and its extension (arXiv:2104.08270): in Karch-Randall braneworlds, localized islands require a massive graviton on the brane; in the massless limit islands disappear or migrate to infinity. The Gauss-law obstruction to Hilbert space factorization in pure massless gravity is correctly attributed to Raju (Phys. Rev. X 12, 021034). Domain boundaries (D ≥ 3, doubly holographic, with/without bath) are precisely stated. Refutation condition is concrete and matches the literature.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0184",
+   "F0188",
+   "F0198",
+   "F0201"
+  ],
+  "needed_by": [
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as supported",
+    "reason": "Accurately summarizes the Geng-Karch 'Massive Islands' result (arXiv:2006.02438) and its extension (arXiv:2104.08270): in Karch-Randall braneworlds, localized islands require a massive graviton on the brane; in the massless limit islands disappear or migrate to infinity. The Gauss-law obstruction to Hilbert space factorization in pure massless gravity is correctly attributed to Raju (Phys. Rev. X 12, 021034). Domain boundaries (D ≥ 3, doubly holographic, with/without bath) are precisely stated. Refutation condition is concrete and matches the literature.",
+    "at": "2026-12-12T19:14:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0203",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "In D-dimensional de Sitter spacetime (dS_D) with cosmological constant Λ = (D-1)(D-2)/(2 ℓ_dS²), the cosmological horizon of an observer's static patch has Gibbons-Hawking entropy S_GH = Area(H_c)/(4Għ) = Ω_{D-2} ℓ_dS^{D-2} / (4Għ). Entanglement islands cannot form in standard expanding cosmological FLRW/de Sitter horizons without violating the Null Energy Condition or encountering spacetime crunches. However, when de Sitter space is coupled to an auxiliary non-gravitating bath or Rindler observer wedges, or when evaluating the global Cauchy slice of closed de Sitter, the entire spatial universe can become an island ('island of the universe'), bounding the fine-grained entropy of de Sitter radiation by at most 2 S_GH.",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "A mathematically consistent semiclassical solution in strictly non-contracting, non-crunching, free-field expanding de Sitter spacetime without external baths where a localized sub-horizon quantum extremal island forms and reduces cosmological radiation entropy below S_GH.",
+  "evidence": "Derived by Gibbons & Hawking (1977, PRD 15, 2738) and analyzed for islands by Thomas Hartman, Yikun Jiang, and Edgar Shaghoulian (2020, JHEP 11, 111 / arXiv:2008.01022 'Islands in cosmology') and Lars Aalsma, Sergio E. Aguilar-Gutierrez, Watse Sybesma (2022, JHEP 01 (2023) 129 / arXiv:2210.12176). Hartman et al. proved that conditions for island formation (violation of Bekenstein area bound by matter entropy) fail in normal expanding dS unless curvature crunches occur. When baths/probes are added, the quantum extremal surface encircles the cosmological horizon, yielding the full spatial slice as an island.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:2008.01022",
+   "arXiv:2210.12176"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correctly captures Hartman-Jiang-Shaghoulian (arXiv:2008.01022): no localized islands in standard expanding dS without NEC violation or crunches. Correctly captures Aalsma-Aguilar-Gutierrez-Sybesma (arXiv:2210.12176): coupling to Rindler wedges/baths yields global 'island of the universe'. The Gibbons-Hawking entropy formula is exact. The 'at most 2 S_GH' bound for the global Cauchy slice is plausible (two horizons) though the phrasing 'de Sitter radiation' could be sharper; overall the claim is precise, well-sourced, and matches the tool-verified papers.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0192",
+   "F0193",
+   "F0195",
+   "F0198"
+  ],
+  "needed_by": [
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as supported",
+    "reason": "Correctly captures Hartman-Jiang-Shaghoulian (arXiv:2008.01022): no localized islands in standard expanding dS without NEC violation or crunches. Correctly captures Aalsma-Aguilar-Gutierrez-Sybesma (arXiv:2210.12176): coupling to Rindler wedges/baths yields global 'island of the universe'. The Gibbons-Hawking entropy formula is exact. The 'at most 2 S_GH' bound for the global Cauchy slice is plausible (two horizons) though the phrasing 'de Sitter radiation' could be sharper; overall the claim is precise, well-sourced, and matches the tool-verified papers.",
+    "at": "2026-12-12T19:14:28+00:00"
+   },
+   {
+    "cycle": 66,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0192, F0193",
+    "at": "2026-12-12T19:14:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0204",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "The Euclidean gravitational path integral that generates replica wormholes exhibits the 'factorization paradox': in Jackiw-Teitelboim (JT) 2D gravity, the bulk gravitational path integral with multiple disconnected asymptotic boundaries does not factorize, ⟨Z(β₁) Z(β₂)⟩_grav ≠ ⟨Z(β₁)⟩_grav ⟨Z(β₂)⟩_grav, because Euclidean wormholes (e.g., the double trumpet) connect the boundaries. This is mathematically resolved by Saad, Shenker, and Stanford (2019): JT gravity is dual to a double-scaled Hermitian random matrix ensemble ⟨Z(β₁) … Z(β_k)⟩_grav = ∫ dH P(H) Tr(e^{-β₁ H}) … Tr(e^{-β_k H}), proving that the semiclassical replica wormhole path integral calculates ensemble-averaged partition functions rather than a single unitary quantum system with a fixed Hamiltonian.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "A proof that connected Euclidean replica wormhole geometries vanish in the JT gravitational path integral, or a proof that the JT bulk partition function with two asymptotic boundaries strictly factorizes into the product of two independent single-boundary JT amplitudes without ensemble averaging.",
+  "evidence": "Saad, Shenker, and Stanford (2019, arXiv:1903.11115 'JT gravity as a matrix integral') proved the exact equality to all orders in the topological 1/S_0 expansion between JT gravity path integrals and the Mirzakhani recursion relations for Weil-Petersson volumes of bordered Riemann surfaces, which match the loop equations of a double-scaled matrix model. Almheiri et al. (2019, arXiv:1911.12333) showed replica wormholes are precisely such connected multi-boundary saddles.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:1903.11115",
+   "arXiv:1911.12333"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Exactly states the Saad-Shenker-Stanford (arXiv:1903.11115) matrix integral duality for JT gravity and the Almheiri et al. (arXiv:1911.12333) replica wormhole connection. The factorization paradox ⟨Z(β₁)Z(β₂)⟩ ≠ ⟨Z(β₁)⟩⟨Z(β₂)⟩ and its resolution via ensemble averaging are mathematically precise. Refutation condition is exact. Sources are foundational and tool-verified.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0198",
+   "F0199"
+  ],
+  "needed_by": [
+   "F0205",
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as supported",
+    "reason": "Exactly states the Saad-Shenker-Stanford (arXiv:1903.11115) matrix integral duality for JT gravity and the Almheiri et al. (arXiv:1911.12333) replica wormhole connection. The factorization paradox ⟨Z(β₁)Z(β₂)⟩ ≠ ⟨Z(β₁)⟩⟨Z(β₂)⟩ and its resolution via ensemble averaging are mathematically precise. Refutation condition is exact. Sources are foundational and tool-verified.",
+    "at": "2026-12-12T19:14:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0205",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "The factorization paradox of replica wormholes in gravity admitting closed topologies is resolved in the baby universe Hilbert space framework of Coleman, Giddings, Strominger, Marolf, and Maxfield (2020): the operators Ẑ(β) creating asymptotic boundaries commute on the baby universe Hilbert space H_BU ([Ẑ(β₁), Ẑ(β₂)] = 0) and possess a complete basis of simultaneous eigenstates |α⟩ ('alpha-states') with real eigenvalues z_α(β). In any individual alpha-state, the gravitational amplitudes strictly factorize: ⟨α| Ẑ(β₁) Ẑ(β₂) |α⟩ = z_α(β₁) z_α(β₂) = ⟨α| Ẑ(β₁) |α⟩ ⟨α| Ẑ(β₂) |α⟩. The ensemble averaging observed in the standard gravitational path integral corresponds to evaluating amplitudes in the Hartle-Hawking no-baby-universe state |HH⟩, which is a statistical coherent mixture |HH⟩ = ∫ dα c(α) |α⟩ over superselection alpha-sectors.",
+  "type": "verifiable",
+  "confidence": 0.89,
+  "refutation_condition": "A demonstration that the algebra of boundary operators Ẑ(β) in the baby universe Hilbert space is non-commutative ([Ẑ(β₁), Ẑ(β₂)] ≠ 0), or a proof that no basis of states exists in which multi-boundary gravitational path integrals factorize.",
+  "evidence": "Demonstrated by Donald Marolf and Henry Maxfield (2020, JHEP 08, 044 / arXiv:2002.08950) and Edward Witten (2020, Proc. R. Soc. A 476, 20200582 / arXiv:2006.13414). In topological gravity and JT gravity, the Hilbert space of closed baby universes diagonalizes the multi-boundary partition functions. The variance ⟨Z₁ Z₂⟩ - ⟨Z₁⟩⟨Z₂⟩ is equal to the statistical variance Var_P(z_α) under probability distribution P(α) = |⟨α|HH⟩|².",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2002.08950",
+   "arXiv:2006.13414"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precisely describes the Marolf-Maxfield (arXiv:2002.08950) and Witten (arXiv:2006.13414) baby-universe/alpha-state resolution: commuting boundary operators, simultaneous eigenstates |α⟩, factorization in each alpha-sector, and the Hartle-Hawking state as a mixture. Mathematical statements ([Ẑ(β₁), Ẑ(β₂)] = 0, eigenvalue decomposition) are correct. Refutation condition is concrete. Sources are correct and the claims match the established literature.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0199",
+   "F0204"
+  ],
+  "needed_by": [
+   "F0206"
+  ],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as supported",
+    "reason": "Precisely describes the Marolf-Maxfield (arXiv:2002.08950) and Witten (arXiv:2006.13414) baby-universe/alpha-state resolution: commuting boundary operators, simultaneous eigenstates |α⟩, factorization in each alpha-sector, and the Hartle-Hawking state as a mixture. Mathematical statements ([Ẑ(β₁), Ẑ(β₂)] = 0, eigenvalue decomposition) are correct. Refutation condition is concrete. Sources are correct and the claims match the established literature.",
+    "at": "2026-12-12T19:14:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0206",
+  "cycle": 66,
+  "task_id": "T49",
+  "statement": "Synthesis and Domain Taxonomy of the Semiclassical Island and Replica Wormhole Framework: The gravitational QES/island formula and replica wormhole derivation resolve the black hole information paradox across three sharply defined operational regimes, bounded by two fundamental structural open limits: (1) In 2D solvable dilaton gravities (JT, CGHS, RST) coupled to non-gravitating baths, the Page curve is exact and replica wormholes explicitly reproduce the island rule, representing an ensemble average over boundary Hamiltonians; (2) In 4D asymptotically flat black holes (Schwarzschild, Kerr), islands form semiclassically just inside the horizon after t_Page, but their operational status as independent quantum subsystems in pure massless gravity is bounded by long-range diffeomorphism gauge constraints and massive-gravity prerequisites; (3) In cosmological de Sitter space, static patch entropy is bounded by Gibbons-Hawking entropy S_GH, but localized islands require recollapsing geometries or external baths, with isolated de Sitter admitting only global universe-wide islands; (4) The single-instance vs ensemble dichotomy is formally resolved by alpha-states (superselection sectors in baby universe Hilbert space) or non-perturbative half-wormholes, proving that semiclassical gravity computes ensemble-averaged or coarse-grained observables while single-instance microstate unitarity requires UV completions.",
+  "type": "conceptual",
+  "confidence": 0.88,
+  "refutation_condition": "A mathematical proof that replica wormhole calculations in 4D Einstein gravity can neither be embedded in alpha-state superselection sectors nor reconciled with microstate factorization, or an exact demonstration that islands in massless 4D gravity violate Cauchy evolution unitarity.",
+  "evidence": "Conceptual synthesis uniting findings F0198-F0200 with claims 1-5, supported by the foundational literature: Almheiri et al. (2020), Geng & Karch (2020), Hartman et al. (2020), Saad et al. (2019), and Marolf & Maxfield (2020). Taxonomizes the physical and mathematical boundaries separating exact 2D toy models, higher-dimensional gauge constraints, cosmological horizon thermodynamics, and quantum mechanical ensemble duality.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:2006.06872",
+   "arXiv:2006.02438",
+   "arXiv:2008.01022",
+   "arXiv:1903.11115",
+   "arXiv:2002.08950"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Properly typed as 'conceptual' (a synthesis/taxonomy). Accurately organizes the three operational regimes (2D exact, 4D semiclassical with gauge constraints, cosmological with bath/crunch requirements) and the ensemble/single-instance resolution via alpha-states. Builds correctly on prior findings and claims. No verifiable quantitative prediction is made; it is a structural mapping of the landscape.",
+  "created_at": "2026-12-12T19:14:28+00:00",
+  "updated_at": "2026-12-12T19:14:28+00:00",
+  "builds_on": [
+   "F0198",
+   "F0199",
+   "F0200",
+   "F0201",
+   "F0202",
+   "F0203",
+   "F0204",
+   "F0205"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 66,
+    "event": "created as conceptual",
+    "reason": "Properly typed as 'conceptual' (a synthesis/taxonomy). Accurately organizes the three operational regimes (2D exact, 4D semiclassical with gauge constraints, cosmological with bath/crunch requirements) and the ensemble/single-instance resolution via alpha-states. Builds correctly on prior findings and claims. No verifiable quantitative prediction is made; it is a structural mapping of the landscape.",
+    "at": "2026-12-12T19:14:28+00:00"
+   },
+   {
+    "cycle": 66,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0203",
+    "at": "2026-12-12T19:14:28+00:00"
    }
   ]
  }
