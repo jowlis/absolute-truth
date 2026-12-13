@@ -1,6 +1,6 @@
 {
-  "version": 61,
-  "cycle": 66,
+  "version": 64,
+  "cycle": 69,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -1535,6 +1535,93 @@
         {
           "cycle": 66,
           "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Resolve contested F0201: Correct 4D Schwarzschild QES and s-wave dimensional reduction bounds",
+      "goal": "Formulate corrected, mathematically precise findings to supersede contested F0201 by: (1) clearly separating 2D s-wave / dimensional reduction results from full 4D Einstein gravity; (2) verifying primary literature on arXiv (e.g., Hashimoto et al. arXiv:2005.02993, Hartman et al. arXiv:2004.13857, and 4D constraints such as Du et al. arXiv:2206.10339 / Geng et al.); (3) specifying the parametric dependence of the QES shift inside the horizon on the matter central charge c and black hole mass M; and (4) precisely characterizing the status and obstacles of islands in pure 4D massless gravity.",
+      "why": "F0201 is currently contested because it conflated a 2D s-wave dimensional reduction result with an exact 4D derivation, left prefactors unspecified, and cited unverified references. Resolving F0201 restores mathematical rigor and dependency soundness to the M3 quantum information and spacetime invariants catalogue.",
+      "status": "abandoned",
+      "history": [
+        {
+          "cycle": 67,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "F0201 is currently contested because it conflated a 2D s-wave dimensional reduction result with an exact 4D derivation, left prefactors unspecified, and cited unverified references. Resolving F0201 restores mathematical rigor and dependency soundness to the M3 quantum information and spacetime invariants catalogue."
+        },
+        {
+          "cycle": 67,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: F0201 is currently the only contested finding in recent work, contested because it overstated a 2D s-wave approximation as an exact 4D result and cited unverified papers. Resolving it immediately restores dependency soundness for findings F0202 and F0206, which build upon it."
+        },
+        {
+          "cycle": 69,
+          "by": "Gemini",
+          "change": "active -> abandoned",
+          "reason": "Cycle 67 was unproductive. Subsumed by unified resolution task T52 to resolve F0201 alongside F0207 and F0208."
+        }
+      ]
+    },
+    {
+      "id": "T51",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Verify Du et al. (2022, arXiv:2206.10339) on 4D island constraints via arxiv_search",
+      "goal": "Use arxiv_search to retrieve and verify the exact content of arXiv:2206.10339 (Du et al. 2022) on entanglement islands in higher-dimensional gravity. Produce 1-2 verifiable findings with precise mathematical statements, exact domain boundaries (D≥4 Einstein gravity, island existence constraints, gauge/graviton mass conditions), refutation conditions, citations, confidence, type, and builds_on (F0198, F0202). If the paper cannot be retrieved, record an unverified-by-tool finding stating that.",
+      "why": "Cycle 66 reviewer identified Du et al. 2206.10339 as a tool-verifiable 4D island paper that studies D≥4 constraints. A single-paper focused arxiv_search task follows the successful pattern of T41, T42, T43 (which resolved the non-Markovian TUR literature) and avoids the multi-paper scope that caused T50 to fail. Verified literature is required before formulating corrected findings to supersede contested F0201.",
+      "status": "abandoned",
+      "history": [
+        {
+          "cycle": 68,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "Cycle 66 reviewer identified Du et al. 2206.10339 as a tool-verifiable 4D island paper that studies D≥4 constraints. A single-paper focused arxiv_search task follows the successful pattern of T41, T42, T43 (which resolved the non-Markovian TUR literature) and avoids the multi-paper scope that caused T50 to fail. Verified literature is required before formulating corrected findings to supersede contested F0201."
+        },
+        {
+          "cycle": 68,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: F0201 is the only contested finding in recent work and blocks dependency soundness for F0202 and F0206. Cycle 67's T50 failed (worker produced no report). Following the established split pattern (T35→T36/T41/T42/T43/T44), a focused single-paper arxiv_search task is the most reliable next step. Du et al. 2206.10339 was explicitly recommended by the cycle 66 reviewer as a tool-verifiable 4D constraints paper. Success here provides the verified literature foundation needed for a subsequent synthesis task to resolve F0201."
+        },
+        {
+          "cycle": 69,
+          "by": "Gemini",
+          "change": "active -> abandoned",
+          "reason": "Claims F0207 and F0208 were contested in cycle 68 because specific interior algebraic formulas and cross-paper attributions were asserted beyond what is tool-verified in arXiv abstracts. Subsumed by calibrated task T52."
+        }
+      ]
+    },
+    {
+      "id": "T52",
+      "kind": "task",
+      "parent": "M3",
+      "title": "Resolve contested F0201, F0207, and F0208 with calibrated 4D Schwarzschild island findings",
+      "goal": "Formulate 2-3 calibrated findings to supersede contested F0201, F0207, and F0208: (1) Calibrated finding on Du et al. (arXiv:2206.10339v4) and Hashimoto et al. (arXiv:2004.05863) strictly limited to what is tool-verified from arXiv abstracts, explicitly noting that full internal formulas remain unverified without full-text access; (2) Operational domain finding distinguishing s-wave / cutoff models from pure massless Einstein gravity without baths; (3) Corrected 4D Schwarzschild QES finding superseding F0201, explicitly stating that the perturbative QES location is derived within 2D s-wave dimensional reduction / near-horizon approximations with c_0 dependent on matter content.",
+      "why": "F0201, F0207, and F0208 are currently contested and undermine dependency soundness for F0202 and F0206. Resolving all three with properly calibrated confidence and clear boundaries between tool-verified abstract facts and conceptual/unverified aspects restores epistemic integrity to M3.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 69,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "F0201, F0207, and F0208 are currently contested and undermine dependency soundness for F0202 and F0206. Resolving all three with properly calibrated confidence and clear boundaries between tool-verified abstract facts and conceptual/unverified aspects restores epistemic integrity to M3."
+        },
+        {
+          "cycle": 69,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Contested findings F0201, F0207, and F0208 are the only contested findings in recent work and currently compromise the dependency foundation for supported findings F0202 and F0206. Cycle 68 clarified the exact boundary of what is tool-verifiable via arXiv search. Executing this calibrated task now cleanly resolves all three contested findings and restores dependency-tree soundness before further extending the spacetime invariants roadmap."
+        },
+        {
+          "cycle": 69,
+          "by": "Gemini",
           "change": "active -> done",
           "reason": "worker and reviewer agree the goal was met"
         }
