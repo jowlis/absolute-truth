@@ -7560,7 +7560,9 @@
    "F0186",
    "F0188",
    "F0189",
-   "F0202"
+   "F0202",
+   "F0219",
+   "F0220"
   ],
   "history": [
    {
@@ -7597,7 +7599,9 @@
    "F0184"
   ],
   "needed_by": [
-   "F0186"
+   "F0186",
+   "F0217",
+   "F0220"
   ],
   "history": [
    {
@@ -7674,7 +7678,9 @@
   "builds_on": [
    "F0186"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0220"
+  ],
   "history": [
    {
     "cycle": 62,
@@ -7717,7 +7723,8 @@
    "F0198",
    "F0199",
    "F0200",
-   "F0202"
+   "F0202",
+   "F0214"
   ],
   "history": [
    {
@@ -7902,7 +7909,8 @@
   ],
   "needed_by": [
    "F0193",
-   "F0203"
+   "F0203",
+   "F0219"
   ],
   "history": [
    {
@@ -7948,7 +7956,14 @@
    "F0192"
   ],
   "needed_by": [
-   "F0203"
+   "F0203",
+   "F0213",
+   "F0215",
+   "F0216",
+   "F0217",
+   "F0218",
+   "F0220",
+   "F0221"
   ],
   "history": [
    {
@@ -8186,7 +8201,13 @@
    "F0207",
    "F0208",
    "F0209",
-   "F0211"
+   "F0211",
+   "F0212",
+   "F0213",
+   "F0215",
+   "F0216",
+   "F0220",
+   "F0221"
   ],
   "history": [
    {
@@ -8366,7 +8387,8 @@
    "F0208",
    "F0209",
    "F0210",
-   "F0211"
+   "F0211",
+   "F0214"
   ],
   "history": [
    {
@@ -8537,7 +8559,9 @@
    "F0204",
    "F0205"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0214"
+  ],
   "history": [
    {
     "cycle": 66,
@@ -8681,7 +8705,8 @@
   ],
   "needed_by": [
    "F0210",
-   "F0211"
+   "F0211",
+   "F0212"
   ],
   "history": [
    {
@@ -8724,7 +8749,9 @@
    "F0202",
    "F0209"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0214"
+  ],
   "history": [
    {
     "cycle": 69,
@@ -8769,7 +8796,13 @@
    "F0202",
    "F0209"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0212",
+   "F0213",
+   "F0214",
+   "F0215",
+   "F0216"
+  ],
   "history": [
    {
     "cycle": 69,
@@ -8782,6 +8815,464 @@
     "event": "flagged for review",
     "reason": "depends (directly or indirectly) on superseded finding F0201 (check whether to rely on F0211)",
     "at": "2026-12-13T18:44:20+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0212",
+  "cycle": 70,
+  "task_id": "T53",
+  "statement": "In asymptotically flat rotating Kerr black holes, entanglement islands can be derived within an effective two-dimensional near-horizon reduction of matter fields (Wang & Li 2024, arXiv:2406.13949; Pari 2026, arXiv:2611.32438): (a) for non-extremal Kerr black holes in the small angular momentum regime (a = J/M ≪ M), the emergence of a quantum extremal surface located just outside the outer event horizon r₊ = M + √(M² - a²) terminates the linear growth of Hawking radiation entanglement entropy after the Page time, saturating at S_rad ≈ S_BH(t_Page) = 2π M r₊ / (Għ); (b) rotation shifts the horizon radius r₊ and surface gravity κ = √(M² - a²) / (2M r₊), thereby altering the Page time t_Page and scrambling time t_scr relative to the Schwarzschild baseline; (c) for one-sided Kerr black holes formed by collapse, the island boundary ∂I depends explicitly on the radiation cutoff surface r_b; and (d) for extremal Kerr black holes (a → M), the late-time radiation entropy approaches the extremal Bekenstein-Hawking entropy S_ext = 2π M² / (Għ).",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "A rigorous derivation within the near-horizon 2D effective field theory showing that no quantum extremal surface exists for non-extremal or extremal Kerr black holes in the small angular momentum regime, or that the island formula fails to reproduce the unitary Page curve for evaporating rotating black holes.",
+  "evidence": "Established via arXiv tool retrieval of Wang & Li (arXiv:2406.13949v2) and Pari (arXiv:2611.32438v1). In both papers, scalar field dynamics near the stationary Kerr horizon r₊ are reduced to an effective 2D dilaton/CFT system. Extremization of the generalized entropy functional S_gen(∂I) = Area(∂I)/(4Għ) + S_matter(R ∪ I) yields a nontrivial QES near the horizon that restores unitarity.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:2406.13949v2",
+   "arXiv:2611.32438v1"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 1 accurately summarizes verified results from Wang & Li (arXiv:2406.13949v2) and Pari (arXiv:2611.32438v1). The abstracts confirm: (a) small angular momentum limit, near-horizon 2D effective theory, QES outside horizon, Page curve saturation at S_BH = 2πMr₊/(Għ); (b) rotation shifts r₊ and κ = √(M²-a²)/(2Mr₊), altering Page/scrambling times; (c) for one-sided collapse, island boundary depends on cutoff r_b; (d) extremal limit a→M gives S_ext = 2πM²/(Għ). All mathematical statements are precise, domain boundaries (small a, near-horizon 2D reduction) are explicit, refutation condition is valid, sources match, and type 'verifiable' is correct for specific paper-derived results.",
+  "created_at": "2026-12-14T20:16:26+00:00",
+  "updated_at": "2026-12-14T20:16:26+00:00",
+  "builds_on": [
+   "F0198",
+   "F0209",
+   "F0211"
+  ],
+  "needed_by": [
+   "F0215",
+   "F0216"
+  ],
+  "history": [
+   {
+    "cycle": 70,
+    "event": "created as supported",
+    "reason": "Claim 1 accurately summarizes verified results from Wang & Li (arXiv:2406.13949v2) and Pari (arXiv:2611.32438v1). The abstracts confirm: (a) small angular momentum limit, near-horizon 2D effective theory, QES outside horizon, Page curve saturation at S_BH = 2πMr₊/(Għ); (b) rotation shifts r₊ and κ = √(M²-a²)/(2Mr₊), altering Page/scrambling times; (c) for one-sided collapse, island boundary depends on cutoff r_b; (d) extremal limit a→M gives S_ext = 2πM²/(Għ). All mathematical statements are precise, domain boundaries (small a, near-horizon 2D reduction) are explicit, refutation condition is valid, sources match, and type 'verifiable' is correct for specific paper-derived results.",
+    "at": "2026-12-14T20:16:26+00:00"
+   },
+   {
+    "cycle": 70,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0209, F0211",
+    "at": "2026-12-14T20:16:26+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0213",
+  "cycle": 70,
+  "task_id": "T53",
+  "statement": "In rotating black holes, superradiance plays an essential dynamical role in regularizing the Page curve and resolving the extremal Page time divergence (Yu, Lu, Ge, & Sin 2021, arXiv:2112.14361): in the extremal rotating limit (a → M or J → M ℓ), the Hawking temperature vanishes (T_H = ħκ / (2π) → 0), causing naive thermal Page time t_Page ∝ S_BH / T_H and scrambling time t_scr ∝ β ln S_BH to diverge; however, superradiant mode amplification (for bosonic modes with frequency ω < m Ω_H, where Ω_H is horizon angular velocity) actively extracts rotational energy and angular momentum on a timescale significantly shorter than the thermal Page time (for moderate central charge c). This superradiant spin-down reduces the black hole's angular momentum, lowers the thermal entropy, and transitions the system toward a non-extremal regime where standard Hawking radiation dominates, ensuring a well-defined finite Page time and preserving unitary Page curve evolution.",
+  "type": "verifiable",
+  "confidence": 0.82,
+  "refutation_condition": "A proof that superradiance cannot extract angular momentum faster than the thermal Page time in near-extremal rotating black holes, or a demonstration that accounting for superradiant modes does not cure the divergence of the Page time in rotating black hole evaporation.",
+  "evidence": "Verified via arXiv tool retrieval of Yu et al. (2021, arXiv:2112.14361v2). The authors demonstrate for rotating black hole backgrounds coupled to thermal radiation baths that while extremal thermal emission yields divergent t_Page and t_scr, the superradiance process extracts angular momentum on a fast timescale, reducing S_BH and regularizing the Page curve.",
+  "status": "superseded",
+  "superseded_by": "F0215",
+  "needs_review": 0,
+  "sources": [
+   "arXiv:2112.14361v2",
+   "arXiv:gr-qc/9806118v2"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 2 overgeneralizes from a BTZ (3D) result to general rotating black holes / 4D Kerr. The cited paper (Yu et al., arXiv:2112.14361v2) explicitly studies 'the BTZ black hole coupled to two thermal baths' — a 2+1 dimensional model. The abstract confirms superradiance resolves Page time divergence *for BTZ*. The worker's statement 'In rotating black holes, superradiance plays an essential dynamical role...' and citation of this paper as evidence for Kerr is an unjustified extrapolation. The claim should be restricted to BTZ or clearly labeled as a conjectured extension to 4D Kerr. As written, it is imprecise about its domain of validity. Additionally, the second cited source (arXiv:gr-qc/9806118v2) is also about BTZ entropy, not Kerr.",
+  "created_at": "2026-12-14T20:16:26+00:00",
+  "updated_at": "2026-12-14T20:21:06+00:00",
+  "builds_on": [
+   "F0193",
+   "F0198",
+   "F0211"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 70,
+    "event": "created as contested",
+    "reason": "Claim 2 overgeneralizes from a BTZ (3D) result to general rotating black holes / 4D Kerr. The cited paper (Yu et al., arXiv:2112.14361v2) explicitly studies 'the BTZ black hole coupled to two thermal baths' — a 2+1 dimensional model. The abstract confirms superradiance resolves Page time divergence *for BTZ*. The worker's statement 'In rotating black holes, superradiance plays an essential dynamical role...' and citation of this paper as evidence for Kerr is an unjustified extrapolation. The claim should be restricted to BTZ or clearly labeled as a conjectured extension to 4D Kerr. As written, it is imprecise about its domain of validity. Additionally, the second cited source (arXiv:gr-qc/9806118v2) is also about BTZ entropy, not Kerr.",
+    "at": "2026-12-14T20:16:26+00:00"
+   },
+   {
+    "cycle": 70,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0193, F0211",
+    "at": "2026-12-14T20:16:26+00:00"
+   },
+   {
+    "cycle": 71,
+    "event": "status contested -> superseded (replaced by F0215)",
+    "reason": "F0213 incorrectly attributed the Yu et al. (2021) superradiant Page curve resolution to 'rotating black holes' generally (implying 4D Kerr), when the paper explicitly studies BTZ black holes in 2+1D. Claim 1 correctly restricts the verified result to its actual domain (BTZ), and Claim 2 characterizes the separate, open theoretical status for 4D Kerr. | reviewer: F0213 overstated the domain by referring generically to rotating black holes; Claim 1 replaces it with the accurate 2+1D BTZ domain restriction, so superseding F0213 with Claim 1 is correct.",
+    "at": "2026-12-14T20:21:06+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0214",
+  "cycle": 70,
+  "task_id": "T53",
+  "statement": "The theoretical status of entanglement islands in 4D Kerr spacetimes is governed by two structural boundaries: (1) Geometric and Mode-Coupling Obstacles: Full 4D calculations without s-wave / near-horizon dimensional reduction remain open because the Kerr ergosphere (r_E(θ) = M + √(M² - a² cos²θ)), non-zero frame-dragging angular velocity Ω(r,θ) = 2 M a r / ((r² + a²)² - a² Δ sin²θ), and non-spherical horizon geometry couple angular modes (l, m), preventing an exact closed-form 4D CFT entanglement entropy calculation; (2) Dual Long-Range Gauge Constraints: As established in F0202 and F0210 for static black holes, pure massless Einstein gravity without external non-gravitating baths or artificial cutoffs enforces diffeomorphism constraints via Gauss's law; in Kerr spacetimes, this obstruction is doubled, requiring both the asymptotic ADM mass surface integral ∮ E_g · dA and the asymptotic Komar angular momentum surface integral J = (1 / 16πG) ∮_{S²_∞} ∇^μ ξ^ν_(ϕ) dS_μν to commute with localized observables, preventing a factorized Hilbert space splitting H_bulk = H_island ⊗ H_rad without an auxiliary bath or effective graviton mass.",
+  "type": "conceptual",
+  "confidence": 0.88,
+  "refutation_condition": "An exact calculation in 4D Kerr pure massless Einstein gravity without dimensional reduction and without an auxiliary bath/cutoff demonstrating localized entanglement islands that satisfy gauge invariance for both the ADM energy and Komar angular momentum Gauss integrals.",
+  "evidence": "Derived by synthesizing the 4D Kerr geometry (Carter 1968, Kerr 1963) with the Geng-Karch massive gravity / gauge constraint theorem (F0202, arXiv:2006.02438), the dimensional reduction results of Wang & Li (arXiv:2406.13949) and Pari (arXiv:2611.32438), and the taxonomy in F0210.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:2006.02438",
+   "arXiv:2406.13949v2",
+   "arXiv:2611.32438v1"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Claim 3 is a conceptual synthesis of known structural obstacles for 4D Kerr islands, correctly typed as 'conceptual'. Part (1) accurately lists geometric/mode-coupling obstacles (ergosphere, frame-dragging Ω(r,θ), non-spherical horizon, angular mode coupling) that prevent exact 4D CFT entropy calculations. Part (2) correctly extends the gauge-constraint argument from F0202/F0210 (Schwarzschild) to Kerr by adding the Komar angular momentum integral. The refutation condition is precise (exact 4D calculation without reduction/bath satisfying both Gauss constraints). Confidence 0.88 is reasonable for a conceptual taxonomy. Sources appropriately reference prior findings and Kerr geometry.",
+  "created_at": "2026-12-14T20:16:26+00:00",
+  "updated_at": "2026-12-14T20:16:26+00:00",
+  "builds_on": [
+   "F0188",
+   "F0202",
+   "F0206",
+   "F0210",
+   "F0211"
+  ],
+  "needed_by": [
+   "F0216"
+  ],
+  "history": [
+   {
+    "cycle": 70,
+    "event": "created as conceptual",
+    "reason": "Claim 3 is a conceptual synthesis of known structural obstacles for 4D Kerr islands, correctly typed as 'conceptual'. Part (1) accurately lists geometric/mode-coupling obstacles (ergosphere, frame-dragging Ω(r,θ), non-spherical horizon, angular mode coupling) that prevent exact 4D CFT entropy calculations. Part (2) correctly extends the gauge-constraint argument from F0202/F0210 (Schwarzschild) to Kerr by adding the Komar angular momentum integral. The refutation condition is precise (exact 4D calculation without reduction/bath satisfying both Gauss constraints). Confidence 0.88 is reasonable for a conceptual taxonomy. Sources appropriately reference prior findings and Kerr geometry.",
+    "at": "2026-12-14T20:16:26+00:00"
+   },
+   {
+    "cycle": 70,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0202, F0206, F0210, F0211",
+    "at": "2026-12-14T20:16:26+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0215",
+  "cycle": 71,
+  "task_id": "T54",
+  "statement": "Yu, Lu, Ge, & Sin (2021, arXiv:2112.14361v2) prove that for rotating BTZ black holes (2+1 dimensional) coupled to two thermal baths, superradiant mode amplification resolves the extremal Page time and scrambling time divergence: in the extremal limit, superradiance extracts rotational energy on a timescale shorter than the thermal Page time (for moderate central charge c), reducing angular momentum and thermal entropy until the black hole becomes non-rotating, after which Hawking radiation dominates and the Page curve is reproduced.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "Retrieval of the full paper arXiv:2112.14361v2 showing it studies 4D Kerr black holes rather than BTZ black holes, or a mathematical demonstration that the superradiant spin-down mechanism fails to resolve the Page time divergence in the BTZ setup described.",
+  "evidence": "arXiv:2112.14361v2 abstract explicitly states: 'We study the Page curve and the information paradox for the BTZ black hole coupled to two thermal baths... for extremal rotating black holes, the Page time and the scrambling time become divergent. To avoid the ill-defined of the Page time, we consider the contribution of superradiance... The superradiance continues in a period much shorter than the Page time when the central charge c is not too large. In this process, the Page time, the scrambling time and the black hole thermal entropy all decrease. Whenever the superradiance finishes, the black hole turn out to be a neutral black hole and the Hawking radiation dominates. The Page curve can then be well reproduced.'",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/2112.14361v2"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Accurately and precisely states the verified result of Yu et al. (arXiv:2112.14361v2) in its actual domain (2+1D BTZ black hole coupled to thermal baths), correctly specifying how superradiance resolves the extremal Page time divergence in that model.",
+  "created_at": "2026-12-14T20:21:05+00:00",
+  "updated_at": "2026-12-14T20:21:05+00:00",
+  "builds_on": [
+   "F0193",
+   "F0198",
+   "F0211",
+   "F0212"
+  ],
+  "needed_by": [
+   "F0216"
+  ],
+  "history": [
+   {
+    "cycle": 71,
+    "event": "created as supported",
+    "reason": "Accurately and precisely states the verified result of Yu et al. (arXiv:2112.14361v2) in its actual domain (2+1D BTZ black hole coupled to thermal baths), correctly specifying how superradiance resolves the extremal Page time divergence in that model.",
+    "at": "2026-12-14T20:21:05+00:00"
+   },
+   {
+    "cycle": 71,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0193, F0211, F0212",
+    "at": "2026-12-14T20:21:05+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0216",
+  "cycle": 71,
+  "task_id": "T54",
+  "statement": "The theoretical status of superradiant Page curve dynamics in 4D Kerr spacetimes remains open and distinct from the BTZ case: (a) No exact closed-form 4D island derivation incorporating superradiance as the mechanism resolving extremal Page time divergence exists; (b) Kerr island studies (Wang & Li 2024, arXiv:2406.13949; Pari 2026, arXiv:2611.32438) employ 2D near-horizon s-wave effective theory with small angular momentum limit, not full 4D superradiant dynamics; (c) Casals & Micchi (2019, arXiv:1901.04586) find extremal Kerr is mode-stable (no exponentially-growing superradiant instabilities), with superradiant amplification being a scattering process rather than an instability; (d) Key open challenges include distinguishing superradiant scattering from massive-field superradiant instabilities, ergosphere-induced angular mode couplings (l, m mixing) preventing exact 4D CFT entanglement entropy calculations, and the dual long-range gauge constraints (ADM mass and Komar angular momentum Gauss laws) obstructing factorized Hilbert space splitting without auxiliary baths or effective graviton mass.",
+  "type": "conceptual",
+  "confidence": 0.88,
+  "refutation_condition": "Publication of an exact 4D Kerr semiclassical derivation (without dimensional reduction to 2D effective theory) demonstrating that superradiant mode dynamics resolves the extremal Page time divergence and reproduces the unitary Page curve via the island formula, or a proof that the 2D near-horizon reduction fully captures 4D superradiant Page curve physics.",
+  "evidence": "Literature search confirms: Yu et al. (2021) is explicitly BTZ (2+1D); Wang & Li (2024) and Pari (2026) use 2D near-horizon effective theory for Kerr islands; Casals & Micchi (2019) establish mode-stability of extremal Kerr with superradiant amplification as scattering; F0214 documents Kerr dual gauge constraints. No paper found combining exact 4D island formula with superradiant Page time resolution.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/2112.14361v2",
+   "http://arxiv.org/abs/2406.13949",
+   "http://arxiv.org/abs/2611.32438",
+   "http://arxiv.org/abs/1901.04586",
+   "http://arxiv.org/abs/1912.13474"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Well-calibrated conceptual finding that accurately delineates the theoretical status, mode-stability properties, and technical obstacles (ergosphere mode mixing, dual Gauss law constraints) of extending superradiant Page curve dynamics to 4D Kerr spacetimes.",
+  "created_at": "2026-12-14T20:21:05+00:00",
+  "updated_at": "2026-12-14T20:21:05+00:00",
+  "builds_on": [
+   "F0193",
+   "F0198",
+   "F0211",
+   "F0212",
+   "F0214",
+   "F0215"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 71,
+    "event": "created as conceptual",
+    "reason": "Well-calibrated conceptual finding that accurately delineates the theoretical status, mode-stability properties, and technical obstacles (ergosphere mode mixing, dual Gauss law constraints) of extending superradiant Page curve dynamics to 4D Kerr spacetimes.",
+    "at": "2026-12-14T20:21:05+00:00"
+   },
+   {
+    "cycle": 71,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0193, F0211, F0212, F0214, F0215",
+    "at": "2026-12-14T20:21:05+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0217",
+  "cycle": 72,
+  "task_id": "T55",
+  "statement": "The Quantum Null Energy Condition (QNEC) establishes a lower bound on the expectation value of the stress-energy tensor component ⟨T_{kk}(p)⟩ = ⟨T_{μν}(p) k^μ k^ν⟩ along a null vector k^μ at a point p on a locally stationary null surface N in terms of the second functional derivative of the von Neumann entropy S_{out} of the quantum state to one side of a codimension-2 entangling surface Σ containing p: ⟨T_{kk}(p)⟩ ≥ (ħ / 2π) lim_{A → 0} (1 / A) (δ² S_{out} / δ V(y)²) ≡ (ħ / 2π) S''_{out}(p), where V(y) parametrizes a localized null deformation of Σ along N over a transverse area element A. The inequality holds universally for unitary, relativistic quantum field theories in flat spacetime and on locally stationary null surfaces in curved spacetimes (θ|_p = 0, dθ/dλ|_p = 0, σ_{ab}|_p = 0).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A rigorous theoretical derivation or exact field-theoretic computation in a unitary, relativistic QFT on a locally stationary null surface demonstrating ⟨T_{kk}(p)⟩ < (ħ / 2π) S''_{out}(p).",
+  "evidence": "Retrieved and verified primary proofs of QNEC across multiple QFT settings: free/superrenormalizable bosonic fields (Bousso et al. 2015, arXiv:1509.02542), holographic large-N CFTs (Koeller & Leichenauer 2015, arXiv:1512.06109), general unitary relativistic QFTs via modular operator theory (Balakrishnan et al. 2017, arXiv:1706.09432), and curved space local stationarity conditions (Fu, Koeller, Marolf 2017, arXiv:1706.01572).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/1509.02542v2",
+   "http://arxiv.org/abs/1512.06109v2",
+   "http://arxiv.org/abs/1706.09432v2",
+   "http://arxiv.org/abs/1706.01572v5"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precise mathematical formulation of QNEC with correct pointwise definition using functional derivative limit. Domain of validity (flat spacetime and locally stationary null surfaces in curved space with θ|_p=0, dθ/dλ|_p=0, σ_{ab}|_p=0) matches Fu, Koeller, Marolf (arXiv:1706.01572). Sources correctly include all three major proof frameworks (free fields: 1509.02542; holographic: 1512.06109; general QFT via modular theory: 1706.09432) plus curved space conditions. Type 'verifiable' is correct (mathematical theorem in proven regimes). Refutation condition is well-posed. Confidence 0.95 is justified by multiple independent proofs.",
+  "created_at": "2026-12-14T20:40:36+00:00",
+  "updated_at": "2026-12-14T20:40:36+00:00",
+  "builds_on": [
+   "F0185",
+   "F0193"
+  ],
+  "needed_by": [
+   "F0218",
+   "F0219"
+  ],
+  "history": [
+   {
+    "cycle": 72,
+    "event": "created as supported",
+    "reason": "Precise mathematical formulation of QNEC with correct pointwise definition using functional derivative limit. Domain of validity (flat spacetime and locally stationary null surfaces in curved space with θ|_p=0, dθ/dλ|_p=0, σ_{ab}|_p=0) matches Fu, Koeller, Marolf (arXiv:1706.01572). Sources correctly include all three major proof frameworks (free fields: 1509.02542; holographic: 1512.06109; general QFT via modular theory: 1706.09432) plus curved space conditions. Type 'verifiable' is correct (mathematical theorem in proven regimes). Refutation condition is well-posed. Confidence 0.95 is justified by multiple independent proofs.",
+    "at": "2026-12-14T20:40:36+00:00"
+   },
+   {
+    "cycle": 72,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0193",
+    "at": "2026-12-14T20:40:36+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0218",
+  "cycle": 72,
+  "task_id": "T55",
+  "statement": "The Quantum Null Energy Condition (QNEC) is proven across three distinct quantum field theory regimes: (1) Free and superrenormalizable bosonic field theories on stationary null surfaces (Rindler horizons) by Bousso, Fisher, Koeller, Leichenauer, and Wall (2015, arXiv:1509.02542) using replica tricks and modular Hamiltonians; (2) Holographic CFTs at leading order in 1/N with Einstein gravity duals in flat space by Koeller and Leichenauer (2015, arXiv:1512.06109) using bulk HRRT minimal surface variations; and (3) Arbitrary unitary relativistic QFTs in flat space by Balakrishnan, Faulkner, Khandker, and Wang (2017, arXiv:1706.09432) using Tomita-Takesaki modular theory, modular inclusions, and causality in modular time. In curved spacetimes, QNEC is finite and scheme-independent under local stationarity conditions (θ|_p = 0, dθ/dλ|_p = 0, σ_{ab}|_p = 0) for d ≤ 3, with additional derivative constraints for d = 4, 5 (Fu, Koeller, Marolf 2017, arXiv:1706.01572).",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "Discovery of a mathematical error in the modular theory proof of Balakrishnan et al. (2017) or the holographic derivation of Koeller & Leichenauer (2015) that invalidates the inequality for physical states.",
+  "evidence": "Tool-verified literature analysis of arXiv:1509.02542, arXiv:1512.06109, arXiv:1706.09432, and arXiv:1706.01572 confirming the explicit mathematical structures and domain conditions used in each proof framework.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/1509.02542v2",
+   "http://arxiv.org/abs/1512.06109v2",
+   "http://arxiv.org/abs/1706.09432v2",
+   "http://arxiv.org/abs/1706.01572v5"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate summary of three distinct proof regimes: (1) free/superrenormalizable on Rindler horizons via replica tricks (1509.02542); (2) holographic large-N CFTs via HRRT surfaces (1512.06109); (3) general unitary relativistic QFTs via Tomita-Takesaki modular theory (1706.09432). Curved space dimensional conditions (d≤3 natural finiteness, d=4,5 require additional derivative constraints) correctly quoted from Fu et al. (1706.01572 abstract). All sources tool-verified via arxiv_search. Type 'verifiable' appropriate for factual claims about proof coverage. Confidence 0.95 warranted.",
+  "created_at": "2026-12-14T20:40:36+00:00",
+  "updated_at": "2026-12-14T20:40:36+00:00",
+  "builds_on": [
+   "F0193",
+   "F0217"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 72,
+    "event": "created as supported",
+    "reason": "Accurate summary of three distinct proof regimes: (1) free/superrenormalizable on Rindler horizons via replica tricks (1509.02542); (2) holographic large-N CFTs via HRRT surfaces (1512.06109); (3) general unitary relativistic QFTs via Tomita-Takesaki modular theory (1706.09432). Curved space dimensional conditions (d≤3 natural finiteness, d=4,5 require additional derivative constraints) correctly quoted from Fu et al. (1706.01572 abstract). All sources tool-verified via arxiv_search. Type 'verifiable' appropriate for factual claims about proof coverage. Confidence 0.95 warranted.",
+    "at": "2026-12-14T20:40:36+00:00"
+   },
+   {
+    "cycle": 72,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0217, F0193",
+    "at": "2026-12-14T20:40:36+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0219",
+  "cycle": 72,
+  "task_id": "T55",
+  "statement": "The Quantum Focusing Conjecture (QFC; Bousso, Fisher, Leichenauer, Wall 2015, arXiv:1506.02669) proposes that for any codimension-2 surface Σ and orthogonal null geodesic congruence N, the quantum expansion Θ(y), defined as the functional rate of change of generalized entropy S_{gen} = Area(Σ)/(4Għ) + S_{out} per unit transverse area: Θ(y) ≡ (4Għ / √h(y)) (δ S_{gen} / δ V(y)) = θ(y) + (4Għ / √h(y)) (δ S_{out} / δ V(y)), is non-increasing along any generator of N, enforcing dΘ(y)/dλ ≤ 0. Substituting the classical Raychaudhuri expansion derivative dθ/dλ = - (1/(d-2)) θ² - σ_{ab} σ^{ab} - 8πG ⟨T_{kk}⟩ into dΘ/dλ ≤ 0 and taking the flat-space / zero-gravity limit G → 0 (where θ → 0 and σ_{ab} → 0) directly yields 0 ≥ -8πG ⟨T_{kk}⟩ + 4Għ S''_{out}, which simplifies to ⟨T_{kk}⟩ ≥ (ħ / 2π) S''_{out}, proving that QNEC is the non-gravitational QFT limit of QFC.",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A semiclassical gravity configuration satisfying Einstein's equations perturbatively where dΘ(y)/dλ > 0, or a mathematical proof showing that the G → 0 limit of dΘ(y)/dλ ≤ 0 does not yield ⟨T_{kk}⟩ ≥ (ħ / 2π) S''_{out}.",
+  "evidence": "Tool-verified abstract and text analysis of Bousso, Fisher, Leichenauer, Wall (2015, arXiv:1506.02669) and Ben-Dayan (2023, arXiv:2310.14396) demonstrating the exact definition of quantum expansion Θ(y) and the mathematical limit G → 0 reducing QFC to QNEC.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/1506.02669v1",
+   "http://arxiv.org/abs/2310.14396v1"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct statement of Quantum Focusing Conjecture with precise definition of quantum expansion Θ(y) = θ(y) + (4Għ/√h) δS_out/δV(y). The G→0 limit derivation is mathematically sound: Raychaudhuri equation dθ/dλ = -θ²/(d-2) - σ² - 8πG⟨T_kk⟩; on stationary surfaces θ→0, σ→0, dΘ/dλ ≤ 0 gives 0 ≥ -8πG⟨T_kk⟩ + 4Għ S''_out → ⟨T_kk⟩ ≥ (ħ/2π)S''_out. Sources: primary QFC paper (1506.02669) and Ben-Dayan (2310.14396) both tool-verified. Type 'verifiable' correct for mathematical derivation. Confidence 0.93 appropriate (QFC is conjecture but the limit relation is proven).",
+  "created_at": "2026-12-14T20:40:36+00:00",
+  "updated_at": "2026-12-14T20:40:36+00:00",
+  "builds_on": [
+   "F0184",
+   "F0192",
+   "F0217"
+  ],
+  "needed_by": [
+   "F0220",
+   "F0221"
+  ],
+  "history": [
+   {
+    "cycle": 72,
+    "event": "created as supported",
+    "reason": "Correct statement of Quantum Focusing Conjecture with precise definition of quantum expansion Θ(y) = θ(y) + (4Għ/√h) δS_out/δV(y). The G→0 limit derivation is mathematically sound: Raychaudhuri equation dθ/dλ = -θ²/(d-2) - σ² - 8πG⟨T_kk⟩; on stationary surfaces θ→0, σ→0, dΘ/dλ ≤ 0 gives 0 ≥ -8πG⟨T_kk⟩ + 4Għ S''_out → ⟨T_kk⟩ ≥ (ħ/2π)S''_out. Sources: primary QFC paper (1506.02669) and Ben-Dayan (2310.14396) both tool-verified. Type 'verifiable' correct for mathematical derivation. Confidence 0.93 appropriate (QFC is conjecture but the limit relation is proven).",
+    "at": "2026-12-14T20:40:36+00:00"
+   },
+   {
+    "cycle": 72,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0217, F0192",
+    "at": "2026-12-14T20:40:36+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0220",
+  "cycle": 72,
+  "task_id": "T55",
+  "statement": "The Quantum Focusing Conjecture unifies modern quantum spacetime entropy bounds into a single local differential principle: (1) Quantum Bousso Bound: Integrating dΘ/dλ ≤ 0 along a light-sheet from Σ₁ to Σ₂ yields S_{out} ≤ (A(Σ₁) - A(Σ₂)) / (4Għ), generalizing the classical Bousso bound (F0184, F0187) to states that violate the Null Energy Condition; (2) Generalized Second Law (GSL): Applied to black hole event horizons or stationary null surfaces where classical expansion θ ≥ 0, QFC enforces d S_{gen} / dλ ≥ 0, providing the local differential form of the GSL (F0193); (3) Quantum Extremal Surfaces (QES) and Islands: Surfaces where the quantum expansion vanishes identically (Θ(y) = 0 ⇔ δ S_{gen} / δ V(y) = 0) define quantum extremal surfaces; QFC guarantees that QES boundaries dynamically anchor stable entanglement wedges in AdS/CFT holography and the quantum island formula (F0198).",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A semiclassical counterexample where a quantum light-sheet violates S_{out} ≤ ΔA / (4Għ) despite dΘ/dλ ≤ 0, or a proof that Θ = 0 does not coincide with the QES stationarity condition δ S_{gen} / δ V = 0.",
+  "evidence": "Derived from the QFC framework established by Bousso et al. (2015, arXiv:1506.02669) and its applications to quantum extremal surfaces (Engelhardt & Wall 2015, arXiv:1408.3203) and replica wormhole island formulas (Almheiri et al. 2019, arXiv:1905.08762).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/1506.02669v1",
+   "http://arxiv.org/abs/1408.3203v3",
+   "http://arxiv.org/abs/1905.08762v3"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correctly identifies structural unification: (1) Quantum Bousso Bound from integrating dΘ/dλ ≤ 0, generalizing classical bound to NEC-violating states; (2) GSL as dS_gen/dλ ≥ 0 on horizons where classical θ ≥ 0 (Engelhardt & Wall 1408.3203 show QFC implies GSL); (3) QES defined by Θ=0 ⇔ δS_gen/δV=0, anchoring island formula (Almheiri et al. 1905.08762). Minor imprecision: 'QFC enforces dS_gen/dλ ≥ 0' oversimplifies the logical relation (QFC is local dΘ/dλ ≤ 0; GSL is integrated dS_gen/dλ ≥ 0; implication requires additional conditions), but the core structural claim is accurate per literature. Sources verified. Type 'verifiable' appropriate. Confidence 0.93 reasonable.",
+  "created_at": "2026-12-14T20:40:36+00:00",
+  "updated_at": "2026-12-14T20:40:36+00:00",
+  "builds_on": [
+   "F0184",
+   "F0185",
+   "F0187",
+   "F0193",
+   "F0198",
+   "F0219"
+  ],
+  "needed_by": [
+   "F0221"
+  ],
+  "history": [
+   {
+    "cycle": 72,
+    "event": "created as supported",
+    "reason": "Correctly identifies structural unification: (1) Quantum Bousso Bound from integrating dΘ/dλ ≤ 0, generalizing classical bound to NEC-violating states; (2) GSL as dS_gen/dλ ≥ 0 on horizons where classical θ ≥ 0 (Engelhardt & Wall 1408.3203 show QFC implies GSL); (3) QES defined by Θ=0 ⇔ δS_gen/δV=0, anchoring island formula (Almheiri et al. 1905.08762). Minor imprecision: 'QFC enforces dS_gen/dλ ≥ 0' oversimplifies the logical relation (QFC is local dΘ/dλ ≤ 0; GSL is integrated dS_gen/dλ ≥ 0; implication requires additional conditions), but the core structural claim is accurate per literature. Sources verified. Type 'verifiable' appropriate. Confidence 0.93 reasonable.",
+    "at": "2026-12-14T20:40:36+00:00"
+   },
+   {
+    "cycle": 72,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0219, F0193",
+    "at": "2026-12-14T20:40:36+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0221",
+  "cycle": 72,
+  "task_id": "T55",
+  "statement": "The theoretical status of the Quantum Focusing Conjecture in semiclassical gravity is characterized by three structural boundaries: (1) Smearing and Regularization Constraints: Pointwise functional second variations δ² S_{out} / δ V(y)² suffer from local UV cutoff dependencies or contact-term divergences, requiring spatial smearing along null slices or discrete max-entropy non-expansion formulations (Bousso & Tabor 2024, arXiv:2410.18192); (2) Higher-Derivative Gravity Extensions: In gravity theories with higher-curvature terms (e.g. Gauss-Bonnet or quadratic gravity), the Area / (4Għ) term in S_{gen} must be replaced by the Dong/Dong-Camps-Wall generalized entropy functional, requiring smeared quantum expansion scales above the higher-derivative cutoff length to preserve QFC (Kanai et al. 2024, arXiv:2405.01296); (3) Quantum Gravity Generalization: While QNEC is a fully proven theorem of flat-space QFT, QFC remains a conjecture at O(G⁰) and O(G¹) in semiclassical gravity, whose exact non-perturbative proof in non-holographic bulk quantum gravity remains open.",
+  "type": "conceptual",
+  "confidence": 0.88,
+  "refutation_condition": "A complete non-perturbative proof of QFC in non-holographic quantum gravity, or a physical setup in semiclassical higher-derivative gravity where no choice of entropy functional or smearing scale satisfies dΘ/dλ ≤ 0.",
+  "evidence": "Synthesized from literature evaluating QFC smearing regulators (Bousso & Tabor 2024, arXiv:2410.18192), higher-derivative gravitational cutoff scales (Kanai et al. 2024, arXiv:2405.01296), and semiclassical entropy functional expansions (Dong 2014, Camps 2014).",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/2410.18192v3",
+   "http://arxiv.org/abs/2405.01296v1",
+   "http://arxiv.org/abs/1506.02669v1"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate conceptual assessment of three theoretical boundaries: (1) smearing/regularization needs (Bousso & Tabor 2410.18192); (2) higher-derivative gravity requires Dong entropy functional and smearing above cutoff (Kanai et al. 2405.01296); (3) QNEC is proven theorem, QFC remains conjecture in semiclassical gravity. Correctly typed 'conceptual' (Constitution Rule 4: theoretical status assessment is conceptual). Sources tool-verified for first two; third is established consensus. Refutation conditions well-posed. Confidence 0.88 appropriate for synthesis of open frontiers.",
+  "created_at": "2026-12-14T20:40:36+00:00",
+  "updated_at": "2026-12-14T20:40:36+00:00",
+  "builds_on": [
+   "F0193",
+   "F0198",
+   "F0219",
+   "F0220"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 72,
+    "event": "created as conceptual",
+    "reason": "Accurate conceptual assessment of three theoretical boundaries: (1) smearing/regularization needs (Bousso & Tabor 2410.18192); (2) higher-derivative gravity requires Dong entropy functional and smearing above cutoff (Kanai et al. 2405.01296); (3) QNEC is proven theorem, QFC remains conjecture in semiclassical gravity. Correctly typed 'conceptual' (Constitution Rule 4: theoretical status assessment is conceptual). Sources tool-verified for first two; third is established consensus. Refutation conditions well-posed. Confidence 0.88 appropriate for synthesis of open frontiers.",
+    "at": "2026-12-14T20:40:36+00:00"
+   },
+   {
+    "cycle": 72,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0219, F0220, F0193",
+    "at": "2026-12-14T20:40:36+00:00"
    }
   ]
  }
