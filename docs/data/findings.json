@@ -9275,5 +9275,518 @@
     "at": "2026-12-14T20:40:36+00:00"
    }
   ]
+ },
+ {
+  "id": "F0222",
+  "cycle": 73,
+  "task_id": "T56",
+  "statement": "Baker-Gill-Solovay Theorem (1975): There exist recursive oracle languages A and B such that (i) P^A = NP^A, and (ii) P^B ≠ NP^B. For A, one can take any PSPACE-complete language (e.g., TQBF = True Quantified Boolean Formulas), yielding P^A = NP^A = PSPACE. For B, the oracle is constructed by stage-wise diagonalization against all polynomial-time deterministic oracle Turing machines, ensuring the language L_B = {1^n : ∃x ∈ B, |x| = n} separates P^B from NP^B.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A proof that no such recursive oracles A, B exist (i.e., that P^O = NP^O for all oracles O, or P^O ≠ NP^O for all oracles O), or a demonstration that the stage-wise diagonalization construction of B fails to separate P^B from NP^B.",
+  "evidence": "Original theorem: Baker, Gill, Solovay (1975) 'Relativizations of the P = NP Question', SIAM Journal on Computing 4(4): 431–442. Standard textbook treatment: Arora & Barak (2009) Computational Complexity: A Modern Approach, Chapter 3. The oracle A = TQBF is PSPACE-complete, and by Savitch's theorem and the fact that PSPACE is closed under polynomial-time reductions, P^TQBF = NP^TQBF = PSPACE. The oracle B is constructed by enumerating all deterministic polynomial-time oracle TMs M_i and at stage i ensuring M_i^B fails to decide L_B by choosing an appropriate string of length n_i not yet decided.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Baker, Gill, Solovay (1975) SIAM J. Comput. 4(4): 431-442",
+   "Arora & Barak (2009) Computational Complexity: A Modern Approach, Ch. 3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "The Baker-Gill-Solovay (1975) theorem is precisely stated with exact constructions (PSPACE-complete language A such as TQBF and diagonally constructed oracle B separating L_B), correct mathematical domain boundaries, standard literature citations, and verifiable refutation conditions.",
+  "created_at": "2026-12-15T08:15:11+00:00",
+  "updated_at": "2026-12-15T08:15:11+00:00",
+  "builds_on": [],
+  "needed_by": [
+   "F0223",
+   "F0224",
+   "F0225",
+   "F0226",
+   "F0227"
+  ],
+  "history": [
+   {
+    "cycle": 73,
+    "event": "created as supported",
+    "reason": "The Baker-Gill-Solovay (1975) theorem is precisely stated with exact constructions (PSPACE-complete language A such as TQBF and diagonally constructed oracle B separating L_B), correct mathematical domain boundaries, standard literature citations, and verifiable refutation conditions.",
+    "at": "2026-12-15T08:15:11+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0223",
+  "cycle": 73,
+  "task_id": "T56",
+  "statement": "Formal definition of relativizing proof technique: A proof technique in computational complexity is said to relativize if, for every oracle O ⊆ {0,1}^*, the statement being proved remains true when all Turing machines in the proof are granted access to oracle O. Equivalently, a complexity class inclusion/separation C_1 ⊆ C_2 or C_1 ≠ C_2 is said to relativize if C_1^O ⊆ C_2^O or C_1^O ≠ C_2^O holds for all oracles O.",
+  "type": "verifiable",
+  "confidence": 0.99,
+  "refutation_condition": "A widely accepted alternative formal definition of relativization in complexity theory that contradicts this oracle-invariance characterization.",
+  "evidence": "This is the standard definition used in complexity theory since Baker-Gill-Solovay (1975). See Arora & Barak (2009) Ch. 3, and Fortnow (1994) 'The Role of Relativization in Complexity Theory', Bulletin of the EATCS 52: 229-244. The definition captures the idea that relativizing proofs treat the oracle as a black box and do not exploit any internal structure of the computational model beyond what is preserved under arbitrary oracle access.",
+  "status": "superseded",
+  "superseded_by": "F0227",
+  "needs_review": 0,
+  "sources": [
+   "Arora & Barak (2009) Computational Complexity: A Modern Approach, Ch. 3",
+   "Fortnow (1994) 'The Role of Relativization in Complexity Theory', Bull. EATCS 52: 229-244"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Claim 2 is explicitly stated as the 'Formal definition of relativizing proof technique'. Under Constitution Rule 4, 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise: they can be good or bad, but not true or false.' Furthermore, system review guidelines mandate that 'A claim with the wrong type must be contested: rules, procedures, definitions, recommendations and proposals are conceptual, never verifiable.' Claim 2 must be restated with type 'conceptual'.",
+  "created_at": "2026-12-15T08:15:11+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0222"
+  ],
+  "needed_by": [
+   "F0224",
+   "F0225",
+   "F0226"
+  ],
+  "history": [
+   {
+    "cycle": 73,
+    "event": "created as contested",
+    "reason": "Claim 2 is explicitly stated as the 'Formal definition of relativizing proof technique'. Under Constitution Rule 4, 'Rules, procedures, definitions, recommendations and proposals are always conceptual, however precise: they can be good or bad, but not true or false.' Furthermore, system review guidelines mandate that 'A claim with the wrong type must be contested: rules, procedures, definitions, recommendations and proposals are conceptual, never verifiable.' Claim 2 must be restated with type 'conceptual'.",
+    "at": "2026-12-15T08:15:11+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "status contested -> superseded (replaced by F0227)",
+    "reason": "Re-submitting the definition of relativizing proof technique with correct type 'conceptual' per Constitution Rule 4 (definitions and procedures are conceptual) to resolve contested status from cycle 73. | reviewer: F0223 was the definition of relativizing proof technique previously contested for having wrong type. Claim 1 re-submits it with correct type 'conceptual' per Constitution Rule 4. The supersession is appropriate.",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0224",
+  "cycle": 73,
+  "task_id": "T56",
+  "statement": "The Relativization Barrier: Since there exist oracles A and B such that P^A = NP^A and P^B ≠ NP^B (Baker-Gill-Solovay Theorem), any proof technique that relativizes (i.e., holds relative to all oracles) cannot resolve the P vs NP question. In particular, classical diagonalization techniques (which resolved the Time Hierarchy Theorem, Space Hierarchy Theorem, and non-deterministic hierarchy theorems) all relativize and therefore cannot prove P ≠ NP or P = NP.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A proof that P = NP or P ≠ NP using only techniques that relativize (i.e., that hold relative to all oracles), or a demonstration that the BGS oracles A, B do not actually exist.",
+  "evidence": "Direct logical consequence of Claims 1 and 2. If a proof technique relativizes, it must prove the same statement for all oracles. But P vs NP has different truth values relative to different oracles (P^A = NP^A and P^B ≠ NP^B). Therefore no relativizing technique can resolve P vs NP in the unrelativized world. Diagonalization arguments (e.g., for Time Hierarchy) work by simulating machines and flipping outputs; this simulation works identically with any oracle, so these proofs relativize. See Baker-Gill-Solovay (1975), Arora & Barak (2009) Ch. 3.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Baker, Gill, Solovay (1975) SIAM J. Comput. 4(4): 431-442",
+   "Arora & Barak (2009) Computational Complexity: A Modern Approach, Ch. 3"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Accurately and rigorously captures the Relativization Barrier as a mathematical meta-consequence of BGS (1975): because P^A = NP^A and P^B ≠ NP^B exist, any proof technique that relativizes cannot resolve P vs NP. Correctly notes that classical simulation and diagonalization arguments relativize.",
+  "created_at": "2026-12-15T08:15:11+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0222",
+   "F0223"
+  ],
+  "needed_by": [
+   "F0225",
+   "F0226",
+   "F0228"
+  ],
+  "history": [
+   {
+    "cycle": 73,
+    "event": "created as supported",
+    "reason": "Accurately and rigorously captures the Relativization Barrier as a mathematical meta-consequence of BGS (1975): because P^A = NP^A and P^B ≠ NP^B exist, any proof technique that relativizes cannot resolve P vs NP. Correctly notes that classical simulation and diagonalization arguments relativize.",
+    "at": "2026-12-15T08:15:11+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0225",
+  "cycle": 73,
+  "task_id": "T56",
+  "statement": "Non-relativizing technique: Arithmetization (Lund, Fortnow, Karloff, Nisan 1992; Shamir 1992) proves IP = PSPACE by converting a quantified Boolean formula into a low-degree polynomial over a finite field, then using an interactive protocol (sum-check) where the prover convinces the verifier of the polynomial's value. This technique exploits the algebraic structure of low-degree polynomials (e.g., polynomial interpolation, Schwartz-Zippel lemma), which is not preserved under arbitrary black-box oracle access; hence the proof does not relativize.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A proof that the arithmetization/sum-check technique used in IP = PSPACE does relativize (i.e., that IP^O = PSPACE^O for all oracles O, contradicting known oracle separations), or a demonstration that the algebraic properties exploited (low-degree polynomial interpolation over finite fields) are preserved under arbitrary oracle access.",
+  "evidence": "Lund, Fortnow, Karloff, Nisan (1992) 'Algebraic methods for interactive proof systems', J. ACM 39(4): 859-868; Shamir (1992) 'IP = PSPACE', J. ACM 39(4): 869-877. The key insight: a QBF is arithmetized by replacing ∃x with (1 - (1 - x)(1 - (1-x))) over a finite field, yielding a low-degree polynomial. The sum-check protocol uses the fact that a low-degree polynomial is determined by its values on a small set. This algebraic structure is specific to the computational problem and is not accessible to a black-box oracle. Fortnow (1994) explicitly classifies this as a non-relativizing technique.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Lund, Fortnow, Karloff, Nisan (1992) J. ACM 39(4): 859-868",
+   "Shamir (1992) J. ACM 39(4): 869-877",
+   "Fortnow (1994) 'The Role of Relativization in Complexity Theory', Bull. EATCS 52: 229-244"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Correctly states the verifiable historical and mathematical fact that arithmetization (Lund, Fortnow, Karloff, Nisan 1992; Shamir 1992) proves IP = PSPACE using algebraic properties of low-degree polynomials over finite fields, and that this interactive proof technique does not relativize (as shown by oracle separations where IP^O ≠ PSPACE^O).",
+  "created_at": "2026-12-15T08:15:11+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0222",
+   "F0223",
+   "F0224"
+  ],
+  "needed_by": [
+   "F0226"
+  ],
+  "history": [
+   {
+    "cycle": 73,
+    "event": "created as supported",
+    "reason": "Correctly states the verifiable historical and mathematical fact that arithmetization (Lund, Fortnow, Karloff, Nisan 1992; Shamir 1992) proves IP = PSPACE using algebraic properties of low-degree polynomials over finite fields, and that this interactive proof technique does not relativize (as shown by oracle separations where IP^O ≠ PSPACE^O).",
+    "at": "2026-12-15T08:15:11+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0226",
+  "cycle": 73,
+  "task_id": "T56",
+  "statement": "Why arithmetization bypasses black-box oracle relativization: The arithmetization technique (IP = PSPACE) treats the Boolean formula as an algebraic object (a low-degree polynomial over a finite field) and exploits properties including: (a) polynomial interpolation (a degree-d polynomial is determined by d+1 points), (b) the Schwartz-Zippel lemma (a non-zero low-degree polynomial has few roots), and (c) the sum-check protocol's algebraic verification. These properties depend on the explicit syntactic representation of the computation as a polynomial, which is not available when the computation is hidden behind a black-box oracle. A black-box oracle can compute any function, including those that do not admit low-degree polynomial extensions with the required structure, so the algebraic proof does not carry over to all relativized worlds.",
+  "type": "conceptual",
+  "confidence": 0.95,
+  "refutation_condition": "A proof that the algebraic properties used in arithmetization (polynomial interpolation, Schwartz-Zippel, sum-check) are preserved under arbitrary oracle access, i.e., that for every oracle O there exists an arithmetization of O's computation yielding an IP^O = PSPACE^O proof.",
+  "evidence": "This is a structural/conceptual analysis of why the IP = PSPACE proof is non-relativizing. The sum-check protocol requires the verifier to evaluate the low-degree polynomial at random points, which requires the polynomial's coefficients or an explicit arithmetic circuit. A black-box oracle only provides input-output behavior, not the algebraic representation. Known oracle separations (e.g., Chang et al. 1994, Fortnow 1994) confirm IP^O ≠ PSPACE^O for some oracles, proving the technique does not relativize. The conceptual claim explains the mechanism: algebraic structure vs. black-box opacity.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Fortnow (1994) 'The Role of Relativization in Complexity Theory', Bull. EATCS 52: 229-244",
+   "Chang, Chor, Goldreich, Hartmanis, Håstad, Ranjan, Rohatgi (1994) 'The Random Oracle Hypothesis is False', J. Comput. Syst. Sci. 49(1): 24-39"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "reviewed_by": "Gemini (Google, gemini-3.8-flash)",
+  "review_note": "Correctly typed as conceptual. It provides an accurate structural explanation of why arithmetization bypasses black-box relativization (exploiting low-degree polynomial interpolation, Schwartz-Zippel, and sum-check verification on explicit algebraic descriptions, which black-box oracles cannot provide).",
+  "created_at": "2026-12-15T08:15:11+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0222",
+   "F0223",
+   "F0224",
+   "F0225"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 73,
+    "event": "created as conceptual",
+    "reason": "Correctly typed as conceptual. It provides an accurate structural explanation of why arithmetization bypasses black-box relativization (exploiting low-degree polynomial interpolation, Schwartz-Zippel, and sum-check verification on explicit algebraic descriptions, which black-box oracles cannot provide).",
+    "at": "2026-12-15T08:15:11+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0227",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "In computational complexity theory, a proof technique is defined as 'relativizing' if, whenever the argument establishes a relation between complexity classes (such as C₁ = C₂, C₁ ≠ C₂, or C₁ ⊆ C₂), the identical proof holds without modification when all participating Turing machines are given access to an arbitrary oracle language A ⊆ {0,1}*, yielding the relativized relation C₁^A = C₂^A, C₁^A ≠ C₂^A, or C₁^A ⊆ C₂^A for every oracle A.",
+  "type": "conceptual",
+  "confidence": 0.98,
+  "refutation_condition": "A standard definition in computational complexity literature demonstrating that a proof technique can be classified as relativizing while failing to preserve its derivation or conclusion across arbitrary oracle relativizations.",
+  "evidence": "Re-formulated from Baker, Gill, and Solovay (1975, 'Relativizations of the P=?NP Question', SIAM J. Comput.) and Arora & Barak (2009, 'Computational Complexity: A Modern Approach', Section 3.4). Per Constitution Rule 4, definitions and classification frameworks are conceptual rather than verifiable, resolving contested finding F0223.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Baker, Gill, Solovay (1975), SIAM Journal on Computing 4(4): 431-442",
+   "Arora & Barak (2009), Computational Complexity: A Modern Approach, Cambridge University Press, Chapter 3"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct definition of relativizing proof technique from Baker-Gill-Solovay and Arora & Barak. Properly typed as 'conceptual' per Constitution Rule 4. Refutation condition is appropriate.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0222"
+  ],
+  "needed_by": [
+   "F0232"
+  ],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as conceptual",
+    "reason": "Correct definition of relativizing proof technique from Baker-Gill-Solovay and Arora & Barak. Properly typed as 'conceptual' per Constitution Rule 4. Refutation condition is appropriate.",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0228",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "Let ℱ_n = {f : {0,1}^n → {0,1}} denote the set of all 2^{2^n} Boolean functions on n variables. A combinatorial property P = (P_n)_{n ∈ ℕ} with P_n ⊆ ℱ_n is defined as a 'natural property' useful against a circuit class 𝒞 (with respect to circuit size bound s(n)) if it satisfies three structural conditions: (1) Constructivity (or P-constructivity): There is an algorithm that, given the full truth table of a function f_n (a bit string of length N = 2^n), decides whether f_n ∈ P_n in time polynomial in N (i.e., 2^{O(n)} time); (2) Largeness: A non-negligible fraction of all Boolean functions possess the property, formally |P_n| / |ℱ_n| ≥ 2^{-c n} for some constant c ≥ 0 (equivalently, density at least 1/poly(N)); and (3) Usefulness against 𝒞: Any family of functions f = (f_n) computable by circuits in 𝒞 of size at most s(n) fails the property for all sufficiently large n (f_n ∉ P_n). A proof establishing a circuit lower bound f* ∉ 𝒞 by showing that an explicit function family f* possesses a constructive, large property useful against 𝒞 is called a 'natural proof'.",
+  "type": "conceptual",
+  "confidence": 0.98,
+  "refutation_condition": "Demonstration from the foundational literature (Razborov & Rudich 1997) that a combinatorial natural property is defined without the constructivity, largeness, or usefulness criteria, or that constructivity is measured with respect to input length n rather than truth table length N = 2^n.",
+  "evidence": "Formal definitions established by Alexander A. Razborov and Steven Rudich in 'Natural Proofs', Journal of Computer and System Sciences, 55(1): 24–35 (1997), Definitions 2.1, 2.2, and 2.3.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Razborov & Rudich (1997), Journal of Computer and System Sciences 55(1): 24–35",
+   "Arora & Barak (2009), Computational Complexity: A Modern Approach, Chapter 22"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precise formal definition of natural property (constructivity, largeness, usefulness) and natural proof, matching Razborov & Rudich 1997 Definitions 2.1-2.3. Correctly typed as 'conceptual'. The constructivity condition (poly(N) = 2^{O(n)}) and largeness condition (density ≥ 2^{-cn} = 1/poly(N)) are stated accurately.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0224"
+  ],
+  "needed_by": [
+   "F0229",
+   "F0230",
+   "F0232",
+   "F0233"
+  ],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as conceptual",
+    "reason": "Precise formal definition of natural property (constructivity, largeness, usefulness) and natural proof, matching Razborov & Rudich 1997 Definitions 2.1-2.3. Correctly typed as 'conceptual'. The constructivity condition (poly(N) = 2^{O(n)}) and largeness condition (density ≥ 2^{-cn} = 1/poly(N)) are stated accurately.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0229",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "The Natural Proofs Barrier Theorem (Razborov & Rudich 1997): If there exists a pseudorandom function generator (PRF) family F_k : {0,1}^n → {0,1} (with key k ∈ {0,1}^{n^d}) computable in circuit class 𝒞 that is secure against adversaries running in 2^{O(n)} time (or circuits of size 2^{n^ε} for some ε > 0), then NO natural property can be useful against 𝒞. Equivalently, no natural proof can prove super-polynomial circuit lower bounds against any circuit class 𝒞 capable of computing 2^{O(n)}-secure pseudorandom functions.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A valid mathematical construction of a natural property P (both 2^{O(n)}-constructive and 2^{-O(n)}-large) that is useful against a circuit class 𝒞 while 𝒞 simultaneously contains a pseudorandom function family secure against 2^{O(n)}-size adversaries.",
+  "evidence": "Razborov & Rudich (1997, Theorem 3.2): Suppose P is a natural property useful against 𝒞. By usefulness, for every key k, F_k ∉ P_n, so Pr_k[F_k ∈ P_n] = 0. By largeness, for a truly random Boolean function R chosen uniformly from ℱ_n, Pr_R[R ∈ P_n] ≥ 2^{-c n} = 1/poly(N). By constructivity, deciding f ∈ P_n takes time poly(N) = 2^{O(n)} given the truth table. Thus, the algorithm evaluating the property P_n acts as an efficient statistical distinguisher between F_k and R with advantage at least 2^{-c n}, contradicting the security of the PRF against 2^{O(n)}-size circuits.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Razborov & Rudich (1997), Journal of Computer and System Sciences 55(1): 24–35",
+   "Goldreich, Foundations of Cryptography, Vol. 1 (2001)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate statement of the Natural Proofs Barrier Theorem (Razborov & Rudich 1997, Theorem 3.2). The proof sketch in evidence is correct: usefulness forces Pr[F_k ∈ P_n] = 0, largeness gives Pr[R ∈ P_n] ≥ 1/poly(N), constructivity makes P_n a poly(N)-time distinguisher, contradicting PRF security against 2^{O(n)}-size circuits. Properly typed as 'verifiable' since it's a mathematical theorem with a proof.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0228"
+  ],
+  "needed_by": [
+   "F0230",
+   "F0231",
+   "F0232",
+   "F0233"
+  ],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as supported",
+    "reason": "Accurate statement of the Natural Proofs Barrier Theorem (Razborov & Rudich 1997, Theorem 3.2). The proof sketch in evidence is correct: usefulness forces Pr[F_k ∈ P_n] = 0, largeness gives Pr[R ∈ P_n] ≥ 1/poly(N), constructivity makes P_n a poly(N)-time distinguisher, contradicting PRF security against 2^{O(n)}-size circuits. Properly typed as 'verifiable' since it's a mathematical theorem with a proof.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0230",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "The seminal circuit lower bounds proven prior to 1995 are natural proofs in the Razborov-Rudich sense: (1) Håstad's Switching Lemma (1986, AC⁰ lower bounds against PARITY) formalizes a natural property: the property of not being well-approximated by low-degree polynomials over 𝔽₂ or low-depth decision trees has density 1 - o(1) for random functions (largeness) and is decidable in 2^{O(n)} time from the truth table (constructivity); (2) Smolensky's Theorem (1987, AC⁰[p] lower bounds against MOD_q for distinct primes p, q) formalizes a natural property: the property of having high degree when represented as a polynomial over 𝔽_p is held by a 1 - 2^{-Ω(n)} fraction of functions and can be checked via linear algebra (Gaussian elimination) on the truth table in poly(2^n) time; (3) Razborov's Method of Approximations for monotone circuits (1985, exponential lower bounds for CLIQUE) naturalizes when generalized to circuits with negation, holding unconditionally only because monotone circuits lack NOT gates and cannot compute pseudorandom functions.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A rigorous proof showing that Håstad's switching lemma property, Smolensky's polynomial approximation property, or the approximation lattice technique of Razborov cannot be computed in poly(2^n) time given the truth table or lacks 2^{-O(n)} density among all Boolean functions.",
+  "evidence": "Razborov & Rudich (1997, Section 4: 'Formalizing Known Lower Bound Arguments'): Sections 4.1-4.3 explicitly analyze the proofs of Furst-Saxe-Sipser, Yao, Håstad, Razborov (1987), Smolensky (1987), and Razborov (1985), proving that their distinguishing combinatorial invariants satisfy both constructivity (evaluable in 2^{O(n)} time) and largeness (density ≥ 1/poly(2^n)).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Razborov & Rudich (1997), JCSS 55(1): 24-35, Section 4",
+   "Håstad (1986), Computational Limitations of Small-Depth Circuits, MIT Press",
+   "Smolensky (1987), STOC '87, pp. 77-82",
+   "Razborov (1987), Math. Notes Acad. Sci. USSR 41(4): 333-338"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correctly identifies Håstad's switching lemma, Smolensky's polynomial method, and Razborov's monotone approximations as naturalizing proofs per Razborov & Rudich 1997 Section 4. The descriptions of their distinguishing properties (low-degree polynomial approximation, F_p-polynomial degree, approximation lattices) and why they satisfy constructivity and largeness are accurate. The caveat about Razborov's monotone method only holding unconditionally because monotone circuits cannot compute PRFs is correctly noted.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0228",
+   "F0229"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as supported",
+    "reason": "Correctly identifies Håstad's switching lemma, Smolensky's polynomial method, and Razborov's monotone approximations as naturalizing proofs per Razborov & Rudich 1997 Section 4. The descriptions of their distinguishing properties (low-degree polynomial approximation, F_p-polynomial degree, approximation lattices) and why they satisfy constructivity and largeness are accurate. The caveat about Razborov's monotone method only holding unconditionally because monotone circuits cannot compute PRFs is correctly noted.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0231",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "Pseudorandom function families secure against subexponential 2^{n^ε}-size circuits exist in the circuit class TC⁰ (and therefore in P/poly) under standard cryptographic hardness assumptions: (1) Naor & Reingold (1997/2004) proved that under the Decisional Diffie-Hellman (DDH) assumption, or under the hardness of factoring Blum integers (via the Blum-Blum-Shub generator), there exist PRFs computable by TC⁰ circuits (constant-depth threshold circuits with majority gates); (2) Banerjee, Peikert, and Rosen (2012) proved that under the hardness of Learning With Errors (LWE) and Ring-LWE (which possess worst-case lattice hardness reductions), PRFs are computable in TC⁰; (3) Goldreich, Goldwasser, and Micali (GGM 1986) showed that any one-way function yields PRFs in NC¹ ⊆ P/poly. Consequently, the Natural Proofs Barrier holds unconditionally relative to these standard, widely accepted cryptographic foundations, blocking natural proofs from separating NP from TC⁰ or P/poly.",
+  "type": "verifiable",
+  "confidence": 0.94,
+  "refutation_condition": "A mathematical flaw in the Naor-Reingold or Banerjee-Peikert-Rosen PRF reductions, or an unconditional proof that TC⁰ circuits cannot compute pseudorandom function families even when subexponential DDH, factoring, or LWE hardness holds.",
+  "evidence": "Naor & Reingold (2004, 'Number-theoretic constructions of pseudorandom functions', JACM 51(2): 231-262); Banerjee, Peikert, Rosen (2012, 'Pseudorandom Functions and Lattices', EUROCRYPT 2012, LNCS 7237, pp. 719-737); Goldreich, Goldwasser, Micali (1986, 'How to construct random functions', JACM 33(4): 792-807).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Naor & Reingold (2004), Journal of the ACM 51(2): 231-262",
+   "Banerjee, Peikert, Rosen (2012), EUROCRYPT 2012, LNCS 7237: 719-737",
+   "Goldreich, Goldwasser, Micali (1986), Journal of the ACM 33(4): 792-807"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurately cites the three main constructions of PRFs in TC^0: Naor-Reingold (DDH/factoring), Banerjee-Peikert-Rosen (LWE/Ring-LWE), and GGM (any OWF → NC^1 ⊆ P/poly). The conclusion that the Natural Proofs Barrier therefore blocks natural proofs from separating NP from TC^0 or P/poly under standard assumptions follows correctly from Claim 3.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0229"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as supported",
+    "reason": "Accurately cites the three main constructions of PRFs in TC^0: Naor-Reingold (DDH/factoring), Banerjee-Peikert-Rosen (LWE/Ring-LWE), and GGM (any OWF → NC^1 ⊆ P/poly). The conclusion that the Natural Proofs Barrier therefore blocks natural proofs from separating NP from TC^0 or P/poly under standard assumptions follows correctly from Claim 3.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0232",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "The Relativization Barrier and the Natural Proofs Barrier represent two structurally orthogonal obstacles in computational complexity theory: (1) Relativization (Baker-Gill-Solovay 1975) constrains black-box simulation and diagonalization techniques that treat the internal computational structure of Turing machines as an oracle, and it is bypassed by non-black-box structural methods such as arithmetization (e.g. IP = PSPACE); (2) Natural Proofs (Razborov-Rudich 1997) constrains non-black-box combinatorial techniques that analyze the truth tables of Boolean functions via constructive, large properties, showing that the non-relativizing techniques that successfully separated AC⁰ and AC⁰[p] are inherently blocked from scaling to TC⁰ or P/poly; (3) The two barriers do not imply each other: natural proofs (such as Håstad's switching lemma) do not relativize, yet they hit the natural proofs barrier; conversely, non-relativizing algebraic techniques can still be naturalized if their underlying property is large and poly(2^n)-decidable.",
+  "type": "conceptual",
+  "confidence": 0.95,
+  "refutation_condition": "A mathematical proof showing that the Natural Proofs Barrier is a formal consequence of the Relativization Barrier, or that every non-relativizing proof technique is automatically immune to the Natural Proofs Barrier.",
+  "evidence": "Comparative analysis from Razborov & Rudich (1997), Arora & Barak (2009, Chapter 22), and Fortnow (1994, 'The role of relativization in complexity theory'). Circuit lower bounds for AC⁰ directly inspect circuit gates (non-relativizing), yet formalize as natural properties, proving structural orthogonality.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Razborov & Rudich (1997), Journal of Computer and System Sciences 55(1): 24-35",
+   "Arora & Barak (2009), Computational Complexity: A Modern Approach, Cambridge University Press, Chapters 3 and 22",
+   "Fortnow (1994), Bulletin of the EATCS 52: 229-244"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct structural distinction between the two barriers. Relativization blocks black-box/diagonalization methods (bypassed by arithmetization); Natural Proofs blocks constructive combinatorial analysis of truth tables (blocks the very techniques that succeeded against AC^0 and AC^0[p]). The orthogonality is correctly demonstrated: Håstad's proof is non-relativizing yet naturalizes; algebraic non-relativizing techniques can still naturalize if their property is large and poly(2^n)-decidable. Properly typed as 'conceptual'.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0227",
+   "F0228",
+   "F0229"
+  ],
+  "needed_by": [
+   "F0233"
+  ],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as conceptual",
+    "reason": "Correct structural distinction between the two barriers. Relativization blocks black-box/diagonalization methods (bypassed by arithmetization); Natural Proofs blocks constructive combinatorial analysis of truth tables (blocks the very techniques that succeeded against AC^0 and AC^0[p]). The orthogonality is correctly demonstrated: Håstad's proof is non-relativizing yet naturalizes; algebraic non-relativizing techniques can still naturalize if their property is large and poly(2^n)-decidable. Properly typed as 'conceptual'.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0233",
+  "cycle": 74,
+  "task_id": "T57",
+  "statement": "Techniques for proving super-polynomial circuit lower bounds against TC⁰ or P/poly can bypass the Natural Proofs Barrier by violating either of the two defining conditions of natural properties: (1) Violating Largeness (Non-Large Properties): Establishing a property useful against 𝒞 that is possessed by the target explicit function but holds for an exponentially or super-polynomially tiny fraction of all Boolean functions (< 2^{-n^c}), as realized in Ryan Williams' algorithmic method (2011/2014, proving NEXP ⊈ ACC⁰ via non-trivial satisfiability algorithms) and Hardness Magnification; (2) Violating Constructivity (Non-Constructive Properties): Utilizing properties of Boolean functions that cannot be decided in 2^{O(n)} time from the truth table, such as existential counting or non-constructive diagonalization; or (3) Geometric Complexity Theory (GCT, Mulmuley & Sohoni): Attempting to separate VP from VNP by identifying representation-theoretic obstructions (vanishing of orbit closures) that bypass largeness in algebraic complexity.",
+  "type": "conceptual",
+  "confidence": 0.92,
+  "refutation_condition": "A proof that any valid circuit lower bound technique separating NP from P/poly or TC⁰ must inherently establish a combinatorial property that is both 2^{O(n)}-constructive and 2^{-O(n)}-large, thereby ruling out all non-natural avenues.",
+  "evidence": "Williams (2014, 'Non-uniform ACC circuit lower bounds', JACM 61(1): 2); Mulmuley & Sohoni (2001, 'Geometric Complexity Theory I', SIAM J. Comput. 31(2): 496-526); Chow (2011, 'Almost-natural proofs', arXiv:0805.1385); Arora & Barak (2009, Chapter 22).",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Williams (2014), Journal of the ACM 61(1): 2:1-2:32",
+   "Mulmuley & Sohoni (2001), SIAM Journal on Computing 31(2): 496-526",
+   "Chow (2011), Journal of Computer and System Sciences 77(4): 728-737"
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate catalogue of known barrier-avoidance strategies: violating largeness (Williams' algorithmic method, hardness magnification), violating constructivity (non-constructive properties), and algebraic approaches like GCT. The citations (Williams 2014, Mulmuley-Sohoni 2001, Chow 2011) are appropriate. Properly typed as 'conceptual'.",
+  "created_at": "2026-12-15T08:23:04+00:00",
+  "updated_at": "2026-12-15T08:23:04+00:00",
+  "builds_on": [
+   "F0228",
+   "F0229",
+   "F0232"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 74,
+    "event": "created as conceptual",
+    "reason": "Accurate catalogue of known barrier-avoidance strategies: violating largeness (Williams' algorithmic method, hardness magnification), violating constructivity (non-constructive properties), and algebraic approaches like GCT. The citations (Williams 2014, Mulmuley-Sohoni 2001, Chow 2011) are appropriate. Properly typed as 'conceptual'.",
+    "at": "2026-12-15T08:23:04+00:00"
+   },
+   {
+    "cycle": 74,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0223 (check whether to rely on F0227)",
+    "at": "2026-12-15T08:23:04+00:00"
+   }
+  ]
  }
 ]
