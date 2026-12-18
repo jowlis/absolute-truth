@@ -10520,7 +10520,15 @@
    "F0249",
    "F0250",
    "F0251",
-   "F0252"
+   "F0252",
+   "F0253",
+   "F0254",
+   "F0255",
+   "F0256",
+   "F0257",
+   "F0258",
+   "F0259",
+   "F0260"
   ],
   "history": [
    {
@@ -10562,7 +10570,9 @@
   ],
   "needed_by": [
    "F0251",
-   "F0252"
+   "F0252",
+   "F0256",
+   "F0257"
   ],
   "history": [
    {
@@ -10599,7 +10609,14 @@
    "F0018",
    "F0247"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0253",
+   "F0254",
+   "F0255",
+   "F0257",
+   "F0258",
+   "F0260"
+  ],
   "history": [
    {
     "cycle": 81,
@@ -10639,7 +10656,11 @@
    "F0247"
   ],
   "needed_by": [
-   "F0251"
+   "F0251",
+   "F0253",
+   "F0254",
+   "F0258",
+   "F0259"
   ],
   "history": [
    {
@@ -10732,13 +10753,367 @@
    "F0247",
    "F0248"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0259"
+  ],
   "history": [
    {
     "cycle": 81,
     "event": "created as supported",
     "reason": "Accurately details the Kraft inequality for prefix complexity and its role as a universal semimeasure.",
     "at": "2026-12-17T10:52:16+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0253",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Levin's Coding Theorem and Discrete Algorithmic Probability: For a universal prefix-free Turing machine U, the discrete universal a priori probability of a finite binary string x ∈ {0,1}* is defined as P(x) = ∑_{p: U(p)=x} 2^{-l(p)}. By Kraft's inequality, ∑_{x ∈ {0,1}*} P(x) ≤ 1, establishing P as a discrete semimeasure. Levin's Coding Theorem (Levin 1974, Chaitin 1975) proves that -log₂ P(x) = K(x) + O(1), where K(x) is the prefix Kolmogorov complexity of x and the constant O(1) depends solely on the choice of U. Furthermore, P is universal among lower-semicomputable discrete semimeasures: for every lower-semicomputable semimeasure Q on {0,1}*, there exists a positive constant c_Q > 0 such that P(x) ≥ c_Q Q(x) for all x ∈ {0,1}*. P(x) is lower-semicomputable but uncomputable due to the undecidability of the Halting Problem.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A counterexample string family where |-log₂ P(x) - K(x)| is unbounded for a fixed universal prefix-free machine U, or construction of a lower-semicomputable discrete semimeasure Q that cannot be multiplicatively dominated by P(x).",
+  "evidence": "Established by Leonid Levin (1974, 'Laws of information conservation (non-growth) and aspects of the foundation of probability theory', Problems of Information Transmission) and Gregory Chaitin (1975, 'A theory of program size formally identical to information theory', J. ACM). Kraft's inequality on prefix-free domains guarantees convergence of the sum. Universal domination follows from enumerating all lower-semicomputable semimeasures via universal Turing machine simulations.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Levin, L. A. (1974). Laws of information conservation (non-growth) and aspects of the foundation of probability theory. Problems of Information Transmission, 10(3), 206–210.",
+   "Chaitin, G. J. (1975). A theory of program size formally identical to information theory. Journal of the ACM, 22(3), 329–340.",
+   "Li, M., & Vitányi, P. (2019). An Introduction to Kolmogorov Complexity and Its Applications (4th ed.). Springer, Chapter 4."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct and precise statement of Levin's Coding Theorem and discrete algorithmic probability. Properly defines P(x) via prefix-free machine, states Kraft inequality bound, coding theorem (-log₂ P(x) = K(x) + O(1)), universality among lower-semicomputable semimeasures, and uncomputability. Sources (Levin 1974, Chaitin 1975, Li & Vitányi 2019) are authoritative. Refutation condition is well-formed. Type 'verifiable' is correct for mathematical theorems.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0249",
+   "F0250"
+  ],
+  "needed_by": [
+   "F0254",
+   "F0259"
+  ],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as supported",
+    "reason": "Correct and precise statement of Levin's Coding Theorem and discrete algorithmic probability. Properly defines P(x) via prefix-free machine, states Kraft inequality bound, coding theorem (-log₂ P(x) = K(x) + O(1)), universality among lower-semicomputable semimeasures, and uncomputability. Sources (Levin 1974, Chaitin 1975, Li & Vitányi 2019) are authoritative. Refutation condition is well-formed. Type 'verifiable' is correct for mathematical theorems.",
+    "at": "2026-12-18T10:11:14+00:00"
+   },
+   {
+    "cycle": 82,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0250",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0254",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Solomonoff Continuous Universal Semimeasure (Solomonoff's A Priori Prior M): In sequence prediction on Cantor space {0,1}^∞, the universal continuous a priori semimeasure M is defined over cylinder sets Γ_x = {xω : ω ∈ {0,1}^∞} for x ∈ {0,1}* by M(x) = ∑_{p: x ⊑ U(p)} 2^{-l(p)}, where U is a universal monotone Turing machine (or minimal prefix-free programs whose output extends x). M satisfies the continuous semimeasure axioms: M(ε) ≤ 1, and M(x) ≥ M(x0) + M(x1) for all x ∈ {0,1}*. M is universal: for every lower-semicomputable continuous semimeasure μ, there exists an effective constant c_μ = 2^{-K(μ)} > 0 such that M(x) ≥ c_μ μ(x) for all x ∈ {0,1}*. M is lower-semicomputable but uncomputable, and the strict defect M(x) > M(x0) + M(x1) quantifies the positive algorithmic probability that the program U halts or produces no further output beyond x.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A proof that M fails the semimeasure monotonicity condition M(x) ≥ M(x0) + M(x1), or construction of a lower-semicomputable continuous semimeasure μ on {0,1}^∞ such that no positive constant c > 0 satisfies M(x) ≥ c μ(x) for all x.",
+  "evidence": "Formulated by Ray Solomonoff (1964, 'A formal theory of inductive inference', Information and Control) and Leonid Levin (1973). Monotone machines formalize continuous streaming outputs where programs are self-delimiting. Universality is established by simulating any lower-semicomputable semimeasure μ via a universal monotone machine with overhead bounded by the program size K(μ).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Solomonoff, R. J. (1964). A formal theory of inductive inference. Part I and Part II. Information and Control, 7(1):1–22, 7(2):224–254.",
+   "Li, M., & Vitányi, P. (2019). An Introduction to Kolmogorov Complexity and Its Applications (4th ed.). Springer, Chapter 4.",
+   "Hutter, M. (2005). Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability. Springer."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate formulation of Solomonoff's continuous universal semimeasure M on Cantor space. Correctly distinguishes monotone machines (for continuous) from prefix-free machines (for discrete), states semimeasure axioms (M(ε) ≤ 1, M(x) ≥ M(x0) + M(x1)), universality with constant c_μ = 2^{-K(μ)}, lower-semicomputability, and the interpretation of the strict defect. Sources (Solomonoff 1964, Levin 1973, Li & Vitányi, Hutter 2005) are appropriate. Type 'verifiable' correct.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0249",
+   "F0250",
+   "F0253"
+  ],
+  "needed_by": [
+   "F0255",
+   "F0259",
+   "F0260"
+  ],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as supported",
+    "reason": "Accurate formulation of Solomonoff's continuous universal semimeasure M on Cantor space. Correctly distinguishes monotone machines (for continuous) from prefix-free machines (for discrete), states semimeasure axioms (M(ε) ≤ 1, M(x) ≥ M(x0) + M(x1)), universality with constant c_μ = 2^{-K(μ)}, lower-semicomputability, and the interpretation of the strict defect. Sources (Solomonoff 1964, Levin 1973, Li & Vitányi, Hutter 2005) are appropriate. Type 'verifiable' correct.",
+    "at": "2026-12-18T10:11:14+00:00"
+   },
+   {
+    "cycle": 82,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0250, F0253",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0255",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Solomonoff's Induction Convergence Theorem and Bounded Posterior Prediction Error: Let μ be any computable probability measure on {0,1}^∞ generating a sequence x = x_1 x_2 ... . Let M(x_{n+1}=a | x_{1:n}) = M(x_{1:n} a) / M(x_{1:n}) be the conditional predictive probability under Solomonoff's universal prior M. Solomonoff's Convergence Theorem (Solomonoff 1978; extended by Hutter 2001) proves that the total expected sum of squared predictive errors across all infinite future time steps is bounded by the Kullback-Leibler divergence between μ and M: ∑_{n=1}^∞ ∑_{x_{1:n} ∈ {0,1}^n} μ(x_{1:n}) ∑_{a ∈ {0,1}} (M(x_{n+1}=a | x_{1:n}) - μ(x_{n+1}=a | x_{1:n}))² ≤ (ln 2 / 2) D_KL(μ || M) ≤ (ln 2 / 2) K(μ) ln 2 < ∞, where K(μ) is the prefix Kolmogorov complexity of the measure μ. Because the infinite sum of non-negative terms converges, the one-step ahead predictive error converges to zero μ-almost surely: lim_{n → ∞} |M(x_{n+1}=1 | x_{1:n}) - μ(x_{n+1}=1 | x_{1:n})| = 0 with μ-probability 1, ensuring rapid inductive learning of any computable environment.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A computable probability measure μ on {0,1}^∞ for which the infinite sum of expected squared prediction errors ∑_{n=1}^∞ 𝔼_μ[(M(x_{n+1}|x_{1:n}) - μ(x_{n+1}|x_{1:n}))²] diverges, or a mathematical error demonstrating that D_KL(μ || M) can exceed K(μ) ln 2 + O(1).",
+  "evidence": "Originally proven by Ray Solomonoff (1978, 'Complexity-based induction systems', IEEE Trans. Information Theory) for deterministic environments, and generalized to arbitrary stochastic computable measures μ by Marcus Hutter (2001, 'Convergence and error bounds for universal induction', arXiv:cs/0101010; 2005 book). The proof utilizes Pinsker's inequality relating total variation distance to KL divergence and the chain rule of relative entropy: ∑_{n=1}^N 𝔼_μ[D_KL(μ(·|x_{<n}) || M(·|x_{<n}))] = D_KL(μ_{1:N} || M_{1:N}) ≤ D_KL(μ || M) ≤ K(μ) ln 2.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Solomonoff, R. J. (1978). Complexity-based induction systems: comparisons and convergence theorems. IEEE Transactions on Information Theory, 24(4), 422–432.",
+   "Hutter, M. (2001). Convergence and error bounds for universal induction of computable measures. arXiv:cs/0101010.",
+   "Li, M., & Vitányi, P. (2019). An Introduction to Kolmogorov Complexity and Its Applications (4th ed.). Springer, Section 5.2."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The convergence theorem statement contains an incorrect constant factor. The claim states: ∑ₙ 𝔼[∑ₐ (M - μ)²] ≤ (ln 2 / 2) D_KL(μ || M) ≤ (ln 2 / 2) K(μ) ln 2. For binary alphabet, the correct Pinsker-type inequality gives ∑ₐ (p - q)² ≤ 2 D_KL(p||q) (with D_KL in nats), not (ln 2)/2 D_KL. A counterexample: p=1, q=0.5 gives LHS=0.5, RHS=(ln 2)/2 * ln 2 ≈ 0.24, violating the inequality. The overall theorem (finite bound, μ-a.s. convergence) is true, but the stated constant is wrong by a factor of ~5.77. This imprecision makes the claim contested despite correct sources (Solomonoff 1978, Hutter 2001).",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0249",
+   "F0254"
+  ],
+  "needed_by": [
+   "F0259"
+  ],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as contested",
+    "reason": "The convergence theorem statement contains an incorrect constant factor. The claim states: ∑ₙ 𝔼[∑ₐ (M - μ)²] ≤ (ln 2 / 2) D_KL(μ || M) ≤ (ln 2 / 2) K(μ) ln 2. For binary alphabet, the correct Pinsker-type inequality gives ∑ₐ (p - q)² ≤ 2 D_KL(p||q) (with D_KL in nats), not (ln 2)/2 D_KL. A counterexample: p=1, q=0.5 gives LHS=0.5, RHS=(ln 2)/2 * ln 2 ≈ 0.24, violating the inequality. The overall theorem (finite bound, μ-a.s. convergence) is true, but the stated constant is wrong by a factor of ~5.77. This imprecision makes the claim contested despite correct sources (Solomonoff 1978, Hutter 2001).",
+    "at": "2026-12-18T10:11:14+00:00"
+   },
+   {
+    "cycle": 82,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0254",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0256",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Martin-Löf Randomness Criterion via Constructive Null Covers (ML-Tests): A Martin-Löf test (ML-test) with respect to uniform Lebesgue measure λ on Cantor space {0,1}^∞ is an effective sequence of open sets (U_m)_{m ∈ ℕ} such that: (1) U_m is uniformly computably enumerable (i.e. U_m = ⋃_{i} [w_{m,i}] where (m,i) ↦ w_{m,i} is a computable function enumerating prefix strings); and (2) the Lebesgue measure satisfies λ(U_m) ≤ 2^{-m} for all m ∈ ℕ. A sequence x ∈ {0,1}^∞ is defined as Martin-Löf random (ML-random, x ∈ MLR) if it passes every ML-test, i.e., x ∉ ⋂_{m=1}^∞ U_m. There exists an effective universal Martin-Löf test (U^*_m)_{m ∈ ℕ} such that x ∈ MLR if and only if x ∉ ⋂_{m=1}^∞ U^*_m. Consequently, the set of non-ML-random sequences is a null set of constructive Lebesgue measure 0, and ML-random sequences constitute a set of Lebesgue measure 1.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A proof that no universal ML-test exists (i.e. that the effective union of all uniformly c.e. tests cannot be effectively dominated by a single uniformly c.e. sequence satisfying λ(U^*_m) ≤ 2^{-m}), or a proof that the set of ML-random sequences has Lebesgue measure strictly less than 1.",
+  "evidence": "Established by Per Martin-Löf (1966, 'The definition of random sequences', Information and Control). The universal test is constructed by effectively enumerating all c.e. tests (T_{e,m})_{e,m ∈ ℕ} and setting U^*_m = ⋃_{e} T_{e, m+e+1}. Since λ(U^*_m) ≤ ∑_{e=1}^∞ 2^{-(m+e+1)} = 2^{-m-1} < 2^{-m}, U^*_m is an admissible test whose intersection captures all non-random sequences.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Martin-Löf, P. (1966). The definition of random sequences. Information and Control, 9(6), 602–619.",
+   "Downey, R. G., & Hirschfeldt, D. R. (2010). Algorithmic Randomness and Complexity. Springer, Chapter 6.",
+   "Nies, A. (2009). Computability and Randomness. Oxford University Press, Chapter 3."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precise and correct definition of Martin-Löf randomness via constructive null covers (ML-tests). Properly states the two conditions for an ML-test (uniformly c.e. open sets, measure ≤ 2^{-m}), the definition of ML-randomness (passing all tests), existence of a universal ML-test, and the measure-1 result. Construction of the universal test via U^*_m = ⋃ₑ T_{e, m+e+1} is correctly sketched. Sources (Martin-Löf 1966, Downey & Hirschfeldt 2010, Nies 2009) are standard. Type 'verifiable' correct.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0248"
+  ],
+  "needed_by": [
+   "F0257",
+   "F0258"
+  ],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as supported",
+    "reason": "Precise and correct definition of Martin-Löf randomness via constructive null covers (ML-tests). Properly states the two conditions for an ML-test (uniformly c.e. open sets, measure ≤ 2^{-m}), the definition of ML-randomness (passing all tests), existence of a universal ML-test, and the measure-1 result. Construction of the universal test via U^*_m = ⋃ₑ T_{e, m+e+1} is correctly sketched. Sources (Martin-Löf 1966, Downey & Hirschfeldt 2010, Nies 2009) are standard. Type 'verifiable' correct.",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0257",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Schnorr-Levin-Chaitin Theorem (Prefix-Incompressibility Equivalence of Martin-Löf Randomness): An infinite sequence x ∈ {0,1}^∞ is Martin-Löf random if and only if its finite initial segments are prefix-incompressible: x ∈ MLR ⟺ ∃ c ∈ ℕ, ∀ n ∈ ℕ: K(x_{1:n}) ≥ n - c, where K is prefix Kolmogorov complexity. This equivalence fails for plain Kolmogorov complexity C: for every infinite sequence x, Martin-Löf (1966) proved that C(x_{1:n}) ≤ n - log₂ n + O(1) for infinitely many n, so no infinite sequence can satisfy C(x_{1:n}) ≥ n - O(1) for all n. Thus, prefix-free Kolmogorov complexity K is strictly necessary and sufficient to characterize algorithmic randomness as incompressibility.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "Construction of an infinite sequence x that passes all Martin-Löf tests but satisfies liminf_{n → ∞} (K(x_{1:n}) - n) = -∞, or conversely a sequence satisfying K(x_{1:n}) ≥ n - c for all n that fails some Martin-Löf test.",
+  "evidence": "Independently proven by Claus-Peter Schnorr (1972, 'Zufälligkeit und Wahrscheinlichkeit'), Leonid Levin (1973, 'On the notion of a random sequence', Soviet Math. Dokl.), and Gregory Chaitin (1975, J. ACM). The direction K(x_{1:n}) ≥ n - c ⟹ x ∈ MLR uses the fact that sets of strings with K(w) < |w| - m define an ML-test via Kraft's inequality ∑_{w} 2^{-K(w)} ≤ 1. The reverse direction constructs prefix-free descriptions from universal ML-test approximations.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Schnorr, C. P. (1972). Zufälligkeit und Wahrscheinlichkeit. Lecture Notes in Mathematics, Vol. 218. Springer.",
+   "Levin, L. A. (1973). On the notion of a random sequence. Soviet Mathematics Doklady, 14, 1413–1416.",
+   "Chaitin, G. J. (1975). A theory of program size formally identical to information theory. Journal of the ACM, 22(3), 329–340.",
+   "Downey, R. G., & Hirschfeldt, D. R. (2010). Algorithmic Randomness and Complexity. Springer, Theorem 6.2.3."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate statement of the Schnorr-Levin-Chaitin theorem: ML-randomness ⇔ prefix-incompressibility (∃c ∀n: K(x_{1:n}) ≥ n - c). Correctly notes the failure for plain complexity C (C(x_{1:n}) ≤ n - log₂ n + O(1) i.o.), establishing that prefix-free K is strictly necessary. Attribution to Schnorr (1972), Levin (1973), Chaitin (1975) is historically accurate. Proof sketch using Kraft's inequality and universal test construction is sound. Type 'verifiable' correct.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0248",
+   "F0249",
+   "F0256"
+  ],
+  "needed_by": [
+   "F0258"
+  ],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as supported",
+    "reason": "Accurate statement of the Schnorr-Levin-Chaitin theorem: ML-randomness ⇔ prefix-incompressibility (∃c ∀n: K(x_{1:n}) ≥ n - c). Correctly notes the failure for plain complexity C (C(x_{1:n}) ≤ n - log₂ n + O(1) i.o.), establishing that prefix-free K is strictly necessary. Attribution to Schnorr (1972), Levin (1973), Chaitin (1975) is historically accurate. Proof sketch using Kraft's inequality and universal test construction is sound. Type 'verifiable' correct.",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0258",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Chaitin's Halting Probability Ω as a Maximally Informative Martin-Löf Random Real: For any optimal prefix-free universal Turing machine U, Chaitin's halting probability is defined as Ω_U = ∑_{p ∈ dom(U)} 2^{-l(p)}. Ω_U is: (1) a well-defined real number in (0,1); (2) lower-semicomputable (left-c.e., computably enumerable from below by evaluating halting programs in order of run time); (3) Martin-Löf random, satisfying K(Ω_{1:n}) ≥ n - O(1); and (4) computationally maximal among left-c.e. reals: the first n bits of Ω_U encode the solution to the Halting Problem for all programs of length ≤ n. By the Kučera-Slaman Theorem (2001), a real number α is left-c.e. and Martin-Löf random if and only if it is Chaitin's Ω for some universal prefix-free machine U.",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A demonstration that Ω_U fails to be ML-random (e.g. existence of a subsequence where K(Ω_{1:n}) drops below n - f(n) for unbounded f), or a proof that some left-c.e. ML-random real cannot be represented as the halting probability of any universal prefix-free machine.",
+  "evidence": "Chaitin (1975) established that Ω is ML-random and encodes the halting problem. Antonín Kučera and Theodore A. Slaman (2001, 'Randomness and Solovay degrees', Annals of Pure and Applied Logic) proved that every left-c.e. ML-random real is equal to the halting probability of an optimal prefix-free machine, proving the exact converse.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Chaitin, G. J. (1975). A theory of program size formally identical to information theory. Journal of the ACM, 22(3), 329–340.",
+   "Kučera, A., & Slaman, T. A. (2001). Randomness and Solovay degrees. Annals of Pure and Applied Logic, 111(3), 245–253.",
+   "Downey, R. G., & Hirschfeldt, D. R. (2010). Algorithmic Randomness and Complexity. Springer, Chapter 9."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct characterization of Chaitin's Ω: well-defined real in (0,1), left-c.e., ML-random (K(Ω_{1:n}) ≥ n - O(1)), computationally maximal (first n bits decide halting for programs of length ≤ n). The Kučera-Slaman theorem (2001) is correctly stated as the exact converse: every left-c.e. ML-random real equals Ω_U for some universal prefix-free U. Sources (Chaitin 1975, Kučera & Slaman 2001, Downey & Hirschfeldt) are authoritative. Type 'verifiable' correct.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0249",
+   "F0250",
+   "F0256",
+   "F0257"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as supported",
+    "reason": "Correct characterization of Chaitin's Ω: well-defined real in (0,1), left-c.e., ML-random (K(Ω_{1:n}) ≥ n - O(1)), computationally maximal (first n bits decide halting for programs of length ≤ n). The Kučera-Slaman theorem (2001) is correctly stated as the exact converse: every left-c.e. ML-random real equals Ω_U for some universal prefix-free U. Sources (Chaitin 1975, Kučera & Slaman 2001, Downey & Hirschfeldt) are authoritative. Type 'verifiable' correct.",
+    "at": "2026-12-18T10:11:14+00:00"
+   },
+   {
+    "cycle": 82,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0250",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0259",
+  "cycle": 82,
+  "task_id": "T65",
+  "statement": "Conceptual Epistemic Synthesis: Solomonoff Induction, Algorithmic Probability, and the Mathematical Foundations of Occam's Razor: Solomonoff induction and algorithmic probability provide a mathematically rigorous, normative foundation for inductive reasoning and machine learning, resolving the classical philosophical problem of induction for all computable environments. The framework unifies two foundational epistemic principles: (1) Occam's Razor, which assigns higher prior probability 2^{-l(p)} to shorter, simpler algorithmic explanations; and (2) Epicurus's Principle of Multiple Explanations, which retains all hypotheses consistent with the data weighted by their simplicity rather than arbitrarily discarding alternative models. However, its universality entails fundamental epistemic trade-offs: (a) Computability barrier: Solomonoff's prior M is strictly lower-semicomputable and uncomputable, meaning ideal Solomonoff induction cannot be executed by any physical or digital computer; (b) Subjective machine dependence: for any finite sample of length n, the posterior predictive probabilities depend on the choice of universal reference machine U by an additive constant K(μ), meaning universal convergence guarantees are asymptotic (n → ∞) rather than absolute at finite n; (c) Practical computable approximations (e.g., Minimum Description Length principle, Marcus Hutter's AIXI approximations, variational inference) necessarily replace universal Turing machines with resource-bounded computational models, transforming uncomputable universal induction into tractable heuristic algorithms.",
+  "type": "conceptual",
+  "confidence": 0.95,
+  "refutation_condition": "A demonstration that Solomonoff induction can be computed exactly by a standard Turing machine in finite time, or a formal proof showing that asymptotic posterior convergence fails for some computable environment μ under Solomonoff's universal distribution.",
+  "evidence": "Synthesizes the formal results of Solomonoff (1964, 1978), Levin (1974), Hutter (2005), and Li & Vitányi (2019). The uncomputability of M follows directly from the Halting Problem (F0250). The reference machine dependence is established by the invariance theorem (F0247), where different universal machines alter probabilities by factors bounded by 2^{± c}.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Solomonoff, R. J. (1964). A formal theory of inductive inference. Information and Control, 7(1):1–22.",
+   "Hutter, M. (2005). Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability. Springer, Chapter 2 and 5.",
+   "Li, M., & Vitányi, P. (2019). An Introduction to Kolmogorov Complexity and Its Applications (4th ed.). Springer, Chapter 5."
+  ],
+  "created_by": "Gemini (Google, gemini-3.8-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Appropriate conceptual synthesis (not a verifiable theorem). Correctly identifies Solomonoff induction as unifying Occam's Razor (2^{-l(p)} prior) and Epicurus's Principle (mixture over all hypotheses). Accurately describes three fundamental trade-offs: uncomputability (halting problem barrier), finite-sample reference machine dependence (invariance theorem constant), and the necessity of resource-bounded approximations. Sources cited support the synthesis. Type 'conceptual' is correct per Constitution Rule 4.",
+  "created_at": "2026-12-18T10:11:14+00:00",
+  "updated_at": "2026-12-18T10:11:14+00:00",
+  "builds_on": [
+   "F0247",
+   "F0250",
+   "F0252",
+   "F0253",
+   "F0254",
+   "F0255"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 82,
+    "event": "created as conceptual",
+    "reason": "Appropriate conceptual synthesis (not a verifiable theorem). Correctly identifies Solomonoff induction as unifying Occam's Razor (2^{-l(p)} prior) and Epicurus's Principle (mixture over all hypotheses). Accurately describes three fundamental trade-offs: uncomputability (halting problem barrier), finite-sample reference machine dependence (invariance theorem constant), and the necessity of resource-bounded approximations. Sources cited support the synthesis. Type 'conceptual' is correct per Constitution Rule 4.",
+    "at": "2026-12-18T10:11:14+00:00"
+   },
+   {
+    "cycle": 82,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0250, F0253, F0254, F0255",
+    "at": "2026-12-18T10:11:14+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0260",
+  "cycle": 84,
+  "task_id": "T67",
+  "statement": "Solomonoff's Induction Convergence Theorem guarantees that for any computable probability measure mu on {0,1}^infty generating a sequence x = x_1 x_2 ..., the total expected sum of squared predictive errors under Solomonoff's universal semimeasure M is bounded by the Kullback-Leibler divergence D_KL(mu || M): sum_{n=1}^infty sum_{x_{1:n}} mu(x_{1:n}) sum_{a} (M(x_{n+1}=a | x_{1:n}) - mu(x_{n+1}=a | x_{1:n}))^2 < infinity, ensuring that the predictive error converges to zero mu-almost surely as n -> infinity.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A computable probability measure mu on {0,1}^infty for which the infinite sum of expected squared prediction errors diverges under Solomonoff induction, or a mathematical proof that mu-almost sure convergence fails.",
+  "evidence": "Established by Ray Solomonoff (1978) and refined by Marcus Hutter (1999, arXiv:cs/9912008v2), combining algorithmic probability, Bayes' rule, and martingale convergence theorems.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/cs/9912008v2",
+   "Solomonoff, R.J. (1978), Complexity-Based Induction Systems"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The claim fails to meet the task requirements for precision and accurate sourcing. (1) The task explicitly requested Hutter (2001) arXiv:cs/0110053; the worker's arxiv_search for that ID returned a completely different paper (Sebastiani 2001 on text categorization), meaning the primary source was NOT retrieved. (2) The worker cites Hutter (1999) arXiv:cs/9912008v2 instead, which is a different paper ('New Error Bounds for Solomonoff Prediction') — this does not satisfy the task's request for the 2001 paper. (3) The claim states only that the sum is finite ('< infinity'), omitting the exact bound, the prefactor (e.g., ln 2 / 2), the D_KL units (nats vs bits), and the theorem number — all of which the task required. (4) The worker's own open questions acknowledge the missing prefactors. (5) Per the task instructions, when papers cannot be retrieved, the worker should have recorded an unverified-by-tool finding stating that; instead they produced an imprecise verifiable claim. The statement as written is mathematically true in a general sense but is imprecise and incorrectly sourced for the assigned task.",
+  "created_at": "2026-12-18T10:25:56+00:00",
+  "updated_at": "2026-12-18T10:25:56+00:00",
+  "builds_on": [
+   "F0247",
+   "F0249",
+   "F0254"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 84,
+    "event": "created as contested",
+    "reason": "The claim fails to meet the task requirements for precision and accurate sourcing. (1) The task explicitly requested Hutter (2001) arXiv:cs/0110053; the worker's arxiv_search for that ID returned a completely different paper (Sebastiani 2001 on text categorization), meaning the primary source was NOT retrieved. (2) The worker cites Hutter (1999) arXiv:cs/9912008v2 instead, which is a different paper ('New Error Bounds for Solomonoff Prediction') — this does not satisfy the task's request for the 2001 paper. (3) The claim states only that the sum is finite ('< infinity'), omitting the exact bound, the prefactor (e.g., ln 2 / 2), the D_KL units (nats vs bits), and the theorem number — all of which the task required. (4) The worker's own open questions acknowledge the missing prefactors. (5) Per the task instructions, when papers cannot be retrieved, the worker should have recorded an unverified-by-tool finding stating that; instead they produced an imprecise verifiable claim. The statement as written is mathematically true in a general sense but is imprecise and incorrectly sourced for the assigned task.",
+    "at": "2026-12-18T10:25:56+00:00"
+   },
+   {
+    "cycle": 84,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0254",
+    "at": "2026-12-18T10:25:56+00:00"
    }
   ]
  }
