@@ -56,8 +56,10 @@ losing anything. Last updated: 2026-12-07.
   Nemotron 3 Ultra (NVIDIA, via NVIDIA's free API, backups Nemotron Super and Lightning).
   Rejected along the way: OpenRouter free pool (overloaded, 429), Mistral API (no free plan
   anymore), Kimi K3.1 Pro on NVIDIA (queued for minutes). `run.py --ping` compares models.
-- **Resource team:** Mistral Large 4 (via NVIDIA) and Gemma 4 31B (Gemini API, separate free
-  quota). Separate from the truth team at the owner's request; its work is private to the
+- **Resource team:** Qwen 4 35B (Alibaba, via NVIDIA) and Gemma 4 31B (Gemini API, separate free
+  quota). Mistral Large 4 (via NVIDIA) was used until NVIDIA removed it on 2026-12-16;
+  every resource run failed Dec 16-18 until it was replaced. Separate from the truth team
+  at the owner's request; its work is private to the
   owner; it publishes only updates that pass a truth-team accuracy check.
 - **Data was local** at first (owner's choice); it became public in the repository when the
   runs moved to the cloud, because everything in it was already on the website.
