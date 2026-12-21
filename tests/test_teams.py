@@ -36,7 +36,9 @@ class ResourceTeamTests(unittest.TestCase):
         self.assertEqual(len(secret.resource_proposals()), 1)
         updates = public.public_updates()
         self.assertEqual(len(updates), 1)
-        self.assertIn("Nemotron", updates[0]["checked_by"])               # other lab than Gemma
+        # The checker is a truth-team model from another lab than the update's writer.
+        writer_lab = updates[0]["written_by"].split("(")[1].split(",")[0]
+        self.assertNotIn(writer_lab, updates[0]["checked_by"])
         self.assertTrue((private / "latest_inbox.md").exists())
         self.assertTrue((private / "owner_notes.md").exists())
         self.assertTrue(list((private / "runs").glob("*/cycle_0001/transcript.json")))
