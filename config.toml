@@ -55,6 +55,9 @@ web_search = false                # no built-in search; uses Wikipedia/arXiv loo
 #   until 2026-12-21. From Dec 14 every request got "429 RESOURCE_EXHAUSTED: You exceeded
 #   your current quota" at the first call, although the team used only 1-3 requests a day.
 #   Replaced by MiniMax M3.1 Flash (answered in 1 s in the Dec 18 test).
+# - MiniMax M3.1 Flash (minimaxai/minimax-m3.1-flash, lab "MiniMax") was model D on Dec 21
+#   only: on its first real task it sent nothing for 5 minutes, 4 times in a row (timeout).
+#   Replaced by Step 5 Preview (StepFun), which answered in 11 s in the Dec 18 test.
 
 [models.C]
 label = "Qwen"
@@ -74,11 +77,11 @@ supports_tools = true
 web_search = false
 
 [models.D]
-label = "MiniMax"
-lab = "MiniMax"
+label = "Step"
+lab = "StepFun"
 provider = "openai_compatible"
 base_url = "https://integrate.api.nvidia.com/v1"   # NVIDIA's free developer API
-model = "minimaxai/minimax-m3.1-flash"
+model = "stepfun-ai/step-5-preview"
 key_env = "NVIDIA_API_KEY"
 input_price_per_mtok = 0.0
 output_price_per_mtok = 0.0
