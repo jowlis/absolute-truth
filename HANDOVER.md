@@ -56,11 +56,13 @@ losing anything. Last updated: 2026-12-07.
   Nemotron 3 Ultra (NVIDIA, via NVIDIA's free API, backups Nemotron Super and Lightning).
   Rejected along the way: OpenRouter free pool (overloaded, 429), Mistral API (no free plan
   anymore), Kimi K3.1 Pro on NVIDIA (queued for minutes). `run.py --ping` compares models.
-- **Resource team:** Qwen 4 35B (Alibaba, via NVIDIA) and Gemma 4 31B (Gemini API, separate free
-  quota). Mistral Large 4 (via NVIDIA) was used until NVIDIA removed it on 2026-12-16;
-  every resource run failed Dec 16-18 until it was replaced. Separate from the truth team
+- **Resource team:** Qwen 4 35B (Alibaba) and MiniMax M3.1 Flash (MiniMax), both via
+  NVIDIA's free API. Mistral Large 4 was used until NVIDIA removed it on 2026-12-16 (every
+  resource run failed Dec 16-18). Gemma 4 31B (Gemini API) was used until 2026-12-21: from
+  Dec 14 every Gemma request got "429 quota exceeded" at once, so no resource cycle was
+  recorded Dec 14-20 (cause on Google's side not confirmed). Separate from the truth team
   at the owner's request; its work is private to the
-  owner; it publishes only updates that pass a truth-team accuracy check.
+owner; it publishes only updates that pass a truth-team accuracy check.
 - **Data was local** at first (owner's choice); it became public in the repository when the
   runs moved to the cloud, because everything in it was already on the website.
 - **Runs in the cloud** daily. Gemini's free quota resets at midnight Pacific time
@@ -137,6 +139,11 @@ losing anything. Last updated: 2026-12-07.
   and the job hit its 2-hour limit). Since 2026-12-07 an empty reply is never sent back
   empty, a refused follow-up ends only that stage, a model too slow twice in a row is given
   up for the run, and the run step stops after 150 minutes so saving always has time.
+- Dec 20, 2026: NVIDIA refused Nemotron's first request with "400" (no reason given); the
+  run stopped and the backup start skipped itself, so no truth cycle that day. Since
+  2026-12-21 a refused request gets one more try, then the backup model; and a scheduled
+  start counts the day as done only if a cycle was recorded in the database since 08:00 UTC
+  (a failed run no longer blocks the backup start).
 
 ## Ideas raised but not decided
 

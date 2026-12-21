@@ -144,6 +144,22 @@ class Agent:
                     break                      # try a backup model instead
                 try:
                     reply = call()
+                except Rejected as e:
+                    # The provider refused the request as invalid (HTTP 400). On Dec 20, 2026
+                    # NVIDIA refused a normal first request once, with no reason given, and the
+                    # whole run stopped. So: one more try on the same model, then the backup
+                    # model. If every model refuses, the request itself is probably wrong, and
+                    # the error goes up to the caller as before.
+                    last_error = e
+                    if self.on_failure:
+                        self.on_failure(self, purpose, e)
+                    if isinstance(previous_error, Rejected) or attempt == attempts:
+                        break
+                    wait = waits[0]
+                    self.say(f"{self.cfg['model']}: request refused ({str(e)[:120]}); "
+                             f"trying once more in {wait} s")
+                    time.sleep(wait)
+                    continue
                 except (RateLimited, Transient) as e:
                     last_error = e
                     if self.on_failure:
@@ -164,7 +180,7 @@ class Agent:
                 return reply
 
             if not self._switch_to_backup():
-                if isinstance(last_error, DailyQuotaReached):
+                if isinstance(last_error, (DailyQuotaReached, Rejected)):
                     raise last_error
                 raise ProviderUnavailable(
                     f"{self.cfg['label']} kept failing on every model "

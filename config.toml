@@ -51,6 +51,10 @@ web_search = false                # no built-in search; uses Wikipedia/arXiv loo
 #   Used for the resource team until NVIDIA removed it on 2026-12-16 (every run failed).
 # - Replacement test on 2026-12-18 (--ping C): Qwen 4 35B 1 s, MiniMax M3.1 Flash 1 s,
 #   Step 5 Preview 11 s, GLM 5.3 Flash timed out after 300 s.
+# - Gemma 4 31B (gemma-4-31b-it, Google, provider "gemini", key GEMINI_API_KEY) was model D
+#   until 2026-12-21. From Dec 14 every request got "429 RESOURCE_EXHAUSTED: You exceeded
+#   your current quota" at the first call, although the team used only 1-3 requests a day.
+#   Replaced by MiniMax M3.1 Flash (answered in 1 s in the Dec 18 test).
 
 [models.C]
 label = "Qwen"
@@ -70,19 +74,20 @@ supports_tools = true
 web_search = false
 
 [models.D]
-label = "Gemma"
-lab = "Google"
-provider = "gemini"
-model = "gemma-4-31b-it"          # Google's open model; its free quota is separate from Gemini Flash
-key_env = "GEMINI_API_KEY"
+label = "MiniMax"
+lab = "MiniMax"
+provider = "openai_compatible"
+base_url = "https://integrate.api.nvidia.com/v1"   # NVIDIA's free developer API
+model = "minimaxai/minimax-m3.1-flash"
+key_env = "NVIDIA_API_KEY"
 input_price_per_mtok = 0.0
 output_price_per_mtok = 0.0
-max_output_tokens = 8192
-requests_per_minute = 10
+max_output_tokens = 16384
+requests_per_minute = 20
 requests_per_day = 100
 timeout_seconds = 300
+max_reply_seconds = 1800
 supports_tools = false            # resource work needs no tools; keeps it simple and safe
-system_in_prompt = true           # some open models don't accept separate system instructions
 web_search = false
 
 [private]

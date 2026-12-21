@@ -267,10 +267,46 @@ class MockRunTests(unittest.TestCase):
                                 .read_text(encoding="utf-8"))
         self.assertIn("cut off at the length limit", transcript[0]["messages"][2]["content"])
 
+    def test_refused_first_request_tries_again_then_backup(self):
+        # Dec 20, 2026: NVIDIA refused a normal first request once ("400", no reason) and
+        # the whole run stopped. A refusal now gets one more try, then the backup model.
+        from agents.base import Rejected
+        d = temp_dir()
+        runner = mock_runner(d, limits=dict(load_limits(), retry_wait_seconds=[0]))
+        agent = runner.agents["A"]
+        messages = []
+        agent.say = messages.append
+        main, real_chat = agent.models[0], agent._chat
+
+        def main_refuses(system, messages_, tools):
+            if agent.cfg["model"] == main:
+                raise Rejected("BadRequestError: Error code: 400 (test)")
+            return real_chat(system, messages_, tools)
+
+        with mock.patch.object(agent, "_chat", main_refuses):
+            log = runner.run_cycle()
+        self.assertEqual(log["outcome"], "productive")
+        self.assertEqual(sum("request refused" in m for m in messages), 1)     # one more try...
+        self.assertEqual(sum("switching to backup" in m for m in messages), 1)  # ...then backup
+
+    def test_refused_by_every_model_still_raises_rejected(self):
+        from agents.base import Rejected
+        d = temp_dir()
+        runner = mock_runner(d, limits=dict(load_limits(), retry_wait_seconds=[0]))
+        agent = runner.agents["A"]
+
+        def always_refused(system, messages, tools):
+            raise Rejected("400 (test)")
+
+        with mock.patch.object(agent, "_chat", always_refused):
+            with self.assertRaises(Rejected):
+                agent.chat("system", [{"role": "user", "content": "hi"}], [], "test")
+        self.assertEqual(runner.budget.requests, 2 * len(agent.models))   # two tries per model
+
     def test_refused_follow_up_ends_the_stage_without_crashing(self):
         from agents.base import Rejected, Reply
         d = temp_dir()
-        runner = mock_runner(d)
+        runner = mock_runner(d, limits=dict(load_limits(), retry_wait_seconds=[0]))
         runner.run_cycle()                                       # genesis
         agent = runner.agents["B"]                               # cycle 2 planner
         calls = iter([1, 2])
