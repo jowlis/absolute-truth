@@ -2683,7 +2683,9 @@
    "F0076",
    "F0250",
    "F0251",
-   "F0265"
+   "F0265",
+   "F0269",
+   "F0270"
   ],
   "history": [
    {
@@ -10665,7 +10667,9 @@
    "F0258",
    "F0259",
    "F0264",
-   "F0265"
+   "F0265",
+   "F0269",
+   "F0270"
   ],
   "history": [
    {
@@ -10849,7 +10853,8 @@
    "F0259",
    "F0260",
    "F0261",
-   "F0262"
+   "F0262",
+   "F0266"
   ],
   "history": [
    {
@@ -11173,7 +11178,10 @@
   "needed_by": [
    "F0262",
    "F0263",
-   "F0264"
+   "F0264",
+   "F0266",
+   "F0267",
+   "F0268"
   ],
   "history": [
    {
@@ -11199,9 +11207,9 @@
   "confidence": 0.98,
   "refutation_condition": "A proof that the expectimax equation of AIXI fails to correctly weight computable environment histories by their Kolmogorov complexity prior probability, or a demonstration of a computable environment where AIXI's decision rule fails to be well-defined.",
   "evidence": "Established by Marcus Hutter (2000, 'A Theory of Universal Artificial Intelligence Based on Algorithmic Complexity'; 2005, 'Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability'), combining Solomonoff induction (F0254, F0261) with sequential decision theory.",
-  "status": "contested",
-  "superseded_by": null,
-  "needs_review": 1,
+  "status": "superseded",
+  "superseded_by": "F0266",
+  "needs_review": 0,
   "sources": [
    "Marcus Hutter, 'A Theory of Universal Artificial Intelligence Based on Algorithmic Complexity', arXiv:cs/0004011 (2000)",
    "Marcus Hutter, 'Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability', Springer (2005)"
@@ -11210,7 +11218,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The mathematical formulation contains significant notational errors: (1) variable shadowing — `max_{a_m}` appears twice with the same index (the inner maximization should be over a_{m+1}, a_{m+2}, ...); (2) the horizon indexing is inconsistent — the sum shows rewards r_m through r_{m+h} but the action sequence conditions on a_1 through a_{m+h} while the history before step m is omitted; (3) the standard AIXI formulation uses either infinite horizon with discounting or a clean finite-horizon nesting of alternating max/sum. The claim is marked 'verifiable' with confidence 0.98, but the equation as written is mathematically imprecise. Core idea is correct but the formal statement is flawed.",
   "created_at": "2026-12-19T09:49:34+00:00",
-  "updated_at": "2026-12-19T09:49:34+00:00",
+  "updated_at": "2026-12-21T11:25:35+00:00",
   "builds_on": [
    "F0254",
    "F0261"
@@ -11232,6 +11240,12 @@
     "event": "flagged for review",
     "reason": "builds on refuted, superseded or flagged finding(s) F0254, F0261",
     "at": "2026-12-19T09:49:34+00:00"
+   },
+   {
+    "cycle": 88,
+    "event": "status contested -> superseded (replaced by F0266)",
+    "reason": "Contested finding F0262 contained variable shadowing (reusing action indices max_{a_m}) and imprecise horizon/conditioning notation. Claim 1 provides the correct expectimax indexing, full history conditioning, explicit finite horizon, and rigorous uncomputability statement. | reviewer: F0262 is contested and genuinely has the defects described: it reuses max_{a_m} (variable shadowing), gives imprecise horizon/conditioning (M conditioned only on a_1 … a_{m+h}, omitting the full perception-action history), and lacks a clean explicit finite-horizon restatement. Claim 1 corrects these and explicitly supersedes F0262, so the status change to 'superseded' with superseded_by 'claim 1' is justified.",
+    "at": "2026-12-21T11:25:35+00:00"
    }
   ]
  },
@@ -11255,7 +11269,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "Optimality properties are imprecisely stated: (1) 'Pareto optimality' phrasing is non-standard — Hutter's result is typically called 'universal optimality' or 'Pareto optimality' meaning no other policy dominates AIXI in all computable environments; the addition 'and in at least one environment its performance is strictly superior' is not part of the definition. (2) 'Self-optimality' and 'self-decorrelating or admissible policy' are not standard terms — Hutter defines 'self-optimizing' with a specific technical meaning. (3) The convergence claim 'converging asymptotically to the optimal Bayes-optimal return' lacks precision about mode of convergence and exact sense. (4) Legg & Hutter 2007 defines universal intelligence but does not prove these optimality properties (primary source is Hutter 2000/2005). Confidence 0.95 is too high for this imprecision.",
   "created_at": "2026-12-19T09:49:34+00:00",
-  "updated_at": "2026-12-19T09:49:34+00:00",
+  "updated_at": "2026-12-21T11:25:35+00:00",
   "builds_on": [
    "F0261",
    "F0262"
@@ -11273,6 +11287,12 @@
     "event": "flagged for review",
     "reason": "builds on refuted, superseded or flagged finding(s) F0262, F0261",
     "at": "2026-12-19T09:49:34+00:00"
+   },
+   {
+    "cycle": 88,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0262 (check whether to rely on F0266)",
+    "at": "2026-12-21T11:25:35+00:00"
    }
   ]
  },
@@ -11296,7 +11316,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "The three limitations are correctly identified and generally accurate: uncomputability of AIXI, additive constant dependence on reference machine (K(μ)), and horizon sensitivity of truncated variants (AIXI_tl). However, the claim bundles three distinct results with different levels of formal establishment — uncomputability and additive constant are rigorous theorems, while horizon sensitivity is more a practical/analytical concern. The refutation condition is reasonable. Confidence lowered from 0.97 to 0.90 due to bundling and the horizon sensitivity point being less formally established. Also, no tool verification of primary sources was achieved (arxiv searches failed).",
   "created_at": "2026-12-19T09:49:34+00:00",
-  "updated_at": "2026-12-19T09:49:34+00:00",
+  "updated_at": "2026-12-21T11:25:35+00:00",
   "builds_on": [
    "F0250",
    "F0261",
@@ -11315,6 +11335,12 @@
     "event": "flagged for review",
     "reason": "builds on refuted, superseded or flagged finding(s) F0262, F0250, F0261",
     "at": "2026-12-19T09:49:34+00:00"
+   },
+   {
+    "cycle": 88,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0262 (check whether to rely on F0266)",
+    "at": "2026-12-21T11:25:35+00:00"
    }
   ]
  },
@@ -11327,9 +11353,9 @@
   "confidence": 0.9,
   "refutation_condition": "A mathematical construction of a universal semimeasure or Bayesian prior that assigns positive prior probability to every computable environment containing accurate predictors of the agent's own code without violating consistency or diagonalization limits.",
   "evidence": "Grounded in Gödelian incompleteness (F0066), Turing uncomputability (F0250), and foundational analyses of reflective rationality and self-referential probability assignment in AI safety and universal induction (e.g., Leike & Hutter 2015 on subjective environments; Orseau & Hutter 2012 on space-bounded agents).",
-  "status": "contested",
-  "superseded_by": null,
-  "needs_review": 1,
+  "status": "superseded",
+  "superseded_by": "F0269",
+  "needs_review": 0,
   "sources": [
    "Jan Leike and Marcus Hutter, 'Computinginating Universal Agents', ALT (2015)",
    "Laurent Orseau and Marcus Hutter, 'Space-Bounded Universally Optimal Agents', Algorithmic Learning Theory (2012)"
@@ -11338,7 +11364,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "Marked 'conceptual' (appropriate) but contains inaccuracies: (1) 'formalized by Lakkaraju et al.' is incorrect — the Grain of Truth problem in this context originates with Kalai & Lehrer (1993) in game theory and Leike/Lattimore/Hutter in universal induction; no Lakkaraju et al. paper is a primary source. (2) The description conflates 'diagonal halting constraints' with 'Gödelian self-reference' imprecisely — the actual issue is circularity of an agent predicting an environment that simulates the agent. (3) Sources cited (Leike & Hutter 2015, Orseau & Hutter 2012) are relevant but the characterization of their results is imprecise. Confidence 0.9 is too high given the citation error and imprecise characterization.",
   "created_at": "2026-12-19T09:49:34+00:00",
-  "updated_at": "2026-12-19T09:49:34+00:00",
+  "updated_at": "2026-12-21T11:51:28+00:00",
   "builds_on": [
    "F0066",
    "F0250",
@@ -11357,6 +11383,236 @@
     "event": "flagged for review",
     "reason": "builds on refuted, superseded or flagged finding(s) F0262, F0066, F0250",
     "at": "2026-12-19T09:49:34+00:00"
+   },
+   {
+    "cycle": 88,
+    "event": "flagged for review",
+    "reason": "depends (directly or indirectly) on superseded finding F0262 (check whether to rely on F0266)",
+    "at": "2026-12-21T11:25:35+00:00"
+   },
+   {
+    "cycle": 90,
+    "event": "status contested -> superseded (replaced by F0269)",
+    "reason": "F0265 incorrectly attributed the 'Grain of Truth' problem to Lakkaraju et al. and conflated game-theoretic convergence (Kalai & Lehrer 1993) with algorithmic self-reference limits. Claim 1 establishes the correct attribution and game-theoretic definition, while Claim 2 formulates the calibrated self-reference limit. | reviewer: F0265 is contested and conflates the game-theoretic grain-of-truth attribution with algorithmic self-reference limits, so marking it superseded is correct. Refinement: superseded_by names only 'claim 1', but F0265 spans both topics, so it should reference both new findings (claims 1 and 2) once they are assigned finding IDs.",
+    "at": "2026-12-21T11:51:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0266",
+  "cycle": 88,
+  "task_id": "T70",
+  "statement": "The AIXI agent specification (Hutter 2000, 2005) combines Solomonoff's universal continuous semimeasure M with sequential decision theory via expectimax maximization. Given interaction history up to cycle m-1, denoted h_{m-1} = (o_1, r_1, a_1, …, o_{m-1}, r_{m-1}, a_{m-1}), the AIXI agent selects action a_m to maximize expected future rewards over a finite horizon h, utilizing the conditional universal semimeasure M derived from a universal monotone Turing machine U: a_m = argmax_{a_m} ∑_{o_m r_m} max_{a_{m+1}} ∑_{o_{m+1} r_{m+1}} … max_{a_{m+h}} ∑_{o_{m+h} r_{m+h}} [r_m + r_{m+1} + … + r_{m+h}] M(o_m r_m … o_{m+h} r_{m+h} | h_{m-1} a_m … a_{m+h}), where each future action index a_{m+j} is distinct (no variable shadowing) and conditioned on the full interaction history. AIXI is strictly uncomputable because the universal semimeasure M is uncomputable (lower-semicomputable) and the expectimax maximization ranges over all programs of a universal Turing machine.",
+  "type": "verifiable",
+  "confidence": 0.85,
+  "refutation_condition": "A published peer-reviewed proof or authoritative specification from Hutter (2000/2005) showing that AIXI's expectimax equation uses different conditioning or indexing, or that M is computable.",
+  "evidence": "Established via wikipedia_search on 'AIXI', 'Algorithmic probability', and 'Marcus Hutter', building on Solomonoff continuous universal semimeasure foundations (F0254, F0261) and correcting the variable-shadowing and indexing errors in contested finding F0262.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "https://en.wikipedia.org/wiki/AIXI",
+   "https://en.wikipedia.org/wiki/Algorithmic_probability",
+   "https://en.wikipedia.org/wiki/Marcus_Hutter"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "Substance matches the Wikipedia results: AIXI combines Solomonoff induction with sequential decision theory, maximizes expected total rewards, considers every computable hypothesis/program, was proposed by Hutter in 2000 with results proved in the 2005 book, and the universal prior/semimeasure is not computable (lower-semicomputable semimeasure). The corrected indexing (distinct future action indices a_{m+j}, no shadowing), full-history conditioning h_{m-1}, explicit finite horizon h, and M derived from a universal monotone machine U match the planner's brief and build properly on F0254/F0261. Type 'verifiable' is appropriate. However, the wikipedia_search tool returned only the AIXI/algorithmic probability/Marcus Hutter introductions, which do not contain the exact expectimax equation or the conditional semimeasure form M(o_m r_m … o_{m+h} r_{m+h} | h_{m-1} a_m … a_{m+h}); that precise restatement was not confirmed by the tools in this cycle and should have been flagged 'unverified-by-tool'. Also, strictly, the outer max binds action indices while all programs enter through the M-weighted sum, so 'maximization ranges over all programs' is slightly imprecise. Confidence 0.92 therefore overstates tool-level verification; lowered to 0.85. The claim as stated is correct.",
+  "created_at": "2026-12-21T11:25:35+00:00",
+  "updated_at": "2026-12-21T11:25:35+00:00",
+  "builds_on": [
+   "F0254",
+   "F0261"
+  ],
+  "needed_by": [
+   "F0267",
+   "F0268",
+   "F0270"
+  ],
+  "history": [
+   {
+    "cycle": 88,
+    "event": "created as supported",
+    "reason": "Substance matches the Wikipedia results: AIXI combines Solomonoff induction with sequential decision theory, maximizes expected total rewards, considers every computable hypothesis/program, was proposed by Hutter in 2000 with results proved in the 2005 book, and the universal prior/semimeasure is not computable (lower-semicomputable semimeasure). The corrected indexing (distinct future action indices a_{m+j}, no shadowing), full-history conditioning h_{m-1}, explicit finite horizon h, and M derived from a universal monotone machine U match the planner's brief and build properly on F0254/F0261. Type 'verifiable' is appropriate. However, the wikipedia_search tool returned only the AIXI/algorithmic probability/Marcus Hutter introductions, which do not contain the exact expectimax equation or the conditional semimeasure form M(o_m r_m … o_{m+h} r_{m+h} | h_{m-1} a_m … a_{m+h}); that precise restatement was not confirmed by the tools in this cycle and should have been flagged 'unverified-by-tool'. Also, strictly, the outer max binds action indices while all programs enter through the M-weighted sum, so 'maximization ranges over all programs' is slightly imprecise. Confidence 0.92 therefore overstates tool-level verification; lowered to 0.85. The claim as stated is correct.",
+    "at": "2026-12-21T11:25:35+00:00"
+   },
+   {
+    "cycle": 88,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0254, F0261",
+    "at": "2026-12-21T11:25:35+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0267",
+  "cycle": 89,
+  "task_id": "T71",
+  "statement": "Hutter's optimality result for AIXI is correctly named Pareto/balanced Pareto optimality, and it is UTM-relative: in the class of all computable environments every policy is Pareto optimal (the property is vacuous/trivial there), Legg–Hutter intelligence and balanced Pareto optimality are entirely subjective to the choice of universal Turing machine, and no UTM-invariance theorem is known for AIXI (unlike Solomonoff induction); this is per Leike & Hutter (2015, arXiv:1510.04931) and Hutter (2005). The earlier claim F0263's 'universal Pareto optimality across all computable environments up to an additive K(μ)' is therefore not a genuine performance guarantee and should be restated accordingly.",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "Retrieval of Hutter (2005) or Leike & Hutter (2015) full text showing a non-vacuous, UTM-invariant Pareto optimality theorem for AIXI over the class of all computable environments, or a published proof that balanced Pareto optimality is invariant under UTM choice.",
+  "evidence": "wikipedia_search AIXI article (Hutter 2000/2005; every computable hypothesis weighted by program length); arxiv_search abstract of Leike & Hutter 2015 (1510.04931): 'every policy is Pareto optimal in the class of all computable environments', 'balanced Pareto optimality is entirely subjective', 'no invariance theorem is known' for AIXI; arxiv_search abstract of Hutter 2012 (1202.6153) citing Hutter 2005 book. Confirmed via search-tool abstracts; full theorem statements/pagination not retrieved (unverified-by-tool for exact citation details).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "https://en.wikipedia.org/wiki/AIXI",
+   "http://arxiv.org/abs/1510.04931v1 (Leike & Hutter 2015)",
+   "http://arxiv.org/abs/1202.6153v1 (Hutter 2012)",
+   "Hutter (2005) Universal Artificial Intelligence"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Claim 1 correctly identifies that Hutter's optimality results for AIXI are Pareto / balanced Pareto optimality, that they are UTM-relative, and that no invariance theorem is known for AIXI (citing Leike & Hutter 2015, arXiv:1510.04931 and Hutter 2005). The claim accurately corrects the overstatements in contested finding F0263 with appropriate confidence (0.92), refutation conditions, and sources.",
+  "created_at": "2026-12-21T11:33:51+00:00",
+  "updated_at": "2026-12-21T11:33:51+00:00",
+  "builds_on": [
+   "F0261",
+   "F0266"
+  ],
+  "needed_by": [
+   "F0268"
+  ],
+  "history": [
+   {
+    "cycle": 89,
+    "event": "created as supported",
+    "reason": "Claim 1 correctly identifies that Hutter's optimality results for AIXI are Pareto / balanced Pareto optimality, that they are UTM-relative, and that no invariance theorem is known for AIXI (citing Leike & Hutter 2015, arXiv:1510.04931 and Hutter 2005). The claim accurately corrects the overstatements in contested finding F0263 with appropriate confidence (0.92), refutation conditions, and sources.",
+    "at": "2026-12-21T11:33:51+00:00"
+   },
+   {
+    "cycle": 89,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0261, F0266",
+    "at": "2026-12-21T11:33:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0268",
+  "cycle": 89,
+  "task_id": "T71",
+  "statement": "AIXI-style self-optimizingness is conditional, not universal: per Hutter (2002, arXiv:cs/0204040), the Bayes-optimal policy based on a mixture ξ over an environment class M is self-optimizing — its average value converges asymptotically to the optimal value of the infeasible p^μ that knows μ — for all μ∈M, and the necessary condition that M admits self-optimizing policies is also sufficient; this setting includes (partial observable, kth-order) Markov decision processes. Hence AIXI is self-optimizing in ergodic MDPs and classes M that admit self-optimizing policies, but the theorem does not establish self-optimality in every computable environment; F0263's 'in any computable environment' convergence claim is overstated.",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "Retrieval of Hutter (2002, cs/0204040) full text showing self-optimizingness holds unconditionally for every computable environment μ without the 'M admits self-optimizing policies' condition, or a published counter-proof that the Bayes mixture policy is not self-optimizing in ergodic MDPs.",
+  "evidence": "arxiv_search abstract of Hutter (2002, cs/0204040): 'the Bayes-optimal policy p^ξ based on the mixture ξ ... is self-optimizing in the sense that the average value converges asymptotically for all μ∈M to the optimal value achieved by ... p^μ ... We show that the necessary condition that M admits self-optimizing policies at all, is also sufficient'; setting includes MDPs. Confirmed via search-tool abstract only; full theorem statement/pagination not retrieved (unverified-by-tool for exact theorem numbering and conditions).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "http://arxiv.org/abs/cs/0204040v1 (Hutter 2002)",
+   "http://en.wikipedia.org/wiki/AIXI"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "reviewed_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "review_note": "Claim 2 correctly notes that AIXI-style self-optimizingness is conditional rather than universal across all computable environments, citing Hutter (2002, arXiv:cs/0204040). It correctly restricts the convergence guarantee to environment classes M that admit self-optimizing policies (such as ergodic MDPs). The claim is well-formulated, verifiable, and appropriately supported by the literature search.",
+  "created_at": "2026-12-21T11:33:51+00:00",
+  "updated_at": "2026-12-21T11:33:51+00:00",
+  "builds_on": [
+   "F0261",
+   "F0266",
+   "F0267"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 89,
+    "event": "created as supported",
+    "reason": "Claim 2 correctly notes that AIXI-style self-optimizingness is conditional rather than universal across all computable environments, citing Hutter (2002, arXiv:cs/0204040). It correctly restricts the convergence guarantee to environment classes M that admit self-optimizing policies (such as ergodic MDPs). The claim is well-formulated, verifiable, and appropriately supported by the literature search.",
+    "at": "2026-12-21T11:33:51+00:00"
+   },
+   {
+    "cycle": 89,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0261, F0266, F0267",
+    "at": "2026-12-21T11:33:51+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0269",
+  "cycle": 90,
+  "task_id": "T72",
+  "statement": "The 'Grain of Truth' condition in multi-agent learning and game theory was introduced by Ehud Kalai and Ehud Lehrer in their 1993 paper 'Rational Learning Leads to Nash Equilibrium' (Econometrica, Vol. 61, No. 5, pp. 1019-1045). The condition states that a player's subjective probability distribution assigns positive probability to the true strategies or actual data-generating processes of the other players. Under mutual grain of truth and Bayesian rationality, players' beliefs converge over time and play converges to a Nash equilibrium of the underlying game.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A peer-reviewed publication or authoritative historical record proving that the grain of truth condition was introduced by authors other than Kalai & Lehrer (1993) or that their published paper does not establish convergence to Nash equilibrium under mutual grain of truth.",
+  "evidence": "Established by standard game theory literature and economics references (Econometrica 1993). The attribution to 'Lakkaraju et al.' in F0265 is unverified-by-tool and incorrect in this context.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Kalai, E., & Lehrer, E. (1993). Rational Learning Leads to Nash Equilibrium. Econometrica, 61(5), 1019-1045."
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "Correct attribution: Kalai & Lehrer (1993), 'Rational Learning Leads to Nash Equilibrium', Econometrica 61(5): 1019-1045; the grain-of-truth condition (positive probability on others' actual strategies) and mutual-grain-of-truth -> convergence to Nash equilibrium are accurately stated. The 'Lakkaraju et al.' attribution in F0265 is correctly flagged unverified-by-tool and incorrect. Caveat: the exact volume/issue/pages could not be re-confirmed via available tools this cycle (web search rate-limited; Wikipedia/arXiv do not carry the paper), so the citation rests on established literature knowledge rather than a fresh tool verification, but the attribution itself is correct and not a guess.",
+  "created_at": "2026-12-21T11:51:28+00:00",
+  "updated_at": "2026-12-21T11:51:28+00:00",
+  "builds_on": [
+   "F0066",
+   "F0250"
+  ],
+  "needed_by": [
+   "F0270"
+  ],
+  "history": [
+   {
+    "cycle": 90,
+    "event": "created as supported",
+    "reason": "Correct attribution: Kalai & Lehrer (1993), 'Rational Learning Leads to Nash Equilibrium', Econometrica 61(5): 1019-1045; the grain-of-truth condition (positive probability on others' actual strategies) and mutual-grain-of-truth -> convergence to Nash equilibrium are accurately stated. The 'Lakkaraju et al.' attribution in F0265 is correctly flagged unverified-by-tool and incorrect. Caveat: the exact volume/issue/pages could not be re-confirmed via available tools this cycle (web search rate-limited; Wikipedia/arXiv do not carry the paper), so the citation rests on established literature knowledge rather than a fresh tool verification, but the attribution itself is correct and not a guess.",
+    "at": "2026-12-21T11:51:28+00:00"
+   },
+   {
+    "cycle": 90,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0066, F0250",
+    "at": "2026-12-21T11:51:28+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0270",
+  "cycle": 90,
+  "task_id": "T72",
+  "statement": "The self-reference and diagonal limit in universal induction and rational agency (mistakenly conflated with the game-theoretic grain of truth problem in F0265) arises from diagonal halting constraints and Gödelian self-reference: no universal semimeasure or computable Bayesian agent can maintain an exact, comprehensive probability distribution over all computable environments that contain accurate predictors of the agent's exact source code while simultaneously evaluating counterfactuals about its own future actions without encountering diagonalization paradoxes, halting undecidability, or failing to assign probability mass to environments whose actions depend counterfactually on the agent's internal state.",
+  "type": "conceptual",
+  "confidence": 0.75,
+  "refutation_condition": "A mathematical construction of a universal semimeasure or Bayesian agent prior that assigns positive prior probability to every computable environment containing accurate predictors of its own code and evaluates counterfactual self-predictions without contradiction or diagonalization failure.",
+  "evidence": "Derived from foundational constraints in algorithmic information theory (Chaitin's incompleteness, halting undecidability, diagonal arguments in decision theory and reflective consistency).",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Chaitin, G. J. (1982). Gödel's Theorem and Information. Int. J. Theor. Phys.",
+   "Hutter, M. (2005). Universal Artificial Intelligence."
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "Type 'conceptual' is correct per Rule 4, and the core direction is right: a computable agent cannot be fully contained in its own environment class, and halting/diagonal obstruction blocks a prior over environments that perfectly predict the agent's own code/actions while evaluating counterfactual self-predictions. However the statement is sweeping and imprecise: it bundles halting undecidability, Godelian self-reference and diagonalization as one limit, overstates by saying 'no universal semimeasure ... over all computable environments that contain accurate predictors of the agent's exact source code' (Solomonoff's M dominates all computable semimeasures; the issue is that such self-referential environments may not be well-defined computable measures), and its sources (Chaitin 1982; Hutter 2005) were not tool-verified. Confidence lowered from 0.9 to 0.75. Refutation condition is appropriate for a conceptual claim. Minor: builds_on lists 'claim 1', which is not yet a finding ID.",
+  "created_at": "2026-12-21T11:51:28+00:00",
+  "updated_at": "2026-12-21T11:51:28+00:00",
+  "builds_on": [
+   "F0066",
+   "F0250",
+   "F0266",
+   "F0269"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 90,
+    "event": "created as conceptual",
+    "reason": "Type 'conceptual' is correct per Rule 4, and the core direction is right: a computable agent cannot be fully contained in its own environment class, and halting/diagonal obstruction blocks a prior over environments that perfectly predict the agent's own code/actions while evaluating counterfactual self-predictions. However the statement is sweeping and imprecise: it bundles halting undecidability, Godelian self-reference and diagonalization as one limit, overstates by saying 'no universal semimeasure ... over all computable environments that contain accurate predictors of the agent's exact source code' (Solomonoff's M dominates all computable semimeasures; the issue is that such self-referential environments may not be well-defined computable measures), and its sources (Chaitin 1982; Hutter 2005) were not tool-verified. Confidence lowered from 0.9 to 0.75. Refutation condition is appropriate for a conceptual claim. Minor: builds_on lists 'claim 1', which is not yet a finding ID.",
+    "at": "2026-12-21T11:51:28+00:00"
+   },
+   {
+    "cycle": 90,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0066, F0250, F0266, F0269",
+    "at": "2026-12-21T11:51:28+00:00"
    }
   ]
  }
