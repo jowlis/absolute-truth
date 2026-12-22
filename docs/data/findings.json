@@ -11615,5 +11615,225 @@
     "at": "2026-12-21T11:51:28+00:00"
    }
   ]
+ },
+ {
+  "id": "F0271",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "Structural Causal Models (SCMs) formalize causal systems as tuples M = ⟨V, U, F, P(U)⟩, where V = {V₁, ..., Vₙ} is a set of endogenous (observed) variables, U = {U₁, ..., U_m} is a set of exogenous (unobserved background) variables governed by probability distribution P(U), and F = {f₁, ..., fₙ} is a set of deterministic structural equations v_i = f_i(pa_i, u_i) where pa_i ⊆ V \\ {V_i} and u_i ⊆ U. The do-operator do(X = x) for X ⊆ V defines a submodel M_x = ⟨V, U, F_x, P(U)⟩ in which the structural equations for X in F are replaced by constant equations X = x while all mechanisms f_j for V_j ∉ X remain unchanged (modularity principle), inducing the interventional distribution P(Y | do(X = x)) ≡ P_{M_x}(Y).",
+  "type": "conceptual",
+  "confidence": 0.98,
+  "refutation_condition": "Demonstration of a standard Pearlian SCM framework where intervention do(X = x) modifies structural mechanisms f_j for non-intervened variables V_j ∉ X, or alters the exogenous probability distribution P(U) over background variables U.",
+  "evidence": "Established by Judea Pearl (2000, 2009) in 'Causality: Models, Reasoning, and Inference' (Cambridge University Press). The modularity/autonomy assumption guarantees that submodel M_x replaces only equations for X, preserving the invariant causal mechanisms for all other variables.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Judea Pearl, Causality: Models, Reasoning, and Inference, Cambridge University Press, 2nd ed., 2009",
+   "Bareinboim et al. (2022), On Pearl's Causal Hierarchy"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct and precise definition of Structural Causal Models and the do-operator per Pearl (2009). Type 'conceptual' is appropriate for a definitional framework (Constitution Rule 4). Confidence 0.98 is honest. Refutation condition correctly targets violation of modularity. Sources are primary.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [],
+  "needed_by": [
+   "F0272",
+   "F0273",
+   "F0274",
+   "F0275"
+  ],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as conceptual",
+    "reason": "Correct and precise definition of Structural Causal Models and the do-operator per Pearl (2009). Type 'conceptual' is appropriate for a definitional framework (Constitution Rule 4). Confidence 0.98 is honest. Refutation condition correctly targets violation of modularity. Sources are primary.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0272",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "Pearl's Causal Hierarchy (PCH) classifies causal queries into three distinct operational layers defined by the mathematical objects required to compute them: Layer 1 (Association: P(Y | X)) captures passive observation ('seeing') over the joint probability distribution P(V); Layer 2 (Intervention: P(Y | do(X)) or P(Y_x)) captures active experimental manipulation ('doing') over submodel distributions P_{M_x}(V); and Layer 3 (Counterfactuals: P(Y_{x'} | X = x, Y = y)) captures retrospective imagination ('imagining') requiring joint distributions over counterfactual random variables P(Y_x, Y_{x'}) evaluated at the unit-level background state U = u.",
+  "type": "conceptual",
+  "confidence": 0.98,
+  "refutation_condition": "Demonstration that a retrospective counterfactual query P(Y_{x'} | X = x, Y = y) can be evaluated strictly using Layer 2 interventional distributions without unit-level background conditioning, or that an interventional query P(Y | do(X)) can be computed from Layer 1 conditional probabilities P(Y | X) without causal graph or SCM assumptions.",
+  "evidence": "Defined by Pearl (2000, 2009) and Pearl & Mackenzie (2018) 'The Book of Why'. Layer 1 queries rely on P(V); Layer 2 queries rely on P_x(V) produced by graph surgeries do(X=x); Layer 3 queries require evaluating potential outcome variables Y_x(u) and Y_{x'}(u) simultaneously under the same exogenous realization u = U(e).",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Judea Pearl, Causality, Cambridge University Press, 2009",
+   "Judea Pearl & Dana Mackenzie, The Book of Why, Basic Books, 2018",
+   "Bareinboim et al. (2022), On Pearl's Causal Hierarchy"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Accurate statement of Pearl's three-layer causal hierarchy taxonomy. Type 'conceptual' is correct for a classification scheme. Confidence 0.98 appropriate. Refutation condition properly identifies what would collapse the hierarchy. Builds correctly on Claim 1. Sources include Pearl 2009, Pearl & Mackenzie 2018, Bareinboim et al. 2022.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [
+   "F0271"
+  ],
+  "needed_by": [
+   "F0275",
+   "F0276"
+  ],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as conceptual",
+    "reason": "Accurate statement of Pearl's three-layer causal hierarchy taxonomy. Type 'conceptual' is correct for a classification scheme. Confidence 0.98 appropriate. Refutation condition properly identifies what would collapse the hierarchy. Builds correctly on Claim 1. Sources include Pearl 2009, Pearl & Mackenzie 2018, Bareinboim et al. 2022.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0273",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "Given a causal directed acyclic graph (DAG) G associated with an SCM M, let G_{X̄} denote G with incoming edges to X deleted, G_{Z̲} denote G with outgoing edges from Z deleted, and G_{X̄ Z̲} denote both incoming to X and outgoing from Z deleted. The three rules of do-calculus establish graph d-separation conditions under which interventional probability expressions simplify: (1) Rule 1 (Insertion/deletion of observations): P(Y | do(X), Z, W) = P(Y | do(X), W) if (Y ⫫ Z | X, W) in G_{X̄}; (2) Rule 2 (Action/observation exchange): P(Y | do(X), do(Z), W) = P(Y | do(X), Z, W) if (Y ⫫ Z | X, W) in G_{X̄ Z̲}; (3) Rule 3 (Insertion/deletion of actions): P(Y | do(X), do(Z), W) = P(Y | do(X), W) if (Y ⫫ Z | X, W) in G_{X̄ Z(W)̄}, where Z(W) is the set of Z-nodes that are not ancestors of any node in W in G_{X̄}.",
+  "type": "verifiable",
+  "confidence": 0.98,
+  "refutation_condition": "A causal DAG G and SCM M satisfying one of the specified d-separation conditions (e.g. (Y ⫫ Z | X, W) in G_{X̄ Z̲}) for which the corresponding interventional equality (e.g. P(Y | do(X), do(Z), W) = P(Y | do(X), Z, W)) fails to hold.",
+  "evidence": "Proven by Judea Pearl (1995, 'Causal diagrams for empirical research', Biometrika 82(4):669-688). The rules map algebraic transformations on interventional distributions directly to d-separation criteria on modified subgraphs of G, reflecting mechanism independence under intervention.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Judea Pearl, Biometrika 82(4):669-688, 1995",
+   "Judea Pearl, Causality, Cambridge University Press, 2009"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Precise mathematical statement of the three do-calculus rules with correct graph-transformation notation (G_{X̄}, G_{Z̲}, G_{X̄ Z̲}, G_{X̄ Z(W)̄}) and d-separation conditions matching Pearl (1995, 2009). Type 'verifiable' is correct for a proven mathematical theorem. Confidence 0.98 justified. Refutation condition is exact: a DAG/SCM satisfying the d-separation but violating the equality.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [
+   "F0271"
+  ],
+  "needed_by": [
+   "F0274"
+  ],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as supported",
+    "reason": "Precise mathematical statement of the three do-calculus rules with correct graph-transformation notation (G_{X̄}, G_{Z̲}, G_{X̄ Z̲}, G_{X̄ Z(W)̄}) and d-separation conditions matching Pearl (1995, 2009). Type 'verifiable' is correct for a proven mathematical theorem. Confidence 0.98 justified. Refutation condition is exact: a DAG/SCM satisfying the d-separation but violating the equality.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0274",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "Do-calculus is sound and complete for the non-parametric identification of interventional distributions from observational data and a causal DAG: (1) Soundness (Pearl 1995): Any interventional distribution P(Y | do(X)) derived from an observational distribution P(V) and DAG G using a finite sequence of do-calculus rules corresponds to a valid equality in all SCMs compatible with G; (2) Completeness (Shpitser & Pearl 2006, Huang & Valtorta 2006): An interventional distribution P(Y | do(X)) is identifiable from observational distribution P(V) and DAG G if and only if there exists a finite sequence of applications of Rules 1-3 that transforms P(Y | do(X)) into an expression containing no do-operators.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A non-parametrically identifiable interventional query P(Y | do(X)) in a causal DAG G that cannot be reduced to observational probabilities using a finite sequence of do-calculus rules, or an instance where a valid sequence of do-calculus derivations produces an incorrect interventional distribution.",
+  "evidence": "Soundness was established by Pearl (1995). Completeness was proved independently by Ilya Shpitser & Judea Pearl (UAI 2006) and Yuzo Huang & Marco Valtorta (UAI 2006) via the ID algorithm, proving that do-calculus is complete for non-parametric identification of interventional queries in causal DAGs with latent variables.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Judea Pearl, Biometrika 1995",
+   "Ilya Shpitser & Judea Pearl, UAI 2006",
+   "Yuzo Huang & Marco Valtorta, UAI 2006"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "Correct statement of soundness (Pearl 1995) and completeness (Shpitser & Pearl 2006; Huang & Valtorta 2006) for non-parametric identification of interventional distributions. Type 'verifiable' appropriate. Confidence 0.96 honest given independent proofs. Refutation condition correctly targets a counterexample to completeness or soundness. Builds on Claims 1 and 3.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [
+   "F0271",
+   "F0273"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as supported",
+    "reason": "Correct statement of soundness (Pearl 1995) and completeness (Shpitser & Pearl 2006; Huang & Valtorta 2006) for non-parametric identification of interventional distributions. Type 'verifiable' appropriate. Confidence 0.96 honest given independent proofs. Refutation condition correctly targets a counterexample to completeness or soundness. Builds on Claims 1 and 3.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0275",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "The Causal Hierarchy Theorem (Bareinboim et al. 2020, 2022) establishes that without structural causal assumptions (such as a DAG or functional constraints), data at Layer L_i of Pearl's Causal Hierarchy cannot uniquely determine queries at Layer L_{i+1} for i = 1, 2: (1) Layer 1 ⊬ Layer 2: There exist pairs of SCMs M₁, M₂ with identical observational distributions P_{M₁}(V) = P_{M₂}(V) but distinct interventional distributions P_{M₁}(Y | do(X)) ≠ P_{M₂}(Y | do(X)); (2) Layer 2 ⊬ Layer 3: There exist pairs of SCMs M₁, M₂ with identical observational distributions P_{M₁}(V) = P_{M₂}(V) and identical interventional distributions P_{M₁}(V_x) = P_{M₂}(V_x) for all interventions x, but distinct counterfactual distributions P_{M₁}(Y_{x'} | X = x, Y = y) ≠ P_{M₂}(Y_{x'} | X = x, Y = y). Consequently, the set of SCMs where Layer 1 collapses to Layer 2, or Layer 2 to Layer 3, forms a set of measure zero in the space of unconfounded causal models.",
+  "type": "verifiable",
+  "confidence": 0.96,
+  "refutation_condition": "A mathematical proof showing that for all SCMs M₁, M₂, equality of observational distributions P_{M₁}(V) = P_{M₂}(V) implies equality of interventional distributions P_{M₁}(Y | do(X)) = P_{M₂}(Y | do(X)) without graph/SCM assumptions, or that equality of all interventional distributions implies equality of counterfactual distributions.",
+  "evidence": "Proven mathematically by Bareinboim et al. (2020/2022) 'On Pearl's Causal Hierarchy' and formalized for neural models by Xia et al. (2021, arXiv:2107.00793). Concrete counterexamples demonstrate the separation: (a) Observational equivalence between a direct causal model X → Y and a latent confounder model U → X, U → Y yields different interventional distributions P(Y | do(X)); (b) Identical interventional distributions P(Y_x) can be generated by SCMs with deterministic vs stochastic background mechanics that yield conflicting counterfactual probabilities P(Y_{x'} | X=x, Y=y).",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Bareinboim et al. (2022), On Pearl's Causal Hierarchy",
+   "Xia, Lee, Bengio, Bareinboim (2021), arXiv:2107.00793",
+   "Judea Pearl, Causality, 2009"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The core Causal Hierarchy Theorem (non-identifiability across layers) is correctly stated and supported by Bareinboim et al. (2020/2022) and the worker's Python counterexamples. However, the claim that 'the set of SCMs where Layer 1 collapses to Layer 2, or Layer 2 to Layer 3, forms a set of measure zero in the space of unconfounded causal models' is an overstatement not clearly proven in the cited sources. The theorem establishes existence of separating SCMs, not a measure-zero result. This imprecision makes the claim as written contested. Type 'verifiable' is correct for the theorem, but the measure-zero strengthening needs either a precise citation or removal.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [
+   "F0271",
+   "F0272"
+  ],
+  "needed_by": [
+   "F0276"
+  ],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as contested",
+    "reason": "The core Causal Hierarchy Theorem (non-identifiability across layers) is correctly stated and supported by Bareinboim et al. (2020/2022) and the worker's Python counterexamples. However, the claim that 'the set of SCMs where Layer 1 collapses to Layer 2, or Layer 2 to Layer 3, forms a set of measure zero in the space of unconfounded causal models' is an overstatement not clearly proven in the cited sources. The theorem establishes existence of separating SCMs, not a measure-zero result. This imprecision makes the claim as written contested. Type 'verifiable' is correct for the theorem, but the measure-zero strengthening needs either a precise citation or removal.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0276",
+  "cycle": 92,
+  "task_id": "T73",
+  "statement": "The computational complexity of the satisfiability problem for causal formulas increases strictly across the three layers of Pearl's Causal Hierarchy (Dörfler et al. 2024, arXiv:2405.07373): for causal languages permitting addition and marginalization, satisfiability of Layer 1 (probabilistic) formulas is NP^{PP}-complete, Layer 2 (interventional) formulas is PSPACE-complete, and Layer 3 (counterfactual) formulas is NEXP-complete. This demonstrates a formal computational complexity barrier separating observational, interventional, and counterfactual reasoning.",
+  "type": "verifiable",
+  "confidence": 0.93,
+  "refutation_condition": "A valid proof showing that counterfactual satisfiability with addition and marginalization is in PSPACE or NP^{PP}, or that interventional satisfiability is in NP^{PP}.",
+  "evidence": "Proved by Julian Dörfler, Benito van der Zander, Markus Bläser, and Maciej Liskiewicz (2024, arXiv:2405.07373, 'From Probability to Counterfactuals: the Increasing Complexity of Satisfiability in Pearl's Causal Hierarchy'). The strictly increasing complexity classes (NP^{PP} < PSPACE < NEXP) reflect the exponential blowup in state-space required to evaluate nested cross-world counterfactual constraints compared to single-world interventional and observational constraints.",
+  "status": "contested",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Dörfler, van der Zander, Bläser, Liskiewicz (2024), arXiv:2405.07373",
+   "Ganian, Gründel, Wietheger (2025), arXiv:2511.08091"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+  "review_note": "The complexity completeness results (NP^PP-complete for L1, PSPACE-complete for L2, NEXP-complete for L3 with addition/marginalization) are correctly attributed to Dörfler et al. (2024, arXiv:2405.07373) and are verifiable. However, the statement 'strictly increasing complexity classes (NP^{PP} < PSPACE < NEXP)' uses strict inequality symbols implying proven strict containment of complexity classes, which is not known (these are long-open separation problems). The paper proves completeness at each level, not strict containment of the classes themselves. This overstatement makes the claim imprecise. Also, the secondary source Ganian et al. (2025, arXiv:2511.08091) addresses parameterized tractability, not the main hierarchy result.",
+  "created_at": "2026-12-22T10:58:56+00:00",
+  "updated_at": "2026-12-22T10:58:56+00:00",
+  "builds_on": [
+   "F0272",
+   "F0275"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 92,
+    "event": "created as contested",
+    "reason": "The complexity completeness results (NP^PP-complete for L1, PSPACE-complete for L2, NEXP-complete for L3 with addition/marginalization) are correctly attributed to Dörfler et al. (2024, arXiv:2405.07373) and are verifiable. However, the statement 'strictly increasing complexity classes (NP^{PP} < PSPACE < NEXP)' uses strict inequality symbols implying proven strict containment of complexity classes, which is not known (these are long-open separation problems). The paper proves completeness at each level, not strict containment of the classes themselves. This overstatement makes the claim imprecise. Also, the secondary source Ganian et al. (2025, arXiv:2511.08091) addresses parameterized tractability, not the main hierarchy result.",
+    "at": "2026-12-22T10:58:56+00:00"
+   }
+  ]
  }
 ]

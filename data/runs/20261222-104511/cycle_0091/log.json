@@ -1,0 +1,56 @@
+{
+  "cycle": 91,
+  "run_id": "20261222-104511",
+  "started_at": "2026-12-22T10:45:11+00:00",
+  "ended_at": "2026-12-22T10:52:43+00:00",
+  "track": "mission",
+  "outcome": "unproductive",
+  "roles": {
+    "planner": "Gemini (Google, gemini-3.8-flash)",
+    "worker": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
+    "reviewer": "Gemini (Google, gemini-3.8-flash)"
+  },
+  "task_id": "T73",
+  "task": "Catalogue and verify Judea Pearl's Causal Hierarchy (do-calculus): Formulate verifiable claims with precise mathematical statements, domain boundaries, refutation conditions, and citations for the three layers of Judea Pearl's Causal Hierarchy (Association, Intervention, Counterfactuals) and the rules of do-calculus.",
+  "allocation_reasoning": null,
+  "what_was_done": "The worker did not produce a valid report.",
+  "results": [],
+  "rejected_claims": [],
+  "status_changes": [],
+  "flagged_for_review": [],
+  "proposals": [],
+  "disagreements": [],
+  "roadmap_changes": [
+    "added milestone M5 under ROOT: Empirical Epistemology and Scientific Method Foundations",
+    "added task T73 under M5: Catalogue and verify Judea Pearl's Causal Hierarchy (do-calculus)",
+    "T73 proposed -> active: chosen by the planner: Milestones 1 through 4 have established epistemic infrastructure, mathematical core, physical invariants/information bounds, and computational complexity/algorithmic information barriers. Milestone 5 initiates the empirical methodology foundations, starting with Pearl's causal hierarchy to rigorously define what causal invariants can be extracted from observational and experimental data."
+  ],
+  "roadmap_errors": [],
+  "appeal_check": null,
+  "next_step": "",
+  "problems": [
+    "failed attempt: gemini-3.8-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.8-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.6-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.6-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.5-flash-lite (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.5-flash-lite (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.5-flash-lite (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please "
+  ],
+  "usage": {
+    "api_calls": 19,
+    "input_tokens": 1040758,
+    "output_tokens": 2320,
+    "cost_usd": 0.0,
+    "models": [
+      "gemini-3.5-flash-lite",
+      "nvidia/nemotron-3-ultra-550b-a55b"
+    ],
+    "failed_attempts": 7
+  },
+  "rules": {
+    "core_fingerprint": "935dd7bb3ef827a9",
+    "constitution_version": 3
+  },
+  "counted": true
+}
