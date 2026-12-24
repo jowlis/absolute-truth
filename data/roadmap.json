@@ -1,6 +1,6 @@
 {
-  "version": 91,
-  "cycle": 96,
+  "version": 92,
+  "cycle": 97,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -2372,6 +2372,29 @@
           "by": "Nemotron",
           "change": "active -> done",
           "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T77",
+      "kind": "task",
+      "parent": "M5",
+      "title": "Resolve contested F0290 and F0291: Correct Meek orientation rules and Kalisch-Bühlmann consistency conditions",
+      "goal": "Formulate corrected, mathematically precise verifiable findings to supersede contested F0290 and F0291: (1) For F0290, restate Meek's orientation rules (R1-R4) using standard, unambiguous graph formulations (Meek 1995, Chickering 2002, Spirtes et al. 2000), eliminating the adjacency contradiction in R1 and specifying exact collider/parent configurations in R3/R4; (2) For F0291, accurately specify the high-dimensional consistency conditions of Kalisch & Bühlmann (2007, arXiv:math/0511551) without contradictory terminology (avoiding 'bounded' for growing quantities) and verifying exact degree/dimension scaling assumptions; (3) Explicitly propose marking F0290 and F0291 superseded by the new findings.",
+      "why": "F0290 and F0291 are the only contested findings in Milestone 5. Resolving them restores mathematical rigor and dependency soundness to the causal discovery catalogue before advancing further.",
+      "status": "active",
+      "history": [
+        {
+          "cycle": 97,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "F0290 and F0291 are the only contested findings in Milestone 5. Resolving them restores mathematical rigor and dependency soundness to the causal discovery catalogue before advancing further."
+        },
+        {
+          "cycle": 97,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Following the established workflow for every milestone, contested findings must be promptly corrected to maintain dependency-tree soundness. Resolving F0290 and F0291 solidifies the formal foundations of constraint-based causal discovery in Milestone 5."
         }
       ]
     }
