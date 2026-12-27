@@ -57,15 +57,15 @@ jobs:
 
       - name: Already ran today?
         # Gemini's free quota day starts at 08:00 UTC. A scheduled start (the main one or the
-        # backup) skips itself if a cycle was recorded since then. A run that failed before
-        # finishing any cycle does not count, so the backup start tries again (on Dec 20, 2026
-        # a run stopped at its first request and the backup skipped itself).
+        # backup) skips itself if a cycle finished since then; a cycle that failed or was
+        # interrupted doesn't count (see .github/cycles_since.py), so the backup start tries
+        # again after a broken run (on Dec 20 and 24, 2026 the backup skipped itself).
         # Starting by hand ("Run workflow") always runs.
         id: today
         if: steps.kill.outputs.stop != 'true' && github.event_name == 'schedule'
         run: |
           since=$(date -u -d "today 08:00" +%Y-%m-%dT%H:%M:%S)
-          count=$(python3 -c "import sqlite3, sys; db = sqlite3.connect('file:data/knowledge.db?mode=ro', uri=True); print(db.execute('SELECT COUNT(*) FROM cycles WHERE started_at >= ?', (sys.argv[1],)).fetchone()[0])" "$since")
+          count=$(python3 .github/cycles_since.py data/knowledge.db "$since")
           if [ "$count" -gt 0 ]; then
             echo "The truth team already ran since $since: no second run today."
             echo "skip=true" >> "$GITHUB_OUTPUT"

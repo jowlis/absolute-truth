@@ -52,7 +52,10 @@ class OpenAICompatAgent(Agent):
                 text, calls, usage, finish = self._collect(stream)
         except openai.RateLimitError as e:
             raise RateLimited(str(e)) from e
-        except openai.BadRequestError as e:
+        except (openai.BadRequestError, openai.NotFoundError) as e:
+            # 404: the provider no longer serves this model (Nemotron Ultra on NVIDIA,
+            # Dec 24, 2026, although it was still listed). Like a 400, retrying the same
+            # model won't help much, so the backup model takes over (see base._guarded).
             raise Rejected(f"{type(e).__name__}: {e}") from e
         except (openai.InternalServerError, openai.APIConnectionError) as e:  # incl. timeouts
             raise Transient(f"{type(e).__name__}: {e}") from e

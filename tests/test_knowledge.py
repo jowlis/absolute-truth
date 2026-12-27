@@ -114,3 +114,32 @@ class RoadmapTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FindingsSummaryTests(unittest.TestCase):
+    def findings(self, flagged, other):
+        make = lambda i, review: {"id": f"F{i:04d}", "status": "supported", "type": "conceptual",
+                                  "confidence": 0.5, "needs_review": review,
+                                  "statement": "placeholder statement " + "x" * 80,
+                                  "builds_on": [], "refutation_condition": "placeholder"}
+        return ([make(i, True) for i in range(flagged)]
+                + [make(flagged + i, False) for i in range(other)])
+
+    def test_flagged_findings_are_always_shown_to_the_truth_team(self):
+        from loop.prompts import findings_summary
+        text = findings_summary(self.findings(50, 50), 2000)
+        self.assertEqual(text.count("NEEDS REVIEW"), 50)            # past the limit, as before
+
+    def test_limit_holds_for_flagged_findings_when_asked(self):
+        # Dec 2026: 68 flagged findings made the resource prompt 80,000 characters.
+        from loop.prompts import findings_summary
+        text = findings_summary(self.findings(50, 50), 2000, limit_flagged=True)
+        self.assertLessEqual(len(text), 2000 + 100)                 # + the note line
+        self.assertIn("F0099", text)                                # newest other finding
+        self.assertIn("F0049", text)                                # newest flagged finding
+        self.assertIn("of them flagged NEEDS REVIEW", text.splitlines()[0])
+
+    def test_short_lists_are_shown_in_full(self):
+        from loop.prompts import findings_summary
+        text = findings_summary(self.findings(2, 2), 10000, limit_flagged=True)
+        self.assertEqual(len(text.splitlines()), 4)

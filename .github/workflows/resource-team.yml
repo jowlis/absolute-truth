@@ -48,17 +48,15 @@ jobs:
         id: today
         # One resource run per quota day (Gemini's free quota resets at 08:00 UTC).
         # The backup schedule, and a start after a truth run that skipped itself, do nothing
-        # if a resource cycle was recorded since the last reset. A run that stopped before
+        # if a resource cycle finished since the last reset (failed or interrupted
+        # cycles don't count). A run that stopped before
         # finishing its cycle does not count, so the backup start tries again.
         # Starting by hand ("Run workflow") always runs.
         if: steps.kill.outputs.stop != 'true' && github.event_name != 'workflow_dispatch'
         run: |
           if [ "$(date -u +%H)" -lt 8 ]; then reset="yesterday 08:00"; else reset="today 08:00"; fi
           since=$(date -u -d "$reset" +%Y-%m-%dT%H:%M:%S)
-          count=0
-          if [ -f private/resources.db ]; then
-            count=$(python3 -c "import sqlite3, sys; db = sqlite3.connect('file:private/resources.db?mode=ro', uri=True); print(db.execute('SELECT COUNT(*) FROM cycles WHERE started_at >= ?', (sys.argv[1],)).fetchone()[0])" "$since")
-          fi
+          count=$(python3 .github/cycles_since.py private/resources.db "$since")
           if [ "$count" -gt 0 ]; then
             echo "The resource team already ran since $since: no second run needed."
             echo "stop=true" >> "$GITHUB_OUTPUT"

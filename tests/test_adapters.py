@@ -120,6 +120,18 @@ class StreamingTests(unittest.TestCase):
             with self.assertRaises(Rejected):
                 self.agent._chat("system", [{"role": "user", "content": "hi"}], [])
 
+    def test_model_no_longer_served_is_rejected(self):
+        # Dec 24, 2026: NVIDIA answered 404 for a model it still listed.
+        from agents.openai_compat_agent import _http as httpx
+        import openai
+        from agents.base import Rejected
+        response = httpx.Response(404, request=httpx.Request("POST", "https://example.invalid"))
+        error = openai.NotFoundError("Not found", response=response, body=None)
+        with self.mock.patch.object(self.agent.client.chat.completions, "create",
+                                    side_effect=error):
+            with self.assertRaises(Rejected):
+                self.agent._chat("system", [{"role": "user", "content": "hi"}], [])
+
     def test_connection_dropping_mid_stream_is_temporary(self):
         from agents.base import Transient
         with self.assertRaises(Transient):

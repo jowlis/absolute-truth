@@ -258,7 +258,14 @@ Planner's brief: {brief}
 {_reply_shape("review")}"""
 
 
-def findings_summary(findings: list, max_chars: int) -> str:
+def findings_summary(findings: list, max_chars: int, limit_flagged: bool = False) -> str:
+    """All findings, one line each, within about max_chars when the list is too long.
+
+    The truth team (limit_flagged False) always sees every finding flagged NEEDS REVIEW, so
+    it can deal with them, even past the limit. The resource team (limit_flagged True) only
+    reads findings: there the limit holds for flagged findings too. Its prompt grew to 80,000
+    characters in December 2026, and its worker models stopped answering.
+    """
     if not findings:
         return "(no findings yet)"
     lines = []
@@ -272,17 +279,34 @@ def findings_summary(findings: list, max_chars: int) -> str:
     text = "\n".join(lines)
     if len(text) <= max_chars:
         return text
-    # Too long: keep everything flagged, then the newest findings.
-    flagged = [l for l in lines if "NEEDS REVIEW" in l]
-    rest = [l for l in lines if "NEEDS REVIEW" not in l]
-    kept, size = [], sum(len(l) + 1 for l in flagged)
-    for line in reversed(rest):
-        if size + len(line) + 1 > max_chars:
-            break
-        kept.insert(0, line)
-        size += len(line) + 1
-    omitted = len(lines) - len(flagged) - len(kept)
-    return f"({omitted} older findings omitted for length)\n" + "\n".join(flagged + kept)
+    # Too long: keep the newest findings, flagged ones first. Without limit_flagged every
+    # flagged finding is kept; with it, flagged findings get at most half of the space, so
+    # the newest other findings are always shown too.
+    flagged = [i for i, l in enumerate(lines) if "NEEDS REVIEW" in l]
+    rest = [i for i, l in enumerate(lines) if "NEEDS REVIEW" not in l]
+    kept, size = set(), 0
+
+    def fill(indexes, limit):
+        nonlocal size
+        for i in reversed(indexes):
+            if i in kept:
+                continue
+            if size + len(lines[i]) + 1 > limit:
+                break
+            kept.add(i)
+            size += len(lines[i]) + 1
+
+    fill(flagged, max_chars // 2 if limit_flagged else float("inf"))
+    fill(rest, max_chars)
+    fill(flagged, max_chars)          # any space the other findings left
+    omitted_flagged = sum(1 for i in flagged if i not in kept)
+    omitted = len(lines) - len(kept)
+    note = f"({omitted} older findings omitted for length"
+    if omitted_flagged:
+        note += f", {omitted_flagged} of them flagged NEEDS REVIEW"
+    note += ")"
+    shown = [lines[i] for i in flagged if i in kept] + [lines[i] for i in rest if i in kept]
+    return note + "\n" + "\n".join(shown)
 
 
 def recent_cycles(logs: list) -> str:
