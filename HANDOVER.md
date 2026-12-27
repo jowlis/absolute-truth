@@ -57,7 +57,12 @@ losing anything. Last updated: 2026-12-07.
   Rejected along the way: OpenRouter free pool (overloaded, 429), Mistral API (no free plan
   anymore), Kimi K3.1 Pro on NVIDIA (queued for minutes). `run.py --ping` compares models.
 - **Resource team:** Qwen 4 35B (Alibaba) and Step 5 Preview (StepFun), both via
-  NVIDIA's free API. MiniMax M3.1 Flash was tried on Dec 21 and timed out on its first task. Mistral Large 4 was used until NVIDIA removed it on 2026-12-16 (every
+  NVIDIA's free API. MiniMax M3.1 Flash was tried on Dec 21 and timed out on its first task.
+  Shared cause found on Dec 27: the resource worker's prompt had grown to ~108,000 characters,
+  because findings flagged NEEDS REVIEW were exempt from `max_findings_chars` (68 flagged
+  findings = 80,000 characters). The first failure (Dec 14) came when the prompt passed about
+  60,000 characters. Since Dec 27 the limit holds for flagged findings in the resource team's
+  prompts (they get at most half of it); the truth team still sees every flagged finding. Mistral Large 4 was used until NVIDIA removed it on 2026-12-16 (every
   resource run failed Dec 16-18). Gemma 4 31B (Gemini API) was used until 2026-12-21: from
   Dec 14 every Gemma request got "429 quota exceeded" at once, so no resource cycle was
   recorded Dec 14-20 (cause on Google's side not confirmed). Separate from the truth team
@@ -143,7 +148,10 @@ owner; it publishes only updates that pass a truth-team accuracy check.
   run stopped and the backup start skipped itself, so no truth cycle that day. Since
   2026-12-21 a refused request gets one more try, then the backup model; and a scheduled
   start counts the day as done only if a cycle was recorded in the database since 08:00 UTC
-  (a failed run no longer blocks the backup start).
+  (a failed run no longer blocks the backup start). Since Dec 27 a failed or interrupted
+  cycle doesn't count either (`.github/cycles_since.py`), and a 404 ("model not found") is
+  handled like a refusal: Nemotron Ultra answered 404 from Dec 24 although NVIDIA still listed
+  it, and every truth run crashed; now Nemotron Super (backup) takes over.
 
 ## Ideas raised but not decided
 
