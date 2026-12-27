@@ -56,8 +56,9 @@ losing anything. Last updated: 2026-12-07.
   Nemotron 3 Ultra (NVIDIA, via NVIDIA's free API, backups Nemotron Super and Lightning).
   Rejected along the way: OpenRouter free pool (overloaded, 429), Mistral API (no free plan
   anymore), Kimi K3.1 Pro on NVIDIA (queued for minutes). `run.py --ping` compares models.
-- **Resource team:** Qwen 4 35B (Alibaba) and Step 5 Preview (StepFun), both via
-  NVIDIA's free API. MiniMax M3.1 Flash (Dec 21) and Step (from Dec 22) sent nothing for
+- **Resource team:** Qwen 4 35B (Alibaba, via NVIDIA's free API) and Gemma 4 31B (Google,
+  Gemini API; back since Dec 27). Step 5 Preview (StepFun) was model D Dec 22-27; NVIDIA
+  answered 504 after 5 minutes even with the shorter prompt. MiniMax M3.1 Flash (Dec 21) and Step (from Dec 22) sent nothing for
   5 minutes on every worker request; model D's silence limit was raised to 15 minutes.
   Shared cause found on Dec 27: the resource worker's prompt had grown to ~108,000 characters,
   because findings flagged NEEDS REVIEW were exempt from `max_findings_chars` (68 flagged
