@@ -181,7 +181,7 @@ Title: {update.get("title")}
 {cited_text}
 
 # All findings (for context)
-{findings_summary(all_findings, max_chars)}
+{findings_summary(all_findings, max_chars, limit_flagged=True)}
 
 Approve only if every statement in the article is supported by the cited findings and
 their status and confidence are represented honestly. Otherwise reject, listing problems.

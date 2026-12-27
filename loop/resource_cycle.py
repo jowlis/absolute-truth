@@ -102,7 +102,8 @@ class ResourceRunner(CycleRunner):
         report = self._ask(
             worker, planner, "worker", "resource_work", resource_prompts.work(
                 n, plan["task_brief"], overview, status, proposals, updates, notes,
-                prompts.findings_summary(findings, self.config["context"]["max_findings_chars"]),
+                prompts.findings_summary(findings, self.config["context"]["max_findings_chars"],
+                                         limit_flagged=True),
                 max_p, max_u),
             lambda r: ([f"too many proposals ({len(r['proposals'])}): at most {max_p}"]
                        if len(r["proposals"]) > max_p else [])
