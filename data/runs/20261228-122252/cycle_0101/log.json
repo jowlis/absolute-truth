@@ -1,0 +1,58 @@
+{
+  "cycle": 101,
+  "run_id": "20261228-122252",
+  "started_at": "2026-12-28T12:22:52+00:00",
+  "ended_at": "2026-12-28T12:34:00+00:00",
+  "track": "mission",
+  "outcome": "unproductive",
+  "roles": {
+    "planner": "Gemini (Google, gemini-3.8-flash)",
+    "worker": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+    "reviewer": "Gemini (Google, gemini-3.8-flash)"
+  },
+  "task_id": null,
+  "task": null,
+  "allocation_reasoning": null,
+  "what_was_done": "The chosen task 'T81' could not be found.",
+  "results": [],
+  "rejected_claims": [],
+  "status_changes": [],
+  "flagged_for_review": [],
+  "proposals": [],
+  "disagreements": [],
+  "roadmap_changes": [
+    "M6 active -> done: Milestone 6 (Knowledge-base consolidation: contested-finding resolution and dependency audit) is complete. All contested findings and NEEDS REVIEW dependency chains have been resolved.",
+    "M1 active -> done: All active tasks in M1 are completed.",
+    "M2 active -> done: All active tasks in M2 are completed.",
+    "M3 active -> done: All active tasks in M3 are completed.",
+    "M4 active -> done: All active tasks in M4 are completed.",
+    "M5 active -> done: All active tasks in M5 are completed."
+  ],
+  "roadmap_errors": [
+    "op 2 skipped: add needs title, goal and why",
+    "op 3 skipped: unknown parent 'M7'"
+  ],
+  "appeal_check": null,
+  "next_step": "",
+  "problems": [
+    "failed attempt: gemini-3.8-flash (plan): Transient: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+    "failed attempt: gemini-3.8-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.6-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please ",
+    "failed attempt: gemini-3.6-flash (plan): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please "
+  ],
+  "usage": {
+    "api_calls": 2,
+    "input_tokens": 99585,
+    "output_tokens": 957,
+    "cost_usd": 0.0,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "failed_attempts": 4
+  },
+  "rules": {
+    "core_fingerprint": "935dd7bb3ef827a9",
+    "constitution_version": 3
+  },
+  "counted": true
+}

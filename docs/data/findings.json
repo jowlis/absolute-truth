@@ -11302,9 +11302,9 @@
   "confidence": 0.95,
   "refutation_condition": "A counterexample environment μ and an alternative computable agent policy π' that achieves strictly higher expected total reward than AIXI across all computable environments without an additive complexity bound, or a formal proof that Pareto/self-optimality does not hold in the class of all computable environments.",
   "evidence": "Proven by Marcus Hutter (2000, 2005) using universal Solomonoff convergence bounds (F0261) and sequential decision theory, establishing that universal Bayesian agents achieve maximal asymptotic performance across all semi-measures dominated by M.",
-  "status": "contested",
-  "superseded_by": null,
-  "needs_review": 1,
+  "status": "superseded",
+  "superseded_by": "F0302",
+  "needs_review": 0,
   "sources": [
    "Marcus Hutter, 'Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability', Springer (2005)",
    "Shane Legg and Marcus Hutter, 'Universal Intelligence: A Definition of Machine Intelligence', Minds and Machines 17(4):391-444 (2007)"
@@ -11313,7 +11313,7 @@
   "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3-ultra-550b-a55b)",
   "review_note": "Optimality properties are imprecisely stated: (1) 'Pareto optimality' phrasing is non-standard — Hutter's result is typically called 'universal optimality' or 'Pareto optimality' meaning no other policy dominates AIXI in all computable environments; the addition 'and in at least one environment its performance is strictly superior' is not part of the definition. (2) 'Self-optimality' and 'self-decorrelating or admissible policy' are not standard terms — Hutter defines 'self-optimizing' with a specific technical meaning. (3) The convergence claim 'converging asymptotically to the optimal Bayes-optimal return' lacks precision about mode of convergence and exact sense. (4) Legg & Hutter 2007 defines universal intelligence but does not prove these optimality properties (primary source is Hutter 2000/2005). Confidence 0.95 is too high for this imprecision.",
   "created_at": "2026-12-19T09:49:34+00:00",
-  "updated_at": "2026-12-21T11:25:35+00:00",
+  "updated_at": "2026-12-28T12:58:55+00:00",
   "builds_on": [
    "F0261",
    "F0262"
@@ -11337,6 +11337,12 @@
     "event": "flagged for review",
     "reason": "depends (directly or indirectly) on superseded finding F0262 (check whether to rely on F0266)",
     "at": "2026-12-21T11:25:35+00:00"
+   },
+   {
+    "cycle": 102,
+    "event": "status contested -> superseded (replaced by F0302)",
+    "reason": "F0263 overstates AIXI's guarantees by claiming universal Pareto optimality and self-optimality in any computable environment. Claim 1 and Claim 2 supersede F0263 by accurately restating Pareto optimality as UTM-relative/vacuous over all computable environments (Leike & Hutter 2015) and self-optimality as conditional on environment classes admitting self-optimizing policies such as ergodic MDPs (Hutter 2002). | reviewer: F0263 claims universal Pareto and self-optimality across all computable environments, which the verified sources refute or qualify. The two accepted claims restate these properties accurately — UTM-relative/vacuous for Pareto optimality; conditional on classes admitting self-optimizing policies for self-optimality — each explicitly superseding F0263, with sources, refutation conditions, confidence, type, builds_on and unverified-by-tool flags. Marking F0263 superseded is correct. Minor wording note: superseded_by names only 'claim 1', but both claims jointly supersede F0263 (claim 1 for Pareto, claim 2 for self-optimality); the reason covers both, so the status change remains correct.",
+    "at": "2026-12-28T12:58:55+00:00"
    }
   ]
  },
@@ -11471,7 +11477,9 @@
   "needed_by": [
    "F0267",
    "F0268",
-   "F0270"
+   "F0270",
+   "F0302",
+   "F0303"
   ],
   "history": [
    {
@@ -11516,7 +11524,8 @@
    "F0266"
   ],
   "needed_by": [
-   "F0268"
+   "F0268",
+   "F0302"
   ],
   "history": [
    {
@@ -11559,7 +11568,9 @@
    "F0266",
    "F0267"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0303"
+  ],
   "history": [
    {
     "cycle": 89,
@@ -12837,6 +12848,88 @@
     "event": "flagged for review",
     "reason": "depends (directly or indirectly) on superseded finding F0065 (check whether to rely on F0301)",
     "at": "2026-12-27T11:25:52+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0302",
+  "cycle": 102,
+  "task_id": "T81",
+  "statement": "Pareto Optimality and Balanced Pareto Optimality of AIXI are UTM-Relative and Vacuous over the Class of All Computable Environments: Per Leike & Hutter (2015, arXiv:1510.04931) and Hutter (2005), in the class of all computable environments every policy is Pareto optimal (making Pareto optimality trivial/vacuous in that class), and Legg-Hutter intelligence orderings as well as balanced Pareto optimality depend entirely on the choice of universal Turing machine (UTM). AIXI lacks a UTM-invariance theorem for its agent performance (unlike Solomonoff induction). Consequently, AIXI does not possess a non-trivial universal Pareto optimality guarantee across all computable environments, and any performance bounds are relative to the reference UTM. (This claim explicitly supersedes contested finding F0263 regarding Pareto optimality; full internal proof details of Hutter 2005 beyond arXiv abstracts are unverified-by-tool.)",
+  "type": "verifiable",
+  "confidence": 0.92,
+  "refutation_condition": "Retrieval of Hutter (2005) or Leike & Hutter (2015) full text or a published peer-reviewed paper proving a non-vacuous, UTM-invariant Pareto optimality theorem for AIXI over the class of all computable environments.",
+  "evidence": "Tool-verified abstract of Leike & Hutter (2015, arXiv:1510.04931) establishes that Legg-Hutter intelligence and balanced Pareto optimality are entirely subjective to the UTM choice, and every policy is Pareto optimal in the class of all computable environments.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Leike & Hutter (2015, arXiv:1510.04931)",
+   "Hutter (2005), Universal Artificial Intelligence"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "The arXiv abstract of Leike & Hutter (2015, 1510.04931) is tool-verified and directly confirms each core element: every policy is Pareto optimal in the class of all computable environments (so Pareto optimality is vacuous there), Legg–Hutter intelligence and balanced Pareto optimality are entirely subjective to the UTM choice, and no UTM-invariance theorem is known for AIXI (unlike Solomonoff induction). Hutter (2005) is named as AIXI's source in that abstract; the claim honestly flags its book-level proof details as unverified-by-tool. Type 'verifiable' and confidence 0.92 are honest; the refutation condition is appropriate.",
+  "created_at": "2026-12-28T12:58:55+00:00",
+  "updated_at": "2026-12-28T12:58:55+00:00",
+  "builds_on": [
+   "F0266",
+   "F0267"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 102,
+    "event": "created as supported",
+    "reason": "The arXiv abstract of Leike & Hutter (2015, 1510.04931) is tool-verified and directly confirms each core element: every policy is Pareto optimal in the class of all computable environments (so Pareto optimality is vacuous there), Legg–Hutter intelligence and balanced Pareto optimality are entirely subjective to the UTM choice, and no UTM-invariance theorem is known for AIXI (unlike Solomonoff induction). Hutter (2005) is named as AIXI's source in that abstract; the claim honestly flags its book-level proof details as unverified-by-tool. Type 'verifiable' and confidence 0.92 are honest; the refutation condition is appropriate.",
+    "at": "2026-12-28T12:58:55+00:00"
+   },
+   {
+    "cycle": 102,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0266, F0267",
+    "at": "2026-12-28T12:58:55+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0303",
+  "cycle": 102,
+  "task_id": "T81",
+  "statement": "Self-Optimality of AIXI is Conditional on Environment Classes Admitting Self-Optimizing Policies: Per Hutter (2002, arXiv:cs/0204040) and Hutter (2005), the Bayes-optimal policy p^ξ based on a universal mixture distribution ξ over an environment class M is self-optimizing (achieving asymptotic average value convergence to the optimal value of the infeasible policy p^μ for all μ ∈ M) if and only if M admits self-optimizing policies. This condition holds for classes such as ergodic (partially observable, k-th order) Markov Decision Processes (MDPs), but does NOT hold unconditionally across all computable environments. In general non-ergodic or traps-containing computable environments, AIXI can fail to achieve optimal expected return. (This claim explicitly supersedes contested finding F0263 regarding self-optimality; full internal proof details of Hutter 2005 beyond arXiv abstracts are unverified-by-tool.)",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "Retrieval of Hutter (2002, arXiv:cs/0204040) or Hutter (2005) full text demonstrating that the Bayes-optimal policy is self-optimizing in every computable environment μ without requiring that the environment class M admits self-optimizing policies.",
+  "evidence": "Tool-verified abstract of Hutter (2002, arXiv:cs/0204040) proves that the necessary condition that an environment class M admits self-optimizing policies is also sufficient for the Bayes mixture policy p^ξ to be self-optimizing, covering ergodic (PO, k-th order) MDPs but not all computable environments.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "Hutter (2002, arXiv:cs/0204040)",
+   "Hutter (2005), Universal Artificial Intelligence"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "The arXiv abstract of Hutter (2002, cs/0204040) is tool-verified and directly confirms: the Bayes-optimal mixture policy p^xi is self-optimizing (average value converges asymptotically for all mu in M to the optimal value of the infeasible p^mu), the necessary condition that M admits self-optimizing policies is also sufficient, and the setting includes (partial observable, kth-order) MDPs. Hence self-optimality is conditional on the class admitting self-optimizing policies and is not universal over all computable environments; the traps/non-ergodic failure corollary follows from conditionality. Type 'verifiable' and confidence 0.90 are honest; the refutation condition is appropriate.",
+  "created_at": "2026-12-28T12:58:55+00:00",
+  "updated_at": "2026-12-28T12:58:55+00:00",
+  "builds_on": [
+   "F0266",
+   "F0268"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 102,
+    "event": "created as supported",
+    "reason": "The arXiv abstract of Hutter (2002, cs/0204040) is tool-verified and directly confirms: the Bayes-optimal mixture policy p^xi is self-optimizing (average value converges asymptotically for all mu in M to the optimal value of the infeasible p^mu), the necessary condition that M admits self-optimizing policies is also sufficient, and the setting includes (partial observable, kth-order) MDPs. Hence self-optimality is conditional on the class admitting self-optimizing policies and is not universal over all computable environments; the traps/non-ergodic failure corollary follows from conditionality. Type 'verifiable' and confidence 0.90 are honest; the refutation condition is appropriate.",
+    "at": "2026-12-28T12:58:55+00:00"
+   },
+   {
+    "cycle": 102,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0266, F0268",
+    "at": "2026-12-28T12:58:55+00:00"
    }
   ]
  }
