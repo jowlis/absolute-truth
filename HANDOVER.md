@@ -53,7 +53,8 @@ losing anything. Last updated: 2026-12-07.
   monthly Google Cloud credit that can pay for API use: the amount was not checked yet.
 - **Caps (core):** $2 per run, $5 per day, $20 per month; 50% of the month for each team.
 - **Truth team:** Gemini (`gemini-3.8-flash`, backups 3.6 Flash and 3.5 Flash-Lite) and
-  Nemotron 3 Ultra (NVIDIA, via NVIDIA's free API, backups Nemotron Super and Lightning).
+  Nemotron 3.5 Super (NVIDIA, via NVIDIA's free API, backup Nemotron 3.5 Lightning).
+  Nemotron 3 Ultra was the main model until Dec 28: NVIDIA answered 404 from Dec 24.
   Rejected along the way: OpenRouter free pool (overloaded, 429), Mistral API (no free plan
   anymore), Kimi K3.1 Pro on NVIDIA (queued for minutes). `run.py --ping` compares models.
 - **Resource team:** Qwen 4 35B (Alibaba, via NVIDIA's free API) and Gemma 4 31B (Google,
