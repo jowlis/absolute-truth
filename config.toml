@@ -58,6 +58,11 @@ web_search = false                # no built-in search; uses Wikipedia/arXiv loo
 # - MiniMax M3.1 Flash (minimaxai/minimax-m3.1-flash, lab "MiniMax") was model D on Dec 21
 #   only: on its first real task it sent nothing for 5 minutes, 4 times in a row (timeout).
 #   Replaced by Step 5 Preview (StepFun), which answered in 11 s in the Dec 18 test.
+# - Step 5 Preview (stepfun-ai/step-5-preview, lab "StepFun", NVIDIA, timeout_seconds 900)
+#   was model D Dec 22-27. Even with the shorter prompt (Dec 27, ~60,000 characters) NVIDIA
+#   answered "504 Gateway Timeout" after 5 minutes, every time.
+# - Gemma is back as model D since Dec 27: it worked until Dec 13, while the worker prompt was
+#   below ~60,000 characters, and failed from Dec 14, when the prompt grew past it.
 
 [models.C]
 label = "Qwen"
@@ -77,21 +82,19 @@ supports_tools = true
 web_search = false
 
 [models.D]
-label = "Step"
-lab = "StepFun"
-provider = "openai_compatible"
-base_url = "https://integrate.api.nvidia.com/v1"   # NVIDIA's free developer API
-model = "stepfun-ai/step-5-preview"
-key_env = "NVIDIA_API_KEY"
+label = "Gemma"
+lab = "Google"
+provider = "gemini"
+model = "gemma-4-31b-it"          # Google's open model; its free quota is separate from Gemini Flash
+key_env = "GEMINI_API_KEY"
 input_price_per_mtok = 0.0
 output_price_per_mtok = 0.0
-max_output_tokens = 16384
-requests_per_minute = 20
+max_output_tokens = 8192
+requests_per_minute = 10
 requests_per_day = 100
-timeout_seconds = 900             # 15 minutes of silence (test since Dec 22: 300 s cut off
-                                  # GLM, MiniMax and Step as worker; maybe they think silently)
-max_reply_seconds = 1800
+timeout_seconds = 300
 supports_tools = false            # resource work needs no tools; keeps it simple and safe
+system_in_prompt = true           # some open models don't accept separate system instructions
 web_search = false
 
 [private]
