@@ -106,6 +106,7 @@ def build(data_dir: Path, out_dir: Path, config: dict) -> dict:
     _write(out_dir / "findings.html", pages.findings_page(site, findings))
     _write(out_dir / "about.html", pages.about_page(site, findings))
     _write(out_dir / "corrections.html", pages.corrections_page(site, corrections(kb, findings)))
+    _write(out_dir / "cite.html", pages.cite_page(site, findings, logs, updates))
     _write(out_dir / "path.html", pages.path_page(site, logs))
     _write(out_dir / "verify.html", pages.verify_page(site, chain))
     if site["site_url"]:

@@ -35,7 +35,8 @@ class WebsiteTests(unittest.TestCase):
     def test_site_has_every_page_and_open_data(self):
         _, out = built_site()
         for name in ("index.html", "roadmap.html", "findings.html", "path.html", "rules.html",
-                     "updates.html", "verify.html", "about.html", "corrections.html", "style.css", "verify_chain.py",
+                     "updates.html", "verify.html", "about.html", "corrections.html",
+                     "cite.html", "style.css", "verify_chain.py",
                      "findings/F0001.html", "cycles/0001.html", "cycles/0001-transcript.html",
                      "data/cycles.json", "data/findings.json", ".nojekyll"):
             self.assertTrue((out / name).exists(), name)
@@ -90,6 +91,18 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("reason for refuting", page)
         self.assertNotIn("<script>x", page)
         self.assertNotIn("<b>old</b>", page)
+
+    def test_cite_page_shows_the_licenses_and_is_linked_from_every_page(self):
+        _, out = built_site()
+        page = (out / "cite.html").read_text(encoding="utf-8")
+        self.assertIn("https://creativecommons.org/licenses/by/4.0/", page)
+        self.assertIn("MIT license", page)
+        self.assertIn('href="cycles/0003.html"', page)          # the newest cycle is the example
+        self.assertIn('href="cite.html"', (out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../cite.html"', (out / "cycles" / "0001.html").read_text(encoding="utf-8"))
+        root = Path(build.ROOT)
+        self.assertIn("MIT License", (root / "LICENSE").read_text(encoding="utf-8"))
+        self.assertIn("Attribution 4.0", (root / "LICENSE-CC-BY-4.0.txt").read_text(encoding="utf-8"))
 
     def test_about_page_names_the_models_from_the_config(self):
         _, out = built_site()
