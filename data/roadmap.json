@@ -1,6 +1,6 @@
 {
-  "version": 98,
-  "cycle": 103,
+  "version": 101,
+  "cycle": 106,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -2632,7 +2632,7 @@
       "title": "Catalogue and verify the Pusey-Barrett-Rudolph (PBR) Theorem on Quantum State Realism",
       "goal": "Formulate verifiable claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) Harrigan-Spekkens ontological models framework and definitions of ψ-ontic vs ψ-epistemic models; (2) The Pusey-Barrett-Rudolph (PBR 2012) Theorem statement and preparation independence assumption; (3) The explicit proof construction for non-orthogonal states using entangled measurement bases with zero-probability assignments; (4) Domain boundaries, physical loopholes (retrocausality, superdeterminism, failure of preparation independence), and noise-tolerant extensions.",
       "why": "The PBR theorem (Nature Physics 2012) is the landmark theorem of modern quantum ontology, proving that quantum states cannot be interpreted as mere subjective knowledge (epistemic states) over an underlying reality without violating preparation independence. This establishes foundational bounds on what quantum states physically represent.",
-      "status": "active",
+      "status": "abandoned",
       "history": [
         {
           "cycle": 103,
@@ -2645,6 +2645,99 @@
           "by": "Gemini",
           "change": "proposed -> active",
           "reason": "Initiate work on task T82 as the foundational first task of Milestone 8."
+        },
+        {
+          "cycle": 104,
+          "by": "Nemotron",
+          "change": "active -> abandoned",
+          "reason": "Too broad (Harrigan-Spekkens framework, PBR statement and preparation independence, explicit proof construction, loopholes and noise-tolerant extensions) for one session; cycle 103 yielded no report. Splitting into focused single-session tasks beginning with T82a."
+        }
+      ]
+    },
+    {
+      "id": "T83",
+      "kind": "task",
+      "parent": "M8",
+      "title": "Verify PBR theorem statement, citation, and preparation independence assumption",
+      "goal": "Produce exactly one verifiable finding (at most one claim) using wikipedia_search and/or web_search: (1) exact PBR citation — Pusey, Barrett & Rudolph, \"On the reality of the quantum state\", Nature Physics 8, 475–478 (2012), arXiv:1111.3328 — and its core result: under the preparation independence assumption, no ontological model in which quantum states are merely epistemic (overlapping ontic-state distributions for non-orthogonal states) can reproduce quantum predictions; quantum states are ψ-ontic; (2) the preparation independence assumption stated precisely — for independently prepared systems, the ontic-state probability distributions are independent (joint distribution factorizes; preparation procedures uncorrelated); (3) domain boundary (Harrigan–Spekkens ontological models framework; projective-measurement construction for two non-orthogonal states; preparation independence) and a refutation condition (an explicit preparation-independent ψ-epistemic model reproducing quantum statistics for non-orthogonal states, or a flaw in the zero-probability measurement argument); (4) flag any element not confirmed by the tools as unverified-by-tool; (5) include confidence (suggest 0.90–0.95), type verifiable, sources, and builds_on (none — first M8 finding).",
+      "why": "T82 failed once because it covered four sub-topics in one session. Starting with the theorem statement, exact citation, and preparation independence assumption is concrete, citation-grounded, and completable in one session with the tools that have worked reliably (wikipedia_search, web_search). This follows the established split pattern (T21→T22/T23/T24, T58→T59/T60).",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 104,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "T82 failed once because it covered four sub-topics in one session. Starting with the theorem statement, exact citation, and preparation independence assumption is concrete, citation-grounded, and completable in one session with the tools that have worked reliably (wikipedia_search, web_search). This follows the established split pattern (T21→T22/T23/T24, T58→T59/T60)."
+        },
+        {
+          "cycle": 104,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: M8 is active and T82 failed once for being too broad. Splitting into focused tasks and starting with the citation-verifiable theorem core keeps the session completable, respects the ≤8-claims limit (exactly 1 finding), and rebuilds momentum on the quantum foundations milestone."
+        },
+        {
+          "cycle": 104,
+          "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T84",
+      "kind": "task",
+      "parent": "M8",
+      "title": "Catalogue and verify Harrigan-Spekkens framework and PBR two-state proof construction",
+      "goal": "Formulate: (1) a conceptual finding defining the Harrigan-Spekkens (2010) ontological models framework (ontic state space Λ, epistemic distributions p(λ|ψ), response functions ξ_k(λ), Born rule reproduction, and formal mathematical distinction between ψ-ontic and ψ-epistemic models); (2) a verifiable finding detailing the PBR (2012) two-state entangled measurement construction, verifying with Python and literature that each of the 4 entangled basis states is orthogonal to one product preparation, and demonstrating that preparation independence + epistemic overlap forces ∑ ξ_k(λ*, λ*) = 0, contradicting POVM normalization ∑ ξ_k = 1.",
+      "why": "Provides the formal ontological definitions and the exact mathematical proof mechanism for the PBR theorem catalogued in F0304, demonstrating how quantum mechanics rules out ψ-epistemic models under preparation independence.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 105,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Provides the formal ontological definitions and the exact mathematical proof mechanism for the PBR theorem catalogued in F0304, demonstrating how quantum mechanics rules out ψ-epistemic models under preparation independence."
+        },
+        {
+          "cycle": 105,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: Following Cycle 104's completion of T83 (which established the PBR theorem statement and citation in F0304), the essential next step in Milestone 8 is to catalogue the formal Harrigan-Spekkens ontological framework and the exact two-state entangled measurement proof mechanism. This provides the concrete mathematical derivation explaining why preparation-independent ψ-epistemic models contradict quantum predictions, while keeping the work small, rigorous, and verifiable via Python and literature tools."
+        },
+        {
+          "cycle": 105,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T85",
+      "kind": "task",
+      "parent": "M8",
+      "title": "Verify PBR domain boundaries, loopholes, and noise tolerance",
+      "goal": "At most 3 findings: (1) re-verified PBR statement/citation with unconfirmed F0304 elements flagged unverified-by-tool, proposing a corrected finding superseding F0304 at confidence 0.80 if elements cannot be confirmed; (2) one verifiable finding on PBR failure modes/loopholes (preparation independence failure permits psi-epistemic models; retrocausal/superdeterministic models evade PBR; exact zero-probability argument is not noise-tolerant) with citations, confidence 0.80-0.85, refutation condition; (3) one conceptual finding classifying PBR evasion routes by rejected assumption, confidence ~0.80. All findings include sources (arXiv IDs where found), builds_on (F0304, F0305, F0306), and explicit unverified-by-tool flags.",
+      "why": "Continues M8 after T83/T84 (PBR statement/citation and two-state proof construction verified). Cycle-105 next step: examine PBR domain boundaries, failure modes (preparation independence violations, retrocausality, superdeterminism), and noise tolerance. No contested findings remain to block progress (M6/M7 resolved all). Small, literature-verifiable task achievable in one session with wikipedia_search and arxiv_search; its results are dependencies for later M8 work.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 106,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "Continues M8 after T83/T84 (PBR statement/citation and two-state proof construction verified). Cycle-105 next step: examine PBR domain boundaries, failure modes (preparation independence violations, retrocausality, superdeterminism), and noise tolerance. No contested findings remain to block progress (M6/M7 resolved all). Small, literature-verifiable task achievable in one session with wikipedia_search and arxiv_search; its results are dependencies for later M8 work."
+        },
+        {
+          "cycle": 106,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: M8 is active and T83/T84 are complete (PBR statement/citation verified as F0304; Harrigan–Spekkens framework as F0305 conceptual; two-state proof construction verified as F0306). The cycle-105 next step is to examine PBR domain boundaries, failure modes (preparation independence violations, retrocausality, superdeterminism) and noise tolerance. No contested findings remain to block progress (M6/M7 resolved all contested findings and NEEDS REVIEW dependency chains). This is a small, focused literature-verification task achievable in one session with wikipedia_search and arxiv_search, and its results (loophole taxonomy, noise-tolerance status) are dependencies any later M8 work on Frauchiger–Renner, Bong et al. Wigner's Friend, or Leggett–Garg macrorealism would rely on."
+        },
+        {
+          "cycle": 106,
+          "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
         }
       ]
     }
