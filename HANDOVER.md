@@ -115,7 +115,13 @@ losing anything. Last updated: 2026-12-29.
   R0015, R0019, R0020 and R0022) and a Corrections page (every superseded or refuted finding
   with its recorded reason). R0029, R0032, R0033 No (the site already has them); R0025, R0027
   Later. R0022's publishing steps must not be followed: they change the GitHub Pages settings.
-  Still unanswered: R0016, R0017, R0018, R0021, R0023, R0024, R0026, R0028, R0030, R0031.
+  Same day: R0017 Yes (but "independent" and "cross-verified" are also banned words), R0030
+  Yes, R0031 Yes (subject titles for updates); R0018, R0021, R0026, R0028 No; R0016, R0023,
+  R0024 Later (when the owner announces the project). R0021's prices were not checked, so a
+  Claude session still owes the comparison. All proposals up to R0035 are answered.
+- **Licenses (owner's choice, 2026-12-29, from R0030):** texts and findings CC BY 4.0, code
+  MIT, in the name of "the Absolute Truth project" (never the owner's name). Quotes from
+  other sources are excluded. The website's "Cite and reuse" page explains it.
 - **No public update has been published yet** (as of 2026-11-27): every article so far
   failed the truth team's accuracy check for overstating findings. That is the check working.
 - **The owner prefers not to use PowerShell**: hence the dashboard and the cloud runs.

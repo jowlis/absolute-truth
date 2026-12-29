@@ -259,6 +259,15 @@ cycle log.
 | `knowledge/roadmap.py` | Roadmap tree, operations, versions, rendering |
 | `tests/` | Unit tests and full mock runs |
 
+## Licenses
+
+- **Code:** MIT (`LICENSE`).
+- **Texts and findings** (the documents here, `data/` and the website in `docs/`): Creative
+  Commons Attribution 4.0 (`LICENSE-CC-BY-4.0.txt`). Credit "Absolute Truth" with a link.
+- Quotes from other sources in the findings and transcripts keep their own authors' terms.
+
+How to cite the work: the website's "Cite and reuse" page.
+
 ## Changing models
 
 Edit `config.toml`. Any provider with an OpenAI-format API needs only

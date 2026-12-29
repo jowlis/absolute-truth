@@ -130,7 +130,8 @@ def layout(site: dict, title: str, body: str, active: str, depth: int = 0) -> st
 <footer>
 Built {esc(site["built_at"])} from {site["cycle_count"]} cycles ·
 constitution v{esc(rules["constitution_version"])} · core fingerprint
-<code>{esc(rules["core_fingerprint"])}</code>{source}
+<code>{esc(rules["core_fingerprint"])}</code>{source} ·
+<a href="{prefix}cite.html">cite and reuse</a>
 </footer>
 </body>
 </html>
@@ -318,6 +319,63 @@ Nothing is deleted: each one stays on the site with its history.</p>
 of {site["finding_count"]} findings. The reasons are the agents' own words, unedited.</p>
 {"".join(items) or '<p class="muted">No corrections yet.</p>'}
 """, "corrections")
+
+
+CC_BY_URL = "https://creativecommons.org/licenses/by/4.0/"
+
+
+def cite_page(site: dict, findings: list, logs: list, updates: list) -> str:
+    """How to cite the work, and the licenses the owner chose. The examples are always the
+    newest supported finding, update and cycle, so nobody picks them."""
+    title, base = esc(site["title"]), (site.get("site_url") or "").rstrip("/")
+
+    def example(heading: str, text: str, path: str) -> str:
+        address = f"{base}/{path}" if base else path
+        return (f'<h3>{heading}</h3><div class="card">{title}. {text} '
+                f'<a href="{esc(path)}">{esc(address)}</a></div>')
+
+    examples = []
+    supported = [f for f in findings if f["status"] == "supported"]
+    if supported:
+        f = max(supported, key=lambda f: f["id"])
+        examples.append(example("A finding", f'Finding {esc(f["id"])} ({esc(f["status"])}, '
+                                f'confidence {f["confidence"]:.2f}), recorded '
+                                f'{esc(f["created_at"][:10])}.', f'findings/{f["id"]}.html'))
+    if updates:
+        u = updates[-1]
+        examples.append(example("An update", f'"{esc(u["title"])}" ({esc(u["id"])}), '
+                                f'{esc(u["at"][:10])}.', f'updates.html#{u["id"]}'))
+    if logs:
+        log = logs[-1]
+        examples.append(example("A cycle", f'Cycle {int(log["cycle"])}, '
+                                f'{esc((log.get("ended_at") or "")[:10])}.',
+                                f'cycles/{int(log["cycle"]):04d}.html'))
+    repo = site.get("repo_url")
+    code = f'<a href="{esc(repo)}">source code</a>' if repo else "source code"
+    mit = f'<a href="{esc(repo)}/blob/main/LICENSE">MIT license</a>' if repo else "MIT license"
+    return layout(site, "Cite and reuse", f"""
+<h1>Cite and reuse</h1>
+<h2>How to cite</h2>
+<p>Give the project's name, the number, the date and the link. For a finding, always include
+its status and confidence as they are when you cite it: both can change when later cycles
+correct it. Describe findings as reviewed by AI models, not as proven.</p>
+{"".join(examples) or '<p class="muted">Nothing to cite yet.</p>'}
+
+<h2>What you may reuse</h2>
+<ul>
+<li><strong>Texts and findings</strong> (this website, the findings, updates, cycle records
+and transcripts, and the open data): <a href="{CC_BY_URL}">Creative Commons Attribution 4.0
+(CC BY 4.0)</a>. You may share and change them, also commercially, if you credit the project,
+link to the license and say what you changed.</li>
+<li><strong>Code</strong> (the {code} of this project): {mit}. You may use and change it
+freely if you keep the license notice.</li>
+</ul>
+<p>To give credit, this is enough: "{title}, {esc(base or "link to this website")},
+CC BY 4.0", with a link to the page you used.</p>
+<div class="card"><strong>Not covered: other people's work.</strong> The findings and
+transcripts quote sources such as papers and Wikipedia. Those quotes stay under their own
+authors' terms. Check the original source before you reuse them.</div>
+""", "cite")
 
 
 def roadmap_page(site: dict, roadmap: dict, versions: list) -> str:
