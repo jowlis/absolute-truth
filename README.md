@@ -81,7 +81,9 @@ it. Everything below can also be done by typing commands.
 
 ## The public website (Phase 3)
 
-`website/build.py` turns the data into a static website in `docs/`: home, roadmap (with
+`website/build.py` turns the data into a static website in `docs/`: home, about
+(how the project works and how to read a finding), corrections (every replaced or refuted
+finding, with the recorded reason), roadmap (with
 every version), findings (filterable, one page each), the path (every cycle, with full
 transcripts), rules, resource proposals, and a "verify it yourself" page with the history
 chain as open data (`data/cycles.json`) and a 40-line checker (`verify_chain.py`).

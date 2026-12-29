@@ -3,7 +3,7 @@
 Read this together with `CLAUDE.md` (the principles every session follows) and `README.md`
 (how to run and read everything). This file records what was decided, why, where things
 stand, and what to watch, so that any new session or Claude Project can continue without
-losing anything. Last updated: 2026-12-07.
+losing anything. Last updated: 2026-12-29.
 
 ## Where everything lives
 
@@ -111,6 +111,11 @@ losing anything. Last updated: 2026-12-07.
   comparison); R0011 Yes (sentence-by-sentence check of drafts); R0012 Later (after the
   About page; texts overclaimed "machine-verified"); R0013 Later; R0014 Yes (one update per
   cycle, limits section only from findings). All proposals up to R0014 are answered.
+  2026-12-29: R0034 and R0035 Yes: the website gets an About page (it also covers R0002, R0010,
+  R0015, R0019, R0020 and R0022) and a Corrections page (every superseded or refuted finding
+  with its recorded reason). R0029, R0032, R0033 No (the site already has them); R0025, R0027
+  Later. R0022's publishing steps must not be followed: they change the GitHub Pages settings.
+  Still unanswered: R0016, R0017, R0018, R0021, R0023, R0024, R0026, R0028, R0030, R0031.
 - **No public update has been published yet** (as of 2026-11-27): every article so far
   failed the truth team's accuracy check for overstating findings. That is the check working.
 - **The owner prefers not to use PowerShell**: hence the dashboard and the cloud runs.
