@@ -43,6 +43,21 @@ def prepare_output(out_dir: Path) -> None:
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages: serve files as they are
 
 
+def corrections(kb, findings: list) -> list[dict]:
+    """Findings that are now superseded or refuted, with the recorded change, newest first."""
+    by_id = {f["id"]: f for f in findings}
+    found = []
+    for f in findings:
+        if f["status"] not in ("superseded", "refuted"):
+            continue
+        changes = [e for e in kb.events(f["id"]) if f"-> {f['status']}" in e["event"]]
+        if changes:
+            last = changes[-1]
+            found.append({"finding": f, "replacement": by_id.get(f.get("superseded_by")),
+                          "cycle": last["cycle"], "reason": last["reason"], "at": last["at"]})
+    return sorted(found, key=lambda c: (c["at"], c["finding"]["id"]), reverse=True)
+
+
 def build(data_dir: Path, out_dir: Path, config: dict) -> dict:
     """Build the whole site. Returns a short summary."""
     db_path = data_dir / "knowledge.db"
@@ -75,6 +90,9 @@ def build(data_dir: Path, out_dir: Path, config: dict) -> dict:
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "rules": integrity.rules_in_force(),
         "cycle_count": len(logs),
+        "finding_count": len(findings),
+        "teams": {team: [config["models"][key] for key in keys]
+                  for team, keys in config["teams"].items()},
     }
 
     prepare_output(out_dir)
@@ -86,6 +104,8 @@ def build(data_dir: Path, out_dir: Path, config: dict) -> dict:
     _write(out_dir / "updates.html", pages.updates_page(site, updates))
     _write(out_dir / "roadmap.html", pages.roadmap_page(site, roadmap, versions))
     _write(out_dir / "findings.html", pages.findings_page(site, findings))
+    _write(out_dir / "about.html", pages.about_page(site, findings))
+    _write(out_dir / "corrections.html", pages.corrections_page(site, corrections(kb, findings)))
     _write(out_dir / "path.html", pages.path_page(site, logs))
     _write(out_dir / "verify.html", pages.verify_page(site, chain))
     if site["site_url"]:

@@ -35,7 +35,7 @@ class WebsiteTests(unittest.TestCase):
     def test_site_has_every_page_and_open_data(self):
         _, out = built_site()
         for name in ("index.html", "roadmap.html", "findings.html", "path.html", "rules.html",
-                     "updates.html", "verify.html", "style.css", "verify_chain.py",
+                     "updates.html", "verify.html", "about.html", "corrections.html", "style.css", "verify_chain.py",
                      "findings/F0001.html", "cycles/0001.html", "cycles/0001-transcript.html",
                      "data/cycles.json", "data/findings.json", ".nojekyll"):
             self.assertTrue((out / name).exists(), name)
@@ -66,6 +66,40 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn('href="javascript:', page)
         self.assertIn('href="https://example.org/paper"', page)
         self.assertNotIn("<script>alert", (out / "findings.html").read_text(encoding="utf-8"))
+
+    def test_corrections_page_shows_the_recorded_reason_escaped(self):
+        data = temp_dir()
+        runner = mock_runner(data)
+        runner.run_cycle()
+        claim = {"cycle": 1, "task_id": None, "type": "verifiable", "confidence": 0.5,
+                 "refutation_condition": "r", "evidence": "e", "status": "supported",
+                 "sources": [], "builds_on": [], "created_by": "a", "reviewed_by": "b",
+                 "review_note": None}
+        old, new, wrong, kept = (runner.kb.add_finding(**claim, statement=text) for text in (
+            "placeholder <b>old</b>", "placeholder new", "placeholder wrong", "placeholder kept"))
+        runner.kb.set_status(old, "superseded", "reason <script>x</script>", 1, superseded_by=new)
+        runner.kb.set_status(wrong, "refuted", "reason for refuting", 1)
+        out = temp_dir() / "docs"
+        build.build(data, out, load_config())
+        page = (out / "corrections.html").read_text(encoding="utf-8")
+        self.assertIn(f'id="{old}"', page)
+        self.assertIn(f'id="{wrong}"', page)
+        self.assertNotIn(f'id="{kept}"', page)
+        self.assertIn(f'Replaced by <a href="findings/{new}.html">', page)
+        self.assertIn("reason &lt;script&gt;x&lt;/script&gt;", page)
+        self.assertIn("reason for refuting", page)
+        self.assertNotIn("<script>x", page)
+        self.assertNotIn("<b>old</b>", page)
+
+    def test_about_page_names_the_models_from_the_config(self):
+        _, out = built_site()
+        page = (out / "about.html").read_text(encoding="utf-8")
+        config = load_config()
+        for keys in config["teams"].values():
+            for key in keys:
+                self.assertIn(f'{config["models"][key]["label"]} ({config["models"][key]["lab"]})', page)
+        self.assertIn('href="about.html"', (out / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("1%", page)        # donation details wait for phase 4
 
     def test_feed_lists_findings_and_cycles_and_escapes_agent_text(self):
         import xml.etree.ElementTree as ET

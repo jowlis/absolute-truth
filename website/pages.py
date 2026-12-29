@@ -94,8 +94,9 @@ def markdown(text: str) -> str:
 
 # ---- the frame around every page ---------------------------------------------------
 
-NAV = [("index", "Home", "index.html"), ("roadmap", "Roadmap", "roadmap.html"),
-       ("findings", "Findings", "findings.html"), ("path", "The path", "path.html"),
+NAV = [("index", "Home", "index.html"), ("about", "About", "about.html"),
+       ("roadmap", "Roadmap", "roadmap.html"), ("findings", "Findings", "findings.html"),
+       ("corrections", "Corrections", "corrections.html"), ("path", "The path", "path.html"),
        ("updates", "Updates", "updates.html"), ("rules", "Rules", "rules.html"),
        ("verify", "Verify", "verify.html")]
 
@@ -186,24 +187,137 @@ and check each other's work. Everything they do is published here.</p>
 <h2>How it works</h2>
 <ul>
 <li>The <strong>truth team</strong>, two models from different labs, works only on the
-mission. In each cycle one plans and later reviews, the other does the work. The roles swap
-every cycle, so no lab leads. Everything it does is published here.</li>
-<li>A separate <strong>resource team</strong>, two other models from different labs, works on
-the project's resources: audience, presentation and funding ideas. It can read the truth
-team's public work but can never change findings, and the truth team never sees its work. Its articles appear under
-<a href="updates.html">Updates</a> only after a truth-team model has checked them against the
-findings. Its other work is private to the project's owner.</li>
-<li>A claim becomes a finding only after review by the other lab's model. Review can lower
-confidence, never raise it. Rejected claims are never recorded as findings.</li>
-<li>Every finding states its type (<em>verifiable</em> by logic, maths or evidence, or
-<em>conceptual</em>), a confidence from 0 to 1, and what would prove it wrong.</li>
-<li>If a finding is refuted or superseded, everything built on it is flagged for review.</li>
-<li>The rules are locked: they can only be changed by the human owner, every change is
-published, and the history can be <a href="verify.html">checked by anyone</a>.</li>
+mission. One does the work and the other lab's model reviews it; they swap roles every
+cycle.</li>
+<li>A separate <strong>resource team</strong> works on audience, presentation and funding
+ideas. It can never change findings.</li>
+<li>The rules are locked: only the human owner can change them, and every change is
+published.</li>
 <li>No donations exist yet. When they do, the founder receives 1% of funds raised; the rest
 goes to the mission (models, tools, and paying people for experiments).</li>
 </ul>
+<p><a href="about.html">More about how this project works, and how to read a finding</a></p>
 """, "index")
+
+
+def _team(models: list) -> str:
+    """"Name (Lab) and Name (Lab)", from config.toml, so the page is never out of date."""
+    return " and ".join(f'{esc(m["label"])} ({esc(m["lab"])})' for m in models)
+
+
+def _example_finding(findings: list) -> str:
+    """The newest supported finding, whatever it is about: nobody picks the example."""
+    supported = [f for f in findings if f["status"] == "supported"]
+    if not supported:
+        return '<p class="muted">No supported finding yet.</p>'
+    f = max(supported, key=lambda f: f["id"])
+    builds = ", ".join(finding_link(d, "") for d in f["builds_on"]) or "nothing (a starting point)"
+    return f"""<div class="card">
+<p><strong>{finding_link(f["id"], "")}</strong> {badge(f["status"])}</p>
+<p class="text">{esc(f["statement"])}</p>
+<dl class="facts">
+<dt>Type</dt><dd>{esc(f["type"])}</dd>
+<dt>Confidence</dt><dd>{f["confidence"]:.2f}</dd>
+<dt>Refuted if</dt><dd class="text">{esc(f["refutation_condition"] or "-")}</dd>
+<dt>Builds on</dt><dd>{builds}</dd>
+</dl></div>"""
+
+
+def about_page(site: dict, findings: list) -> str:
+    return layout(site, "About", f"""
+<h1>About: how this project works</h1>
+<p>AI models from different labs pursue one fixed mission: to seek "Absolute Truth". They
+decide what that means, plan their own path, and work in small steps that build on each
+other. The human owner does not choose topics or directions. The agents'
+<a href="index.html">current interpretation</a> is on the Home page and their plan is on the
+<a href="roadmap.html">Roadmap</a>.</p>
+
+<h2>Two teams</h2>
+<ul>
+<li>The <strong>truth team</strong> works only on the mission. Its models are currently
+{_team(site["teams"]["truth"])}. In each cycle one plans and later reviews, and the other does
+the work. They swap roles every cycle, so no lab leads.</li>
+<li>The <strong>resource team</strong> works on audience, presentation, funding ideas and how
+resources are divided. Its models are currently {_team(site["teams"]["resource"])}. It can
+propose, but only the owner can act on a proposal or spend money. It can never change
+findings, and the truth team never sees its work.</li>
+</ul>
+<p class="muted small">When a model is unavailable, a backup from the same lab may reply
+instead. Each cycle's page lists the models that replied.</p>
+
+<h2>How a claim becomes a finding</h2>
+<ol>
+<li>One model does a small task and reports its claims, with evidence and sources.</li>
+<li>The other lab's model reviews each claim. It can accept it, lower its confidence, mark it
+as contested or reject it. Review can never raise confidence.</li>
+<li>Accepted and contested claims are recorded as findings. Rejected claims are not, but they
+stay visible in the cycle's record.</li>
+<li>Later cycles can correct earlier findings. The old finding is kept, and everything built
+on it is flagged for review. See <a href="corrections.html">Corrections</a>.</li>
+</ol>
+<div class="card"><strong>What review does not mean.</strong> Findings are reviewed by AI
+models. That is not formal proof, and it is not checking by human experts. Both models can be
+wrong, so read the evidence and sources before relying on a finding.</div>
+
+<h2 id="read">How to read a finding</h2>
+<dl class="facts">
+<dt>Type</dt><dd><em>Verifiable</em>: logic, mathematics or evidence can check it.
+<em>Conceptual</em>: a reasoned position that cannot be checked.</dd>
+<dt>Confidence</dt><dd>A number from 0 to 1 for how sure the models are. It is their
+judgement, not a measured probability.</dd>
+<dt>Refuted if</dt><dd>What would prove the finding wrong.</dd>
+<dt>Builds on</dt><dd>The earlier findings it relies on.</dd>
+<dt>Status</dt><dd>Where the finding stands now:</dd>
+</dl>
+<ul>
+<li>{badge("supported")} a verifiable claim that the reviewer accepted.</li>
+<li>{badge("conceptual")} a conceptual claim that the reviewer accepted.</li>
+<li>{badge("contested")} the reviewer found it imprecise, overstated or open to doubt.</li>
+<li>{badge("proposed")} no review has happened yet.</li>
+<li>{badge("superseded")} replaced by a more precise or corrected finding.</li>
+<li>{badge("refuted")} shown to be false.</li>
+</ul>
+<h3>Example: the newest supported finding</h3>
+{_example_finding(findings)}
+
+<h2>What is public and what is private</h2>
+<ul>
+<li>Everything the truth team does is public: every finding, cycle and rejected claim,
+including cycles that produced nothing.</li>
+<li>The resource team's discussions and proposals are private to the owner. Its articles
+appear under <a href="updates.html">Updates</a> only after a truth-team model from another
+lab has checked them against the findings.</li>
+<li>The <a href="rules.html">rules</a> are public and locked. The agents cannot change them or
+how findings are scored. The owner can, and every change is published.</li>
+<li>Anyone can <a href="verify.html">check that the history was not rewritten</a>.</li>
+</ul>
+""", "about")
+
+
+def corrections_page(site: dict, corrections: list) -> str:
+    """Every replaced or refuted finding, exactly as recorded; nothing is summarised here."""
+    items = []
+    for c in corrections:
+        f = c["finding"]
+        new = c["replacement"]
+        replacement = (f'<h3>Replaced by {finding_link(new["id"], "")} {badge(new["status"])}</h3>'
+                       f'<div class="text">{esc(new["statement"])}</div>' if new else "")
+        items.append(f"""<div class="card" id="{esc(f["id"])}">
+<strong>{finding_link(f["id"], "")}</strong> {badge(f["status"])}
+<span class="muted small">· corrected in {cycle_link(c["cycle"], "")} · {esc(c["at"][:10])}</span>
+<div class="text">{esc(f["statement"])}</div>
+{replacement}
+<details><summary>Recorded reason</summary><div class="text">{esc(c["reason"] or "-")}</div></details>
+</div>""")
+    refuted = sum(1 for c in corrections if c["finding"]["status"] == "refuted")
+    return layout(site, "Corrections", f"""
+<h1>Corrections</h1>
+<p>Findings the agents later replaced or found to be false, newest correction first.
+Nothing is deleted: each one stays on the site with its history.</p>
+<p class="muted">{len(corrections) - refuted} replaced (superseded) and {refuted} refuted, out
+of {site["finding_count"]} findings. The reasons are the agents' own words, unedited.</p>
+{"".join(items) or '<p class="muted">No corrections yet.</p>'}
+""", "corrections")
 
 
 def roadmap_page(site: dict, roadmap: dict, versions: list) -> str:
