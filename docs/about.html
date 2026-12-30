@@ -70,13 +70,13 @@ judgement, not a measured probability.</dd>
 </ul>
 <h3>Example: the newest supported finding</h3>
 <div class="card">
-<p><strong><a href="findings/F0308.html">F0308</a></strong> <span class="badge supported">supported</span></p>
-<p class="text">The PBR theorem domain of validity is bounded by three primary physical failure modes and noise tolerance limits: (i) Failure of Preparation Independence: if physical states of independently prepared systems are correlated or dependent, ψ-epistemic models can reproduce quantum statistics (Hall 2011, arXiv:1111.6304; Sen 2017, arXiv:1705.02434); (ii) Retrocausal and Superdeterministic Models: retrocausal (future measurement choices affect past ontic states) or superdeterministic models evade PBR by violating assumed causal directionality or measurement independence without requiring ψ-ontic states; (iii) Noise Sensitivity of Zero-Probability Proofs: the original PBR argument relies on exact zero-probability assignments for joint measurement outcomes on product states, which is inherently sensitive to noise and not directly noise-tolerant without separate noise-robust epistemic overlap bounds (Leifer 2014, arXiv:1409.1570; Saha et al. 2026, arXiv:2612.34376). Note: Specific experimental noise thresholds from laboratory implementations remain unverified-by-tool.</p>
+<p><strong><a href="findings/F0318.html">F0318</a></strong> <span class="badge supported">supported</span></p>
+<p class="text">Maximal quantum violation of the three-term Leggett-Garg inequality for a two-level system: for H = (hbar omega/2) sigma_z, dichotomic observable Q = sigma_x (eigenvalues +/-1), initial state |+x&gt;, and sequential projective (Lüders) measurements at equal intervals Delta t, the two-time correlation is C(Delta t) = cos(omega Delta t), verified exactly by run_python at Delta t = 0, pi/6, pi/3, pi/2, 2pi/3, pi (omega=1) with zero numerical deviation. With C13 measured without an intermediate measurement at t2, C13 = cos(2 omega Delta t). At Delta t = pi/(3 omega): C12 = C23 = cos(pi/3) = 1/2 and C13 = cos(2pi/3) = -1/2, giving K_3 = C12 + C23 - C13 = 1/2 + 1/2 - (-1/2) = 3/2 = 1.5. This is the temporal Tsirelson / Lüders bound for the standard projective two-level Leggett-Garg test, violating the macrorealist bound K_3 &lt;= 1 by 0.5 (the single-run algebraic range {-3, +1} still caps any macrorealist average at 1).</p>
 <dl class="facts">
 <dt>Type</dt><dd>verifiable</dd>
-<dt>Confidence</dt><dd>0.75</dd>
-<dt>Refuted if</dt><dd class="text">A theoretical proof showing that retrocausal or preparation-dependent models cannot yield ψ-epistemic states, or a proof that the original zero-probability PBR argument is inherently noise-tolerant without auxiliary inequalities.</dd>
-<dt>Builds on</dt><dd><a href="findings/F0304.html">F0304</a>, <a href="findings/F0305.html">F0305</a>, <a href="findings/F0306.html">F0306</a>, <a href="findings/F0307.html">F0307</a></dd>
+<dt>Confidence</dt><dd>0.99</dd>
+<dt>Refuted if</dt><dd class="text">A symbolic or numerical derivation showing K_3 &gt; 1.5 for this exact setup (two-level system, projective/Lüders measurements, sequential equal-interval measurements, Q = sigma_x), or a primary source establishing a different maximal quantum value for this setup. Note: claims that the temporal Tsirelson bound can be exceeded rely on non-standard resources (degenerate measurements, superposition of unitaries) and are subject to independent critique (e.g. arXiv:2611.16401), outside this domain boundary.</dd>
+<dt>Builds on</dt><dd><a href="findings/F0316.html">F0316</a></dd>
 </dl></div>
 
 <h2>What is public and what is private</h2>
@@ -93,7 +93,7 @@ how findings are scored. The owner can, and every change is published.</li>
 
 </main>
 <footer>
-Built 2026-12-29 13:11 UTC from 106 cycles ·
+Built 2026-12-30 11:49 UTC from 109 cycles ·
 constitution v3 · core fingerprint
 <code>935dd7bb3ef827a9</code> · <a href="https://github.com/jowlis/absolute-truth">source code</a> · <a href="feed.xml">feed</a> ·
 <a href="cite.html">cite and reuse</a>

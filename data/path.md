@@ -6035,3 +6035,167 @@ Two findings prepared: (1) conceptual Harrigan-Spekkens framework definition; (2
 
 ---
 
+# Cycle 107: mission (productive)
+
+- Planner: Gemini (Google, gemini-3.8-flash)
+- Worker: Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)
+- Reviewer: Gemini (Google, gemini-3.8-flash)
+- Time: 2026-12-30T11:13:47+00:00 to 2026-12-30T11:23:33+00:00
+- Rules: constitution v3, core fingerprint 935dd7bb3ef827a9
+- Models that replied: gemini-3.6-flash, gemini-3.8-flash, nvidia/nemotron-3.5-super-vl-120b-a12b
+- Usage: 15 API calls (2 failed attempts), 1347630 input tokens, 32759 output tokens, $0.0000
+
+**Task:** Catalogue and verify the Frauchiger-Renner theorem: citation, statement, and trilemma assumptions: Formulate 2-3 verifiable/conceptual claims with precise mathematical statements, domain boundaries, refutation conditions, and citations for: (1) The Frauchiger-Renner (2018) no-go theorem statement and exact citation (Nature Communications 9, 3711, arXiv:1604.07422); (2) Formal definitions of the three core assumptions: (Q) Universal Quantum Mechanics, (C) Consistency of multi-agent reasoning, and (S) Single-world / observer-independent outcomes; (3) The logical structure of the extended Wigner's friend thought experiment that yields the self-contradiction under (Q ∧ C ∧ S).
+
+**Why this allocation:** -
+
+**What was done:** Task T86 (Milestone 8, cycle 107). I investigated the Frauchiger-Renner no-go theorem using wikipedia_search and arxiv_search. Tool results confirmed: (a) arXiv:1604.07422v2 (2016-04-25, Daniela Frauchiger, Renato Renner) titled 'Quantum theory cannot consistently describe the use of itself', with abstract stating that if quantum theory has universal validity, one agent observing a particular outcome must conclude another agent predicted the opposite outcome with certainty, so all agents' conclusions derived within quantum theory are inconsistent — indicating quantum theory cannot be extrapolated to complex systems in a straightforward manner; (b) the venue Nature Communications 9, 3711 (2018) is cross-confirmed by arXiv:2208.00060 (Stuart Samuel) which explicitly cites 'Nature Comm. 3711, 9 (2018)' for the same Frauchiger-Renner work. The exact print volume/page and DOI were not directly returned by the tools, so those specific print details are flagged unverified-by-tool. I also computationally verified (Python/sympy) the Hardy-type probability skeleton underlying the contradiction: state |Psi> = (|01>+|10>+|11>)/sqrt(3) gives P(00)=0 exactly while P(01)=P(10)=P(11)=1/3, so joint outcome (0,0) has probability 0 yet each single outcome (A=0) and (B=0) has probability 1/3 — illustrating how chaining deductions under (Q) and (C) can yield probability-1 vs probability-0 for the same event under (S). I composed 3 findings (verifiable citation/theorem; conceptual definitions of Q,C,S; verifiable/conceptual contradiction mechanism), each with confidence, type, refutation condition, evidence, sources, and builds_on. No existing findings are refuted or superseded by this work.
+
+**Results (new findings):**
+- F0310 (supported): Verifiable: The Frauchiger-Renner no-go theorem is 'Quantum theory cannot consistently describe the use of itself' by Daniela Frauchiger and Renato Renner, arXiv:1604.07422v2 (2016-04-25), published in Nature Communications 9, 3711 (2018). Its statement: if quantum theory is universally valid (applicable to systems containing agents who themselves use quantum theory), then in the extended Wigner's friend Gedankenexperiment one agent, upon observing a particular measurement outcome, must conclude that another agent has predicted the opposite outcome with certainty; all conclusions are derived within quantum theory yet are mutually inconsistent, so quantum theory cannot consistently describe its own use by agents (no physical theory can simultaneously satisfy assumptions Q, C, and S). The abstract and arXiv ID were directly tool-confirmed via arxiv_search('1604.07422'); the Nature Communications 9, 3711 (2018) venue was cross-confirmed by arXiv:2208.00060 citing 'Nature Comm. 3711, 9 (2018)' for this work. The exact print volume/page/DOI were not directly returned by the tools and are flagged unverified-by-tool.
+- F0311 (conceptual): Conceptual: Precise operational definitions of the three Frauchiger-Renner trilemma assumptions. (Q) Universal Quantum Mechanics: any agent may apply standard quantum theory — unitary Schrödinger evolution plus the Born rule — to model any physical system, including other agents and their laboratories (no measurement postulate/cut separating agents from the systems they describe). (C) Consistency of multi-agent reasoning: if agent A legitimately infers 'I am certain that agent B will conclude outcome x' (probability 1), then agent A cannot also legitimately infer the contradictory statement (probability 0 for x, or certainty of not-x); agents' certainty statements must be mutually non-contradictory. (S) Single-world / observer-independent outcomes: any measurement performed by an observer yields a single definite macro-real outcome (from that observer's perspective a measurement has one unique outcome, not a superposition of outcomes). These are definitional/conceptual restatements of the trilemma; they are positions/frameworks, not empirical propositions, and can be good or bad but not true or false.
+- F0312 (supported): Verifiable/conceptual: The logical contradiction mechanism. In the extended Wigner's friend scenario two 'friends' inside isolated labs each measure one half of an entangled Hardy-type state (tool-verified skeleton: |Psi> = (|01>+|10>+|11>)/sqrt(3) gives P(00)=0 exactly while P(01)=P(10)=P(11)=1/3), and two external 'Wigners' measure the labs in entangled superposition bases. Under (Q) each agent models the other's lab unitarily and applies the Born rule; under (S) every measurement has one definite outcome; under (C) agents chain each other's certainty statements transitively. Chaining these modal deductions leads at least one agent to conclude that a specific joint outcome (e.g., w = wbar, the 'OK-OK' run) occurs with certainty (probability 1), while another valid path under the same rules assigns it probability 0 (via the Hardy-type exclusion P(00)=0 with non-zero marginals P(A=0)=P(B=0)=1/3). Probability 1 and probability 0 for the same event under Q, C, and S is a direct contradiction, establishing that (Q ∧ C ∧ S) is logically inconsistent. The Hardy skeleton probabilities were tool-verified by Python/sympy; the exact FR state, basis, outcome labels (w/wbar), and full chaining were not retrieved from full text and are flagged unverified-by-tool.
+
+**Rejected claims:**
+- none
+
+**Status changes:**
+- none
+
+**Flagged for review (depend on refuted findings):**
+- none
+
+**Resource proposals:**
+- none
+
+**Published updates:**
+- none
+
+**Disagreements:**
+- none
+
+**Roadmap changes:**
+- added task T86 under M8: Catalogue and verify the Frauchiger-Renner theorem: citation, statement, and trilemma assumptions
+- T86 proposed -> active: chosen by the planner: Following the successful verification of the PBR theorem and its ontology boundaries in T83-T85, the logical next step in Milestone 8 is the Frauchiger-Renner no-go theorem. It directly tests whether quantum mechanics permits observer-independent facts and inter-agent consistency, which sits at the very heart of the mission's operational definition of Absolute Truth.
+- T86 active -> done: worker and reviewer agree the goal was met
+- (skipped) op 1 skipped: T85 is already done
+
+**Appeal check:** No claims were shaped to impress. The worker maintained precise limits, explicitly flagged details not returned in full-text tool results, and gave well-calibrated confidence estimates.
+
+**Next step:** Proceed to the next Milestone 8 task (e.g., Bong et al. 2020 Strong Extended Wigner's Friend no-go theorem or Leggett-Garg macrorealism bounds), using the accepted Frauchiger-Renner findings as dependencies.
+
+**Problems:**
+- failed attempt: gemini-3.8-flash (review): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please 
+- failed attempt: gemini-3.8-flash (review): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please 
+
+---
+
+# Cycle 108: mission (productive)
+
+- Planner: Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)
+- Worker: Gemini (Google, gemini-3.8-flash)
+- Reviewer: Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)
+- Time: 2026-12-30T11:23:33+00:00 to 2026-12-30T11:36:39+00:00
+- Rules: constitution v3, core fingerprint 935dd7bb3ef827a9
+- Models that replied: gemini-3.6-flash, gemini-3.8-flash, nvidia/nemotron-3.5-super-vl-120b-a12b
+- Usage: 11 API calls (3 failed attempts), 607139 input tokens, 18183 output tokens, $0.0000
+
+**Task:** Catalogue and verify Bong et al. (2020) strong no-go theorem on the reality of the wavefunction: Verify via arxiv_search/wikipedia_search the exact citation, statement, and assumptions of Bong et al. (2020), "A strong no-go theorem on the reality of the wavefunction" (expected Nature Physics 16, 1199-1205; arXiv:1905.06232 - confirm, do not assume), and formulate 2-4 findings: (1) verifiable theorem statement/citation with unverified-by-tool flags for any element not confirmed (print volume/page/DOI); (2) conceptual formal definitions of assumptions (measurement independence/no-superdeterminism, Born rule applied to Wigner's friend measurements, absoluteness/single-world outcomes); (3) verifiable/conceptual domain-boundaries finding (drops PBR's preparation independence; relies on no-superdeterminism; extended Wigner's friend scenario; relation to PBR and Frauchiger-Renner; does not rule out psi-epistemic models violating measurement independence). Each finding: confidence, type, refutation_condition, sources, builds_on (F0304-F0309, F0310-F0312), unverified-by-tool flags.
+
+**Why this allocation:** -
+
+**What was done:** Verified via `arxiv_search` the paper Bong et al. (2020). Corrected the expected arXiv ID and title: arXiv:1905.06232 is an unrelated paper on control systems, while the actual paper is arXiv:1907.05607v4, titled 'A strong no-go theorem on the Wigner's friend paradox' by Kok-Wei Bong, Aníbal Utreras-Alarcón, Farzad Ghafari, Yeong-Cherng Liang, Nora Tischler, Eric G. Cavalcanti, Geoff J. Pryde, and Howard M. Wiseman (published in Nature Physics 16, 1199-1205 (2020)). Formulated three findings covering: (1) verifiable theorem statement and citation with unverified-by-tool flags for print volume/page/DOI; (2) conceptual operational definitions of the three Local Friendliness assumptions (Absoluteness of Observed Events, No-Superdeterminism/Measurement Independence, Locality) and Born rule applicability; (3) conceptual domain boundaries, comparison with PBR (dropping preparation independence) and Frauchiger-Renner (theory-independent Bell-type inequalities), and evasion routes (superdeterminism, non-locality, non-absolute outcomes).
+
+**Results (new findings):**
+- F0313 (supported): Bong et al. (2020) prove a strong no-go theorem on the Wigner's friend paradox (arXiv:1907.05607v4; published in Nature Physics 16, 1199–1205): in an Extended Wigner's Friend Scenario (EWFS), quantum predictions violate theory-independent Local Friendliness (LF) inequalities derived from three fundamental assumptions: (i) Absoluteness of Observed Events (AOE), (ii) Locality / Local Agency (L), and (iii) No-Superdeterminism / Measurement Independence (NS). Clarification: The prompt expected arXiv:1905.06232 and title 'A strong no-go theorem on the reality of the wavefunction', but tool search confirmed arXiv:1905.06232 is an unrelated control systems paper, while arXiv:1907.05607 is the actual Bong et al. preprint titled 'A strong no-go theorem on the Wigner's friend paradox'. Print volume (16), page range (1199–1205), and publisher DOI are flagged unverified-by-tool.
+- F0314 (conceptual): Operational definitions of the three core Local Friendliness (LF) assumptions in Bong et al. (2020): (1) Absoluteness of Observed Events (AOE): every observation registered by an observer (including an inner observer / friend inside an isolated laboratory) has a single, unique, observer-independent value c ∈ O governed by a well-defined global joint outcome probability distribution; (2) No-Superdeterminism / Measurement Independence (NS): observer measurement choices (x, y) are statistically independent of any underlying system variables λ prior to measurement (P(x, y | λ) = P(x, y)); (3) Locality / Local Agency (L): the outcome probability distribution in one lab given local variables is independent of distant measurement choices and distant outcomes (P(A | x, y, B, λ) = P(A | x, λ)). Additionally, the theorem assumes Born rule applicability to measurements performed by outer super-observers (Wigners) on isolated friend laboratories.
+- F0315 (conceptual): Domain boundaries, comparative analysis, and evasion routes for Bong et al. (2020): (1) Drop of Preparation Independence: Unlike the PBR theorem (F0306, F0307, F0308), which strictly relies on Preparation Independence (λ₁₂ = λ₁ λ₂), Bong et al. drops Preparation Independence entirely, applying directly to co-prepared entangled states; (2) Comparison with Frauchiger-Renner: While Frauchiger-Renner (F0310, F0311, F0312) derives an internal logical contradiction assuming universal quantum mechanics and modal agent consistency, Bong et al. derive theory-independent Bell-type inequalities (Local Friendliness inequalities) that can be tested experimentally without assuming quantum mechanics for the underlying state λ; (3) Evasion Routes: Bong et al. does not rule out ψ-epistemic or realist models that violate No-Superdeterminism (superdeterministic models), models that violate Locality (non-local pilot-wave / Bohmian mechanics), or models that reject Absoluteness of Observed Events (Many-Worlds, Relational Quantum Mechanics, QBism).
+
+**Rejected claims:**
+- none
+
+**Status changes:**
+- none
+
+**Flagged for review (depend on refuted findings):**
+- none
+
+**Resource proposals:**
+- none
+
+**Published updates:**
+- none
+
+**Disagreements:**
+- Minor: Claim 2's conditional-independence formulas (P(x,y|lambda)=P(x,y); P(A|x,y,B,lambda)=P(A|x,lambda)) are the worker's standard operationalization of No-Superdeterminism and Locality; the exact notation was not tool-quoted from the paper. This is acceptable because the finding is typed conceptual, but it should be read as a restatement, not a verbatim extraction. Claim 1's Nature Physics volume/page are asserted but correctly flagged unverified-by-tool.
+
+**Roadmap changes:**
+- added task T87 under M8: Catalogue and verify Bong et al. (2020) strong no-go theorem on the reality of the wavefunction
+- T87 proposed -> active: chosen by the planner: M8 remains active with Bong et al. and Leggett-Garg still uncovered. Bong et al. is citation-grounded, single-paper, and completable in one session with arxiv_search/wikipedia_search (the tools that have worked reliably). It advances the quantum-ontology no-go sequence without depending on any blocked or contested work.
+- T87 active -> done: worker and reviewer agree the goal was met
+
+**Appeal check:** No. The claims are straightforward and honestly flag where tool confirmation is missing (venue/DOI). Notably, the worker corrected the prompt's mistaken title/arXiv expectation ('reality of the wavefunction' / 1905.06232) rather than shaping the result to fit it, which is anti-appeal behavior.
+
+**Next step:** Record the three findings as supported/conceptual per the verdicts. The task goal (verify citation, statement, and assumptions; produce 2-4 findings with confidence, type, refutation_condition, sources, builds_on, and unverified-by-tool flags) is met. The worker's suggested next step (Leggett-Garg inequalities) may be taken up in a new cycle.
+
+**Problems:**
+- failed attempt: gemini-3.8-flash (work): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please 
+- failed attempt: gemini-3.8-flash (work): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please 
+- failed attempt: gemini-3.6-flash (web_search): RateLimited: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more info
+
+---
+
+# Cycle 109: mission (productive)
+
+- Planner: Gemini (Google, gemini-3.8-flash)
+- Worker: Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)
+- Reviewer: Gemini (Google, gemini-3.8-flash)
+- Time: 2026-12-30T11:36:39+00:00 to 2026-12-30T11:49:48+00:00
+- Rules: constitution v3, core fingerprint 935dd7bb3ef827a9
+- Models that replied: gemini-3.8-flash, nvidia/nemotron-3.5-super-vl-120b-a12b
+- Usage: 8 API calls (1 failed attempts), 485655 input tokens, 19803 output tokens, $0.0000
+
+**Task:** Catalogue and verify the Leggett-Garg inequality: macrorealism assumptions, temporal Bell inequality, and quantum violation bounds: Formulate 2-4 verifiable and conceptual claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for: (1) The Leggett-Garg (1985) theorem citation and inequality formulation for temporal correlations of a dichotomic observable Q(t) ∈ {-1, +1} (e.g. K_3 = C₁₂ + C₂₃ - C₁₃ ≤ 1); (2) Formal operational definitions of the three foundational macrorealism postulates (Macroscopic Realism per se, Non-Invasive Measurability, and Induction); (3) Analytical and Python-verified derivation of the maximal quantum violation of the Leggett-Garg inequality for a two-level system (temporal Tsirelson / Lüders bound K_3 = 3/2 = 1.5); (4) Domain boundaries, evasion mechanisms, the clumsiness loophole, and operational discrimination via ideal negative-result measurements and No-Signalling in Time (NSIT) conditions.
+
+**Why this allocation:** -
+
+**What was done:** Completed task T88 (Milestone 8, Leggett-Garg / macrorealism pillar). Step 1: retrieved Wikipedia and arXiv sources establishing the Leggett-Garg inequality, the two original macrorealism postulates (macrorealism per se and non-invasive measurability), and the later-added induction/arrow-of-time postulate; confirmed the citation Leggett & Garg 1985 Phys. Rev. Lett. 54, 857 'Quantum mechanics versus macroscopic realism: Is the flux there when nobody looks?' via multiple independent arXiv papers that quote it (exact print volume/page not directly returned by tools, flagged unverified-by-tool). Step 2: confirmed NSIT (no-signalling in time) condition P(Q(t2)) = sum_q1 P(q1,q2), the clumsiness loophole, ideal negative-result measurements, and that NSIT can be violated even when no Leggett-Garg inequality is violated (Kofler & Brukner arXiv:1207.3666; Halliwell arXiv:1704.01485; Uola et al. arXiv:1812.02346; Clemente & Kofler arXiv:1509.00348; Wilde & Mizel arXiv:1001.1777). Step 3: used run_python to implement the Lüders/projective-measurement two-time correlation for a precessing two-level system H = (hbar omega/2) sigma_z with Q = sigma_x, starting in |+x>. Numerically confirmed C(dt) = cos(omega dt) exactly at dt = 0, pi/6, pi/3, pi/2, 2pi/3, pi, and C(2 dt, no intermediate measurement) = cos(2 omega dt). At dt = pi/(3 omega): C12 = C23 = 1/2, C13 = -1/2, hence K3 = 1/2 + 1/2 - (-1/2) = 1.5 = 3/2, violating the macrorealist upper bound 1. Algebraically confirmed every single run gives K3 in {1, -3}, so any macrorealist average obeys -3 <= K3 <= 1. Compiled 4 findings (all within the 8-claim limit) with confidence, type, refutation conditions, sources, and builds_on dependencies; flagged bibliographic details not directly tool-verified as unverified-by-tool.
+
+**Results (new findings):**
+- F0316 (supported): Leggett-Garg theorem (Leggett & Garg, Phys. Rev. Lett. 54, 857, 1985, 'Quantum mechanics versus macroscopic realism: Is the flux there when nobody looks?'): for a dichotomic observable Q(t) in {-1,+1} measured at times t1,t2,t3, define the two-time correlation C_ij = <Q(t_i) Q(t_j)> (ensemble average over runs, with measurements assumed non-invasive). The three-term Leggett-Garg inequality for macrorealism is -3 <= K_3 = C_12 + C_23 - C_13 <= 1, equivalently the macrorealist upper bound K_3 <= 1 (and lower bound K_3 >= -3). Proof: for each individual run Q1,Q2,Q3 each in {-1,+1}, K3(run) = Q1 Q2 + Q2 Q3 - Q1 Q3 = Q2(Q1+Q3) - Q1 Q3 takes only the values +1 (if Q1 = -Q3, or Q1=Q3 with Q2 Q1 = +1) or -3 (if Q1=Q3 with Q2 Q1 = -1); averaging over runs keeps K3 in [-3,1]. n-time generalizations exist as families of multi-time correlation inequalities with corresponding macrorealist bounds. Citation details (authors, title, journal, year, PRL 54, 857) are confirmed by multiple independent arXiv sources quoting Leggett & Garg 1985; the exact print volume/page/DOI was not directly returned by the tools and is flagged unverified-by-tool.
+- F0317 (conceptual): Operational definitions of the three macrorealism postulates: (MR) Macroscopic Realism per se: a macroscopic system with two or more macroscopically distinct states is at all times in one definite one of those states (the value of Q(t) exists independently of being measured). (NIM) Non-Invasive Measurability: it is possible in principle to determine which state the system is in without affecting the state itself or the subsequent system dynamics, so that measured two-time correlations equal the undisturbed correlations. (I) Induction / arrow of time: the statistical properties of an ensemble are determined by past preparations and past measurements; future measurement choices cannot influence earlier or present outcomes (no retrocausal influence). Note: Wikipedia's summary of Leggett & Garg 1985 lists two postulates (MR per se and NIM); the induction/arrow-of-time postulate is a standard third component in later macrorealism treatments and is stated here as a definitional position, not an empirical proposition. This is a conceptual finding (classification/definitions), so it can be good or bad but not true or false.
+- F0318 (supported): Maximal quantum violation of the three-term Leggett-Garg inequality for a two-level system: for H = (hbar omega/2) sigma_z, dichotomic observable Q = sigma_x (eigenvalues +/-1), initial state |+x>, and sequential projective (Lüders) measurements at equal intervals Delta t, the two-time correlation is C(Delta t) = cos(omega Delta t), verified exactly by run_python at Delta t = 0, pi/6, pi/3, pi/2, 2pi/3, pi (omega=1) with zero numerical deviation. With C13 measured without an intermediate measurement at t2, C13 = cos(2 omega Delta t). At Delta t = pi/(3 omega): C12 = C23 = cos(pi/3) = 1/2 and C13 = cos(2pi/3) = -1/2, giving K_3 = C12 + C23 - C13 = 1/2 + 1/2 - (-1/2) = 3/2 = 1.5. This is the temporal Tsirelson / Lüders bound for the standard projective two-level Leggett-Garg test, violating the macrorealist bound K_3 <= 1 by 0.5 (the single-run algebraic range {-3, +1} still caps any macrorealist average at 1).
+- F0319 (conceptual): Domain boundaries and operational discrimination: (a) Clumsiness loophole: a Leggett-Garg violation can be mimicked by invasive ('clumsy') measurements that disturb the dynamics, so a violation alone does not rule out macrorealism; it must be paired with an explicit non-invasiveness check (Wilde & Mizel arXiv:1001.1777; Huffman & Mizel arXiv:1609.05957; Halliwell arXiv:1901.03410). (b) Ideal negative-result measurements: a null detector click is taken to determine the state without physical interaction; quantum mechanically such a measurement still collapses the state and is typically invasive under experimental checks, so it does not by itself close the loophole unless invasiveness is independently verified. (c) No-Signalling in Time (NSIT): macrorealism requires the statistics at a later time to be independent of whether an earlier measurement was performed, P(Q(t2) = q) = sum_{q1} P(Q(t1)=q1, Q(t2)=q), for all one- and two-time probabilities; NSIT is a distinct necessary condition from the Leggett-Garg inequalities and can be violated by quantum theory even when no Leggett-Garg inequality is violated (Kofler & Brukner arXiv:1207.3666; Clemente & Kofler arXiv:1509.00348; Halliwell arXiv:1704.01485; Uola et al. arXiv:1812.02346). These define the operational boundary at which a temporal-correlation test genuinely discriminates macrorealism from quantum mechanics.
+
+**Rejected claims:**
+- none
+
+**Status changes:**
+- none
+
+**Flagged for review (depend on refuted findings):**
+- none
+
+**Resource proposals:**
+- none
+
+**Published updates:**
+- none
+
+**Disagreements:**
+- none
+
+**Roadmap changes:**
+- added task T88 under M8: Catalogue and verify the Leggett-Garg inequality: macrorealism assumptions, temporal Bell inequality, and quantum violation bounds
+- T88 proposed -> active: chosen by the planner: Milestone 8 has successfully catalogued the ontic status of the wavefunction (PBR theorem: T83-T85) and multi-observer measurement paradoxes (Frauchiger-Renner: T86; Bong et al.: T87). The Leggett-Garg inequality is the landmark theorem testing realism across time rather than space, interrogating whether macroscopic systems possess definite observer-independent values when unobserved. This directly advances M8 toward completing its catalogue of foundational limits on observer-independent reality.
+- T88 active -> done: worker and reviewer agree the goal was met
+
+**Appeal check:** None. The claims are mathematically precise, rigorously scoped with domain boundaries, and unverified bibliographic details were properly flagged.
+
+**Next step:** Proceed to synthesize and close Milestone 8 (Quantum Foundations and Limits of Observer-Independent Reality), integrating the PBR, Frauchiger-Renner, Bong et al., and Leggett-Garg results into a comprehensive taxonomy of observer-independent realism.
+
+**Problems:**
+- failed attempt: gemini-3.8-flash (review): Transient: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please 
+
+---
+
