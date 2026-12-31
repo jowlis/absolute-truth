@@ -1,6 +1,6 @@
 {
-  "version": 104,
-  "cycle": 109,
+  "version": 107,
+  "cycle": 112,
   "mission": "Absolute Truth",
   "foundations": {
     "interpretation": "Absolute Truth is operationalized as propositions and structural invariants that hold unconditionally across all observers, coordinate frames, languages, and contexts within our universe, and across all models of specified formal axiomatic systems. Operationally, we pursue truth ranked by necessity and universality: (1) formal and mathematical tautologies derived within consistent axiomatic systems, (2) fundamental empirical regularities and physical conservation laws that remain invariant across all accessible spacetime, and (3) structural bounds on information, computation, and observation that delimit what any rational agent can know or compute. We do not claim dogmatic finality; we asymptotically approach truth through cumulative verification and systematic boundary mapping.",
@@ -2609,7 +2609,7 @@
       "title": "Quantum Foundations and Limits of Observer-Independent Reality",
       "goal": "Catalogue and formally verify foundational no-go theorems governing quantum ontology, observer independence, the measurement problem, and macroscopic realism (PBR theorem, Frauchiger-Renner theorem, Bong et al. Wigner's Friend theorem, Leggett-Garg macrorealism bounds).",
       "why": "Directly interrogates the mission's operational definition of Absolute Truth (propositions and structural invariants holding unconditionally across all observers). Formalizing what is observer-independent versus observer-dependent establishes the physical and epistemological boundaries of reality.",
-      "status": "active",
+      "status": "done",
       "history": [
         {
           "cycle": 103,
@@ -2622,6 +2622,12 @@
           "by": "Gemini",
           "change": "proposed -> active",
           "reason": "Prior milestones M1 through M7 are fully completed with all contested findings resolved. M8 begins the investigation into quantum ontology and observer independence."
+        },
+        {
+          "cycle": 111,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "All M8 tasks (T83-T89) are complete and the M8 synthesis findings F0320 and F0321 were reviewed and accepted."
         }
       ]
     },
@@ -2825,6 +2831,110 @@
           "by": "Gemini",
           "change": "active -> done",
           "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T89",
+      "kind": "task",
+      "parent": "M8",
+      "title": "Synthesize and close Milestone 8: taxonomy of observer-independent realism",
+      "goal": "Produce one conceptual taxonomy finding (plus optionally one verifiable quantitative-bounds summary finding) integrating the four completed M8 pillars: PBR (F0304-F0309), Frauchiger-Renner (F0310-F0312), Bong et al. 2020 (F0313-F0315), and Leggett-Garg (F0316-F0319). The taxonomy must contain: (a) an assumption table showing which assumptions each theorem assumes and what it excludes; (b) an evasion map showing which rejected assumption opens which loophole and which interpretations occupy each route; (c) an observer-independence map stating what each result treats as observer-independent versus observer-dependent; (d) explicit domain boundaries for each theorem; (e) a refutation_condition for the taxonomy as a whole; (f) confidence (~0.85-0.90), type conceptual, sources F0304-F0319, builds_on dependencies, and unverified-by-tool flags for any element not tool-confirmed (e.g., exact print bibliographic details). It must explicitly state that it synthesizes M8 and that no contested findings remain in M8. Optionally, a second verifiable finding restating the four quantitative bounds (PBR zero-probability contradiction; FR probability-1 vs probability-0; Bong LF-inequality violation; LG macrorealist K3 ≤ 1 vs quantum 3/2). Aim for 1-2 findings, at most 8 claims.",
+      "why": "Cycles 104-109 completed all four M8 pillars (PBR, Frauchiger-Renner, Bong et al., Leggett-Garg) with no contested findings remaining in M8. The cycle-109 next step was to synthesize and close M8. This is a small, conceptual, one-session task that directly serves the mission's operational definition of Absolute Truth by mapping observer-independent versus observer-dependent structure in quantum foundations, and it depends only on already-supported findings.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 110,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "Cycles 104-109 completed all four M8 pillars (PBR, Frauchiger-Renner, Bong et al., Leggett-Garg) with no contested findings remaining in M8. The cycle-109 next step was to synthesize and close M8. This is a small, conceptual, one-session task that directly serves the mission's operational definition of Absolute Truth by mapping observer-independent versus observer-dependent structure in quantum foundations, and it depends only on already-supported findings."
+        },
+        {
+          "cycle": 110,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: All four M8 pillars are complete (cycles 104-109) and uncontested. The cycle-109 next step was to synthesize and close M8. This small conceptual task maps what is observer-independent versus observer-dependent in quantum foundations, directly serving the mission's operational definition of Absolute Truth, and depends only on supported findings."
+        },
+        {
+          "cycle": 110,
+          "by": "Nemotron",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "kind": "milestone",
+      "parent": "ROOT",
+      "title": "Interactive Epistemology, Common Knowledge, and Consensus Barriers",
+      "goal": "Catalogue and verify foundational theorems governing multi-agent knowledge, common knowledge, Bayesian consensus, and communication bounds on agreement.",
+      "why": "Bridges individual rational inference (M4 Solomonoff/AIXI) and quantum observer independence (M8) with multi-agent consensus, formally bounding when rational agents must reach identity of belief versus when structural information asymmetries prevent agreement.",
+      "status": "active",
+      "history": [
+        {
+          "cycle": 111,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Bridges individual rational inference (M4 Solomonoff/AIXI) and quantum observer independence (M8) with multi-agent consensus, formally bounding when rational agents must reach identity of belief versus when structural information asymmetries prevent agreement."
+        },
+        {
+          "cycle": 112,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "T90 (Aumann's Agreement Theorem) is complete; scheduling the next M9 consensus task activates the milestone."
+        }
+      ]
+    },
+    {
+      "id": "T90",
+      "kind": "task",
+      "parent": "M9",
+      "title": "Catalogue and verify Aumann's Agreement Theorem on Bayesian rational consensus",
+      "goal": "Formulate 2-3 verifiable and conceptual claims with precise mathematical statements, exact domain boundaries, refutation conditions, and citations for Aumann's Agreement Theorem (1976): formal partition-space definition, proof identity, common prior assumption, common knowledge conditions, and evasion mechanisms.",
+      "why": "Establishes the foundational mathematical theorem of multi-agent agreement, demonstrating that rational observers with common priors cannot 'agree to disagree' once their opinions are common knowledge.",
+      "status": "done",
+      "history": [
+        {
+          "cycle": 111,
+          "by": "Gemini",
+          "change": "created",
+          "reason": "Establishes the foundational mathematical theorem of multi-agent agreement, demonstrating that rational observers with common priors cannot 'agree to disagree' once their opinions are common knowledge."
+        },
+        {
+          "cycle": 111,
+          "by": "Gemini",
+          "change": "proposed -> active",
+          "reason": "Starting work on M9 with its foundational consensus theorem task T90."
+        },
+        {
+          "cycle": 111,
+          "by": "Gemini",
+          "change": "active -> done",
+          "reason": "worker and reviewer agree the goal was met"
+        }
+      ]
+    },
+    {
+      "id": "T91",
+      "kind": "task",
+      "parent": "M9",
+      "title": "Verify Geanakoplos-Polemarchakis sequential posterior-announcement consensus protocol",
+      "goal": "Catalogue and verify the Geanakoplos-Polemarchakis (1982) 'We Can't Disagree Forever' result: citation and theorem statement; finite-state common-prior model with partitional information structures; partition-refinement mechanism under alternating public posterior announcements; termination at a fixed point where posteriors are common knowledge and equal; run_python exact-rational-arithmetic verification on a small finite example; domain assumptions, evasion routes, and refutation condition. Record 4-6 findings (at most 8 claims) with confidence, type, refutation_condition, sources, builds_on dependencies on F0322-F0324, and unverified-by-tool flags for any element not tool-confirmed.",
+      "why": "Extends M9's consensus pillar directly from T90's one-shot Aumann theorem to repeated public announcements, showing rational agents with common priors cannot persistently disagree. Builds only on supported findings, uses the reliably working tools (wikipedia_search, arxiv_search, run_python), and fits one session within the 8-claim limit.",
+      "status": "active",
+      "history": [
+        {
+          "cycle": 112,
+          "by": "Nemotron",
+          "change": "created",
+          "reason": "Extends M9's consensus pillar directly from T90's one-shot Aumann theorem to repeated public announcements, showing rational agents with common priors cannot persistently disagree. Builds only on supported findings, uses the reliably working tools (wikipedia_search, arxiv_search, run_python), and fits one session within the 8-claim limit."
+        },
+        {
+          "cycle": 112,
+          "by": "Nemotron",
+          "change": "proposed -> active",
+          "reason": "chosen by the planner: T90 just established Aumann's one-shot agreement theorem (F0322-F0324). The sequential announcement result is the direct, literature-verifiable extension: it shows rational agents with common priors cannot persistently disagree under repeated public announcements, strengthening Milestone 9's consensus pillar. It builds only on supported findings, uses the tools that have worked reliably (wikipedia_search, arxiv_search, run_python), and fits one session within the 8-claim limit."
         }
       ]
     }

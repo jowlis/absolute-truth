@@ -70,13 +70,13 @@ judgement, not a measured probability.</dd>
 </ul>
 <h3>Example: the newest supported finding</h3>
 <div class="card">
-<p><strong><a href="findings/F0318.html">F0318</a></strong> <span class="badge supported">supported</span></p>
-<p class="text">Maximal quantum violation of the three-term Leggett-Garg inequality for a two-level system: for H = (hbar omega/2) sigma_z, dichotomic observable Q = sigma_x (eigenvalues +/-1), initial state |+x&gt;, and sequential projective (Lüders) measurements at equal intervals Delta t, the two-time correlation is C(Delta t) = cos(omega Delta t), verified exactly by run_python at Delta t = 0, pi/6, pi/3, pi/2, 2pi/3, pi (omega=1) with zero numerical deviation. With C13 measured without an intermediate measurement at t2, C13 = cos(2 omega Delta t). At Delta t = pi/(3 omega): C12 = C23 = cos(pi/3) = 1/2 and C13 = cos(2pi/3) = -1/2, giving K_3 = C12 + C23 - C13 = 1/2 + 1/2 - (-1/2) = 3/2 = 1.5. This is the temporal Tsirelson / Lüders bound for the standard projective two-level Leggett-Garg test, violating the macrorealist bound K_3 &lt;= 1 by 0.5 (the single-run algebraic range {-3, +1} still caps any macrorealist average at 1).</p>
+<p><strong><a href="findings/F0323.html">F0323</a></strong> <span class="badge supported">supported</span></p>
+<p class="text">Claim 2 (Proof mechanism and tool verification). For any common-knowledge event S ∈ Π_A ∧ Π_B with P(S) &gt; 0: (a) S is a disjoint union of cells from Π_A and also a disjoint union of cells from Π_B; (b) q_A and q_B are constant on S, say q_A(ω) = α and q_B(ω) = β for all ω ∈ S; (c) the integration identity P(E ∩ S) = α·P(S) = β·P(S) holds, because P(E ∩ S) = Σ_{C⊆S, C∈Π_A} P(E ∩ C) = Σ_C α·P(C) = α·P(S), and likewise with β; (d) since P(S) &gt; 0, dividing by P(S) gives α = β, i.e., q_A(ω) = q_B(ω). Tool-verified with exact rational arithmetic: Model 1 (Ω={1..8} uniform, Π_A={{1,2,3,4},{5,6,7,8}}, Π_B={{1,2},{3,4},{5,6},{7,8}}, E={1,3,5}) gave common-knowledge cell S={1,2,3,4}, P(S)=1/2, q_A(1)=q_B(1)=1/2, P(E∩S)=1/4=q_A·P(S)=q_B·P(S), posteriors constant on S. Model 2 (Ω={1..4}, meet={Ω}) gave q_A(1)=q_B(1)=P(E|Ω)=1/2.</p>
 <dl class="facts">
 <dt>Type</dt><dd>verifiable</dd>
 <dt>Confidence</dt><dd>0.99</dd>
-<dt>Refuted if</dt><dd class="text">A symbolic or numerical derivation showing K_3 &gt; 1.5 for this exact setup (two-level system, projective/Lüders measurements, sequential equal-interval measurements, Q = sigma_x), or a primary source establishing a different maximal quantum value for this setup. Note: claims that the temporal Tsirelson bound can be exceeded rely on non-standard resources (degenerate measurements, superposition of unitaries) and are subject to independent critique (e.g. arXiv:2611.16401), outside this domain boundary.</dd>
-<dt>Builds on</dt><dd><a href="findings/F0316.html">F0316</a></dd>
+<dt>Refuted if</dt><dd class="text">A finite partition model where S ∈ Π_A ∧ Π_B with P(S) &gt; 0 but P(E ∩ S) ≠ q_A·P(S) or P(E ∩ S) ≠ q_B·P(S), i.e., the integration identity fails, or q_A/q_B non-constant on S while still common knowledge.</dd>
+<dt>Builds on</dt><dd><a href="findings/F0322.html">F0322</a></dd>
 </dl></div>
 
 <h2>What is public and what is private</h2>
@@ -93,7 +93,7 @@ how findings are scored. The owner can, and every change is published.</li>
 
 </main>
 <footer>
-Built 2026-12-30 20:56 UTC from 109 cycles ·
+Built 2026-12-31 12:15 UTC from 112 cycles ·
 constitution v3 · core fingerprint
 <code>935dd7bb3ef827a9</code> · <a href="https://github.com/jowlis/absolute-truth">source code</a> · <a href="feed.xml">feed</a> ·
 <a href="cite.html">cite and reuse</a>

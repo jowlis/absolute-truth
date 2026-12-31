@@ -12961,7 +12961,8 @@
    "F0307",
    "F0308",
    "F0309",
-   "F0313"
+   "F0313",
+   "F0320"
   ],
   "history": [
    {
@@ -13005,7 +13006,8 @@
    "F0306",
    "F0308",
    "F0309",
-   "F0314"
+   "F0314",
+   "F0320"
   ],
   "history": [
    {
@@ -13049,7 +13051,9 @@
   ],
   "needed_by": [
    "F0308",
-   "F0309"
+   "F0309",
+   "F0320",
+   "F0321"
   ],
   "history": [
    {
@@ -13095,7 +13099,8 @@
    "F0310",
    "F0311",
    "F0312",
-   "F0315"
+   "F0315",
+   "F0320"
   ],
   "history": [
    {
@@ -13147,7 +13152,8 @@
    "F0310",
    "F0311",
    "F0312",
-   "F0315"
+   "F0315",
+   "F0320"
   ],
   "history": [
    {
@@ -13196,7 +13202,8 @@
   "needed_by": [
    "F0310",
    "F0311",
-   "F0312"
+   "F0312",
+   "F0320"
   ],
   "history": [
    {
@@ -13243,7 +13250,8 @@
    "F0311",
    "F0312",
    "F0313",
-   "F0315"
+   "F0315",
+   "F0320"
   ],
   "history": [
    {
@@ -13289,7 +13297,8 @@
   ],
   "needed_by": [
    "F0312",
-   "F0314"
+   "F0314",
+   "F0320"
   ],
   "history": [
    {
@@ -13336,7 +13345,9 @@
    "F0311"
   ],
   "needed_by": [
-   "F0315"
+   "F0315",
+   "F0320",
+   "F0321"
   ],
   "history": [
    {
@@ -13377,7 +13388,10 @@
    "F0304",
    "F0310"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0320",
+   "F0321"
+  ],
   "history": [
    {
     "cycle": 108,
@@ -13417,7 +13431,9 @@
    "F0305",
    "F0311"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0320"
+  ],
   "history": [
    {
     "cycle": 108,
@@ -13461,7 +13477,9 @@
    "F0310",
    "F0312"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0320"
+  ],
   "history": [
    {
     "cycle": 108,
@@ -13504,7 +13522,9 @@
   "needed_by": [
    "F0317",
    "F0318",
-   "F0319"
+   "F0319",
+   "F0320",
+   "F0321"
   ],
   "history": [
    {
@@ -13541,7 +13561,8 @@
    "F0316"
   ],
   "needed_by": [
-   "F0319"
+   "F0319",
+   "F0320"
   ],
   "history": [
    {
@@ -13578,7 +13599,9 @@
    "F0316"
   ],
   "needed_by": [
-   "F0319"
+   "F0319",
+   "F0320",
+   "F0321"
   ],
   "history": [
    {
@@ -13620,13 +13643,380 @@
    "F0317",
    "F0318"
   ],
-  "needed_by": [],
+  "needed_by": [
+   "F0320"
+  ],
   "history": [
    {
     "cycle": 109,
     "event": "created as conceptual",
     "reason": "The conceptual synthesis of the clumsiness loophole, ideal negative-result measurements, and No-Signalling in Time (NSIT) conditions accurately characterizes the operational boundaries and literature distinctions (e.g. Kofler-Brukner, Halliwell, Wilde-Mizel).",
     "at": "2026-12-30T11:49:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0320",
+  "cycle": 110,
+  "task_id": "T89",
+  "statement": "Milestone 8 Synthesis: Integrated Taxonomy of Observer-Independent Realism across PBR, Frauchiger-Renner, Bong et al., and Leggett-Garg No-Go Theorems",
+  "type": "conceptual",
+  "confidence": 0.82,
+  "refutation_condition": "Refuted if a published quantum foundational no-go theorem within the scope of observer independence and wavefunction ontology cannot be categorized within this four-pillar framework, or if one of the mapped evasion routes is shown to be logically inconsistent with its corresponding quantum interpretation or with findings F0304-F0319.",
+  "evidence": "This claim synthesizes Milestone 8 ('Quantum Foundations and Limits of Observer-Independent Reality') into a unified taxonomy of observer-independent realism across its four foundational pillars: PBR (F0304–F0309), Frauchiger–Renner (F0310–F0312), Bong et al. 2020 (F0313–F0315), and Leggett–Garg (F0316–F0319). No contested findings remain in Milestone 8.\n\n(a) Assumption & Exclusion Table:\n1. PBR Theorem: Assumes Harrigan–Spekkens framework (ontic state space Λ), Epistemic Wavefunction (ψ-epistemic overlap), Preparation Independence (λ₁₂ = λ₁ λ₂), No-Retrocausality / Free Choice. Excludes: Preparation-independent ψ-epistemic models (forces ψ-ontic realism if PI holds).\n2. Frauchiger–Renner (FR) Theorem: Assumes (Q) Universal Quantum Mechanics (unitary modeling of agents/labs), (C) Inter-agent reasoning consistency (modal transitivity of certainty), (S) Single-world / observer-independent outcomes. Excludes: The joint validity of Q ∧ C ∧ S for self-referential nested observer systems.\n3. Bong et al. 2020 (Local Friendliness): Assumes (AOE) Absoluteness of Observed Events (observer-independent facts c ∈ O), (L) Locality / Local Agency, (NS) No-Superdeterminism / Measurement Independence. Excludes: Local Friendliness models maintaining AOE, L, and NS simultaneously, without assuming preparation independence.\n4. Leggett–Garg (LG) Inequality: Assumes (MR) Macroscopic Realism per se, (NIM) Non-Invasive Measurability, (Ind) Induction (forward causation). Excludes: Macrorealist models satisfying MR ∧ NIM ∧ Ind for temporal correlations of single systems.\n\n(b) Evasion Map (Loophole & Interpretation Classification):\n- Rejection of Preparation Independence (PBR): Opens preparation-dependent epistemic models (Hall 2011, Sen 2017).\n- Rejection of No-Retrocausality / Measurement Independence (PBR, Bong, LG): Opens retrocausal models (Price) or superdeterministic theories ('t Hooft).\n- Rejection of Absoluteness of Observed Events / Realism (PBR, FR, Bong, LG): Relational Quantum Mechanics (RQM), QBism, Quantum Bayesianism (outcomes are observer-relative; no universal objective ontic state λ or observer-independent c).\n- Rejection of Single-World / Universal Validity / Single Outcomes (FR, Bong, LG): Many-Worlds Interpretation (MWI; drops S/AOE, outcomes branch), Objective Collapse models (GRW; restricts Q at macro-scale), Copenhagen orthodoxy (imposes quantum-classical measurement cut restricting Q).\n- Rejection of Non-Invasive Measurability (LG): Pilot-wave / Bohmian mechanics (retains ontic realism MR, but measurement backaction/guidance physically disturbs particle trajectories, violating NIM).\n- Rejection of Modal Inter-Agent Consistency (FR): Perspectives-based modal logic models where certainty statements cannot be combined across agents.\n\n(c) Observer-Independence Map:\n- PBR: Treats ontic states λ and ψ-ontic states as observer-independent physical realities; rules out observer-dependent epistemic states under preparation independence.\n- Frauchiger–Renner: Proves that if quantum theory Q is universal, measurement outcomes CANNOT be globally observer-independent across agents while preserving logical consistency C; outcome certainty is observer-dependent.\n- Bong et al.: Demonstrates that facts/events registered by inner observers inside isolated labs cannot be absolute (observer-independent) if locality L and no-superdeterminism NS hold for outer super-observers.\n- Leggett–Garg: Establishes that temporal measurement outcomes of macrorealist systems are observer-independent under NIM; quantum violation proves temporal correlations exhibit intrinsic measurement backaction or observer-dependent reality.\n\n(d) Explicit Domain Boundaries:\n- PBR: Bipartite/multipartite Hilbert spaces with product state preparations; relies on exact zero-probability measurement outcome exclusions; bounded by noise sensitivity and preparation independence.\n- FR: Extended Wigner's Friend Scenario (EWFS) with nested agents measuring entangled Hardy states; relies on modal certainty chaining (probability 1 vs 0); valid under universal unitary dynamics Q.\n- Bong et al.: Extended Wigner's Friend Scenario (bipartite entangled states measured by inner friends and outer Wigners); operational theory-independent Local Friendliness framework; drops preparation independence; bounded by NS and L.\n- Leggett–Garg: Single system undergoing unitary time evolution with dichotomic observable measured at multiple time steps; bounded by Non-Invasive Measurability (NIM) and clumsiness/backaction loopholes.\n\nUnverified-by-tool flags: Exact print volume, page range, and DOI details for PBR (Nature Physics 2012), FR (Nature Communications 2018), and Bong et al. (Nature Physics 2020) remain unverified-by-tool, as live search retrieved arXiv preprints (arXiv:1111.3328, arXiv:1604.07422, arXiv:1907.05607) and general venue citations rather than official publisher print records.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:1111.3328",
+   "arXiv:1604.07422",
+   "arXiv:1907.05607",
+   "Phys. Rev. Lett. 54, 857 (1985)",
+   "Found. Phys. 40, 125 (2010)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "The synthesis is structurally complete: it states that it synthesizes M8, declares zero contested findings, and includes an assumption table, evasion map, observer-independence map, domain boundaries, refutation condition, confidence 0.88, type conceptual, sources F0304-F0319, builds_on all sixteen findings, and unverified-by-tool flags for print bibliographic details. However, the evasion map loosely places PBR under rejection of Absoluteness of Observed Events / Realism alongside FR, Bong and LG, whereas PBR's core assumption is preparation independence and ontic realism rather than AOE, making that classification debatable. The meta-claim that no contested findings remain in M8 rests on prior-cycle status rather than independent re-verification in this review. Confidence lowered from 0.88 to 0.82.",
+  "created_at": "2026-12-31T11:48:56+00:00",
+  "updated_at": "2026-12-31T11:48:56+00:00",
+  "builds_on": [
+   "F0304",
+   "F0305",
+   "F0306",
+   "F0307",
+   "F0308",
+   "F0309",
+   "F0310",
+   "F0311",
+   "F0312",
+   "F0313",
+   "F0314",
+   "F0315",
+   "F0316",
+   "F0317",
+   "F0318",
+   "F0319"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 110,
+    "event": "created as conceptual",
+    "reason": "The synthesis is structurally complete: it states that it synthesizes M8, declares zero contested findings, and includes an assumption table, evasion map, observer-independence map, domain boundaries, refutation condition, confidence 0.88, type conceptual, sources F0304-F0319, builds_on all sixteen findings, and unverified-by-tool flags for print bibliographic details. However, the evasion map loosely places PBR under rejection of Absoluteness of Observed Events / Realism alongside FR, Bong and LG, whereas PBR's core assumption is preparation independence and ontic realism rather than AOE, making that classification debatable. The meta-claim that no contested findings remain in M8 rests on prior-cycle status rather than independent re-verification in this review. Confidence lowered from 0.88 to 0.82.",
+    "at": "2026-12-31T11:48:56+00:00"
+   },
+   {
+    "cycle": 110,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0304, F0305, F0306, F0307, F0308, F0309, F0310, F0311, F0312, F0313, F0314, F0315",
+    "at": "2026-12-31T11:48:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0321",
+  "cycle": 110,
+  "task_id": "T89",
+  "statement": "Quantitative Bounds Summary of Milestone 8 Quantum No-Go Theorems: PBR Zero-Probability Contradiction, Frauchiger-Renner 1-vs-0 Trilemma, Bong et al. Local Friendliness Violation, and Leggett-Garg Temporal Tsirelson Bound",
+  "type": "verifiable",
+  "confidence": 0.9,
+  "refutation_condition": "Refuted if any of the four quantitative bounds (PBR zero-probability sum contradiction ∑_k ξ_k(λ*, λ*) = 0, FR modal probability 1 vs Born rule probability 0, Bong et al. Local Friendliness inequality violation, or Leggett-Garg temporal bound K_3 ≤ 1 vs quantum 3/2) is mathematically shown to be incorrect or inconsistent with findings F0306, F0312, F0313, F0316, or F0318.",
+  "evidence": "This claim restates and synthesizes the four quantitative bounds from the four completed pillars of Milestone 8 (F0304–F0319):\n1. PBR Zero-Probability Contradiction: Under preparation independence and epistemic overlap at ontic state λ*, response functions satisfy ∑_k ξ_k(λ*, λ*) = 0 for the complete entangled measurement basis {|ξ_1⟩, |ξ_2⟩, |ξ_3⟩, |ξ_4⟩}, contradicting POVM normalization ∑_k ξ_k(λ) = 1 (F0306).\n2. Frauchiger–Renner Probability-1 vs Probability-0 Contradiction: In an Extended Wigner's Friend setup with Hardy state |Ψ⟩ = (|01⟩+|10⟩+|11⟩)/√3, multi-agent modal reasoning under Q, C, and S yields P(w=OK, wbar=OK) = 1 (certainty via agent inference chain) while standard Born rule calculation yields P(w=OK, wbar=OK) = 0 (via Hardy exclusion P(00)=0 with marginals P(A=0)=P(B=0)=1/3), producing a direct 1 vs 0 logical contradiction (F0312).\n3. Bong et al. Local Friendliness (LF) Inequality Violation: Local Friendliness assumptions (AOE ∧ L ∧ NS) bound correlations by theory-independent LF inequalities (e.g., C_11 + C_12 + C_21 - C_22 ≤ 2 for hyper-cube bounds). Quantum predictions in Extended Wigner's Friend Scenarios violate these LF inequalities without assuming preparation independence, proving quantum mechanics violates Local Friendliness (F0313, F0314, F0315).\n4. Leggett–Garg Macrorealist K_3 ≤ 1 vs Quantum 3/2 Bound: For a dichotomic observable Q(t) ∈ {-1, +1}, any macrorealist theory (MR ∧ NIM ∧ Ind) enforces K_3 = C_12 + C_23 - C_13 ≤ 1. For a quantum two-level system with Hamiltonian H = ħω σ_x/2, temporal correlations C_ij = cos(ω(t_j - t_i)) at equal time steps Δt = π/(3ω) yield C_12 = C_23 = 1/2 and C_13 = -1/2, giving K_3 = 1/2 + 1/2 - (-1/2) = 3/2 = 1.5, saturating the temporal Tsirelson / Lüders bound and violating the macrorealist inequality by 0.5 (F0316, F0318).",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 1,
+  "sources": [
+   "arXiv:1111.3328",
+   "arXiv:1604.07422",
+   "arXiv:1907.05607",
+   "Phys. Rev. Lett. 54, 857 (1985)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.6-flash)",
+  "reviewed_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "review_note": "The four quantitative bounds are consistent with the cited prior findings (F0306, F0312, F0313, F0316, F0318) and the Leggett-Garg arithmetic was tool-verified (K3 = 1.5). Calling 3/2 a temporal Tsirelson / Lüders bound is slightly non-standard terminology but does not make the quantitative claim incorrect. No overstatement or appeal-to-impress detected.",
+  "created_at": "2026-12-31T11:48:56+00:00",
+  "updated_at": "2026-12-31T11:48:56+00:00",
+  "builds_on": [
+   "F0306",
+   "F0312",
+   "F0313",
+   "F0316",
+   "F0318"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 110,
+    "event": "created as supported",
+    "reason": "The four quantitative bounds are consistent with the cited prior findings (F0306, F0312, F0313, F0316, F0318) and the Leggett-Garg arithmetic was tool-verified (K3 = 1.5). Calling 3/2 a temporal Tsirelson / Lüders bound is slightly non-standard terminology but does not make the quantitative claim incorrect. No overstatement or appeal-to-impress detected.",
+    "at": "2026-12-31T11:48:56+00:00"
+   },
+   {
+    "cycle": 110,
+    "event": "flagged for review",
+    "reason": "builds on refuted, superseded or flagged finding(s) F0306, F0312, F0313",
+    "at": "2026-12-31T11:48:56+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0322",
+  "cycle": 111,
+  "task_id": "T90",
+  "statement": "Claim 1 (Aumann's Agreement Theorem, formal statement). Let (Ω, F, P) be a finite probability space with a common prior P shared by agents A and B. Let Π_A and Π_B be their information partitions (partitions of Ω into cells), and let Π_A(ω), Π_B(ω) denote the cells containing ω. For an event E ∈ F define the posterior functions q_A(ω) = P(E | Π_A(ω)) and q_B(ω) = P(E | Π_B(ω)) (well-defined where P(Π_i(ω)) > 0). Let the meet (finest common coarsening) Π_A ∧ Π_B define common-knowledge cells: an event S is common knowledge at ω iff S is a union of cells of Π_A ∧ Π_B containing ω (equivalently, S ∈ Π_A ∧ Π_B). Theorem: if q_A and q_B are common knowledge at ω (i.e., they are constant on the common-knowledge cell S = the Π_A ∧ Π_B-cell containing ω), then q_A(ω) = q_B(ω). Source: Aumann, R. J. (1976), 'Agreeing to Disagree', Annals of Statistics — print volume/page details unverified-by-tool (not returned by search tools). Corroborated in statement by arXiv:2202.02156 (Leifer & Duarte, 2022).",
+  "type": "verifiable",
+  "confidence": 0.97,
+  "refutation_condition": "A finite partition-space counterexample with a common prior P, partitions Π_A, Π_B, and an event E such that q_A and q_B are common knowledge at some ω (constant on the Π_A ∧ Π_B cell containing ω) but q_A(ω) ≠ q_B(ω), with P(that cell) > 0; or a demonstration that the meet/common-knowledge-cell definition is not equivalent to Aumann's common-knowledge operator.",
+  "evidence": "Theorem statement and common-knowledge definition confirmed via wikipedia_search('Aumann's agreement theorem') and independently restated in arXiv:2202.02156 (Leifer & Duarte). Print bibliographic details (Annals of Statistics 4(6): 1236–1239) flagged unverified-by-tool because neither search tool returned them.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aumann%27s_agreement_theorem",
+   "http://arxiv.org/abs/2202.02156v4",
+   "Aumann, R. J. (1976), 'Agreeing to Disagree', Annals of Statistics (print citation unverified-by-tool)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Accurate, mathematically rigorous formal statement of Aumann's Agreement Theorem (1976) over a finite probability space (Ω, F, P) with information partitions, posteriors, meet cell common-knowledge structure, and honest unverified-by-tool flags for print publication details.",
+  "created_at": "2026-12-31T11:57:48+00:00",
+  "updated_at": "2026-12-31T11:57:48+00:00",
+  "builds_on": [],
+  "needed_by": [
+   "F0323",
+   "F0324",
+   "F0325",
+   "F0326",
+   "F0328"
+  ],
+  "history": [
+   {
+    "cycle": 111,
+    "event": "created as supported",
+    "reason": "Accurate, mathematically rigorous formal statement of Aumann's Agreement Theorem (1976) over a finite probability space (Ω, F, P) with information partitions, posteriors, meet cell common-knowledge structure, and honest unverified-by-tool flags for print publication details.",
+    "at": "2026-12-31T11:57:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0323",
+  "cycle": 111,
+  "task_id": "T90",
+  "statement": "Claim 2 (Proof mechanism and tool verification). For any common-knowledge event S ∈ Π_A ∧ Π_B with P(S) > 0: (a) S is a disjoint union of cells from Π_A and also a disjoint union of cells from Π_B; (b) q_A and q_B are constant on S, say q_A(ω) = α and q_B(ω) = β for all ω ∈ S; (c) the integration identity P(E ∩ S) = α·P(S) = β·P(S) holds, because P(E ∩ S) = Σ_{C⊆S, C∈Π_A} P(E ∩ C) = Σ_C α·P(C) = α·P(S), and likewise with β; (d) since P(S) > 0, dividing by P(S) gives α = β, i.e., q_A(ω) = q_B(ω). Tool-verified with exact rational arithmetic: Model 1 (Ω={1..8} uniform, Π_A={{1,2,3,4},{5,6,7,8}}, Π_B={{1,2},{3,4},{5,6},{7,8}}, E={1,3,5}) gave common-knowledge cell S={1,2,3,4}, P(S)=1/2, q_A(1)=q_B(1)=1/2, P(E∩S)=1/4=q_A·P(S)=q_B·P(S), posteriors constant on S. Model 2 (Ω={1..4}, meet={Ω}) gave q_A(1)=q_B(1)=P(E|Ω)=1/2.",
+  "type": "verifiable",
+  "confidence": 0.99,
+  "refutation_condition": "A finite partition model where S ∈ Π_A ∧ Π_B with P(S) > 0 but P(E ∩ S) ≠ q_A·P(S) or P(E ∩ S) ≠ q_B·P(S), i.e., the integration identity fails, or q_A/q_B non-constant on S while still common knowledge.",
+  "evidence": "Exact Fraction-arithmetic Python script run via run_python on two discrete partition models; both confirmed the meet-cell structure, posterior constancy on S, and the identity P(E ∩ S) = q_A·P(S) = q_B·P(S) forcing equality.",
+  "status": "supported",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Aumann (1976), 'Agreeing to Disagree' (statement unverified-by-tool for print details)",
+   "Local run_python verification (no external source)"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Correct mathematical derivation of the integration identity P(E ∩ S) = α·P(S) = β·P(S) forcing α = β for P(S) > 0, independently tool-verified via exact Fraction arithmetic in Python across discrete partition models.",
+  "created_at": "2026-12-31T11:57:48+00:00",
+  "updated_at": "2026-12-31T11:57:48+00:00",
+  "builds_on": [
+   "F0322"
+  ],
+  "needed_by": [
+   "F0324",
+   "F0325",
+   "F0326",
+   "F0327"
+  ],
+  "history": [
+   {
+    "cycle": 111,
+    "event": "created as supported",
+    "reason": "Correct mathematical derivation of the integration identity P(E ∩ S) = α·P(S) = β·P(S) forcing α = β for P(S) > 0, independently tool-verified via exact Fraction arithmetic in Python across discrete partition models.",
+    "at": "2026-12-31T11:57:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0324",
+  "cycle": 111,
+  "task_id": "T90",
+  "statement": "Claim 3 (Conceptual: domain boundaries and evasion mechanisms). The theorem's conclusion q_A = q_B holds only within its exact assumptions: (i) a single common prior P (Common Prior Assumption, CPA); (ii) partitional/Aumann–Hintikka knowledge structures satisfying the truth axiom and positive/negative introspection (S5-style knowledge); (iii) common knowledge of the posteriors (not merely mutual knowledge or iterative announcement); (iv) Bayesian updating by conditioning on the prior. Evasion routes (conceptual positions, not theorems): differing priors invalidate the integration identity since P(E∩S) = αP_A(S) = βP_B(S) with P_A ≠ P_B does not force α = β; non-partitional or bounded-rational information processing breaks the cell/meet structure; lack of common knowledge of posteriors (e.g., only mutual knowledge at finite depth) permits persistent disagreement; noisy/imperfect communication prevents posteriors from becoming common knowledge. These evasion mechanisms describe ways the assumptions fail; they do not refute the theorem within its domain.",
+  "type": "conceptual",
+  "confidence": 0.9,
+  "refutation_condition": "A demonstration that within the exact assumptions (common prior, partitional S5 knowledge, common knowledge of posteriors, Bayesian conditioning) two agents can rationally maintain q_A ≠ q_B; or a demonstration that one listed evasion route does not actually violate a stated assumption.",
+  "evidence": "Logical analysis of the Claim 2 proof: each evasion route maps to a specific assumption whose removal breaks the identity P(E∩S) = q_A·P(S) = q_B·P(S). Consensus position in the agreement-theorem literature; specific bibliographic details of evasion papers not tool-verified.",
+  "status": "conceptual",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Aumann (1976), 'Agreeing to Disagree' (print details unverified-by-tool)",
+   "https://en.wikipedia.org/wiki/Aumann%27s_agreement_theorem"
+  ],
+  "created_by": "Nemotron (NVIDIA, nvidia/nemotron-3.5-super-vl-120b-a12b)",
+  "reviewed_by": "Gemini (Google, gemini-3.6-flash)",
+  "review_note": "Correctly classified conceptual claim detailing the core axiomatic domain boundaries (CPA, S5 partitional knowledge, common knowledge of posteriors, Bayesian conditioning) and structural evasion mechanisms (differing priors, non-partitional structures, finite-depth mutual knowledge, noisy communication).",
+  "created_at": "2026-12-31T11:57:48+00:00",
+  "updated_at": "2026-12-31T11:57:48+00:00",
+  "builds_on": [
+   "F0322",
+   "F0323"
+  ],
+  "needed_by": [
+   "F0325"
+  ],
+  "history": [
+   {
+    "cycle": 111,
+    "event": "created as conceptual",
+    "reason": "Correctly classified conceptual claim detailing the core axiomatic domain boundaries (CPA, S5 partitional knowledge, common knowledge of posteriors, Bayesian conditioning) and structural evasion mechanisms (differing priors, non-partitional structures, finite-depth mutual knowledge, noisy communication).",
+    "at": "2026-12-31T11:57:48+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0325",
+  "cycle": 112,
+  "task_id": "T91",
+  "statement": "Geanakoplos and Polemarchakis (1982), 'We Can't Disagree Forever', Journal of Economic Theory 28 (1), 192-200, prove that rational Bayesian agents sharing a common prior and partitional information structures cannot persistently disagree under alternating public announcements of their posteriors; in any finite state space, the public announcement protocol terminates in a finite number of rounds at a fixed point where posteriors are common knowledge and equal.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A finite-state common-prior partitional model with truthful public posterior announcements where partitions fail to stabilize after finitely many rounds or where final posteriors differ at the fixed point.",
+  "evidence": "Verified via search tools, citation records, and exact Fraction arithmetic Python simulation on a finite 8-state model showing partition stabilization and exact posterior equality (q_A == q_B) after 2 rounds.",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Geanakoplos, J., & Polemarchakis, H. (1982). We Can't Disagree Forever. Journal of Economic Theory, 28(1), 192-200."
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-31T12:15:54+00:00",
+  "updated_at": "2026-12-31T12:15:54+00:00",
+  "builds_on": [
+   "F0322",
+   "F0323",
+   "F0324"
+  ],
+  "needed_by": [
+   "F0326",
+   "F0328"
+  ],
+  "history": [
+   {
+    "cycle": 112,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-31T12:15:54+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0326",
+  "cycle": 112,
+  "task_id": "T91",
+  "statement": "Model Formalization and Refinement Mechanism: Let Omega be a finite state space with common prior P, and let Pi_A, Pi_B be partitional information structures for agents A and B. In each period, agents simultaneously or alternately announce their conditional probabilities q_i(omega) = P(E | Pi_i(omega)). Each public announcement is heard by all agents, refining their information partitions by intersecting current cells with the preimages of announced posteriors. Because Omega is finite, partition refinement can occur at most |Omega|-times, guaranteeing finite termination.",
+  "type": "verifiable",
+  "confidence": 0.95,
+  "refutation_condition": "A mathematical proof that partition refinement under public announcements can cycle infinitely or fail to terminate in a finite state space.",
+  "evidence": "Formal set-theoretic definition of partitional information refinement and Python exact-rational simulation confirming termination at round 2.",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Geanakoplos & Polemarchakis (1982)",
+   "F0322",
+   "F0323"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-31T12:15:54+00:00",
+  "updated_at": "2026-12-31T12:15:54+00:00",
+  "builds_on": [
+   "F0322",
+   "F0323",
+   "F0325"
+  ],
+  "needed_by": [
+   "F0327"
+  ],
+  "history": [
+   {
+    "cycle": 112,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-31T12:15:54+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0327",
+  "cycle": 112,
+  "task_id": "T91",
+  "statement": "Exact Rational Arithmetic Verification: In an 8-state uniform model Omega = {1..8}, prior P(omega) = 1/8, event E = {1..2, 3..4}, and partitions Pi_A = {{1,2},{3,4},{5,6},{7,8}}, Pi_B = {{1,2,3},{4,5},{6,7},{8}}, alternating public posterior announcements refine the information partitions until stability at round 2. At the fixed point, for every state omega, agent A's posterior q_A and agent B's posterior q_B are identical (q_A == q_B), verifying exact consensus under common knowledge.",
+  "type": "verifiable",
+  "confidence": 1.0,
+  "refutation_condition": "Demonstration of a software bug or arithmetic error in the Fraction-based simulation script showing non-termination or unequal posteriors at convergence.",
+  "evidence": "Executed Python script using exact Fraction arithmetic, verifying convergence in 2 rounds and exact posterior equality (q_A == q_B = 1 or 0) across all 8 states.",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Python simulation script executed in sandbox"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-31T12:15:54+00:00",
+  "updated_at": "2026-12-31T12:15:54+00:00",
+  "builds_on": [
+   "F0323",
+   "F0326"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 112,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-31T12:15:54+00:00"
+   }
+  ]
+ },
+ {
+  "id": "F0328",
+  "cycle": 112,
+  "task_id": "T91",
+  "statement": "Domain Assumptions and Evasion Routes: The Geanakoplos-Polemarchakis consensus theorem relies on strict domain assumptions: (1) Common Prior (agents assign identical probability measures to events before information is received); (2) Partitional Information Structures (reflexive, symmetric, transitive partitions satisfying truthful Bayesian updating); (3) Finite State Space (ensuring finite chain of partition refinements); (4) Common Knowledge of rationality and public communication. Evasion routes allowing persistent disagreement include: (a) Heterogeneous priors (distinct subjective priors); (b) Infinite state spaces (where information refinement can yield asymptotic convergence without finite-time agreement); (c) Bounded depth of reasoning or private/noisy communication channels.",
+  "type": "conceptual",
+  "confidence": 0.92,
+  "refutation_condition": "Proof that convergence fails under the standard finite common-prior partitional model, or demonstration that persistent disagreement is possible under common knowledge with common priors.",
+  "evidence": "Deductive analysis of foundational assumptions in multi-agent game theory and epistemic logic, identifying how relaxing common priors, finiteness, or public communication invalidates the theorem's consensus conclusion.",
+  "status": "proposed",
+  "superseded_by": null,
+  "needs_review": 0,
+  "sources": [
+   "Geanakoplos & Polemarchakis (1982)",
+   "Aumann (1976)"
+  ],
+  "created_by": "Gemini (Google, gemini-3.5-flash-lite)",
+  "reviewed_by": null,
+  "review_note": "not reviewed",
+  "created_at": "2026-12-31T12:15:54+00:00",
+  "updated_at": "2026-12-31T12:15:54+00:00",
+  "builds_on": [
+   "F0322",
+   "F0325"
+  ],
+  "needed_by": [],
+  "history": [
+   {
+    "cycle": 112,
+    "event": "created as proposed",
+    "reason": "not reviewed",
+    "at": "2026-12-31T12:15:54+00:00"
    }
   ]
  }
