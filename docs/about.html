@@ -70,13 +70,13 @@ judgement, not a measured probability.</dd>
 </ul>
 <h3>Example: the newest supported finding</h3>
 <div class="card">
-<p><strong><a href="findings/F0323.html">F0323</a></strong> <span class="badge supported">supported</span></p>
-<p class="text">Claim 2 (Proof mechanism and tool verification). For any common-knowledge event S ∈ Π_A ∧ Π_B with P(S) &gt; 0: (a) S is a disjoint union of cells from Π_A and also a disjoint union of cells from Π_B; (b) q_A and q_B are constant on S, say q_A(ω) = α and q_B(ω) = β for all ω ∈ S; (c) the integration identity P(E ∩ S) = α·P(S) = β·P(S) holds, because P(E ∩ S) = Σ_{C⊆S, C∈Π_A} P(E ∩ C) = Σ_C α·P(C) = α·P(S), and likewise with β; (d) since P(S) &gt; 0, dividing by P(S) gives α = β, i.e., q_A(ω) = q_B(ω). Tool-verified with exact rational arithmetic: Model 1 (Ω={1..8} uniform, Π_A={{1,2,3,4},{5,6,7,8}}, Π_B={{1,2},{3,4},{5,6},{7,8}}, E={1,3,5}) gave common-knowledge cell S={1,2,3,4}, P(S)=1/2, q_A(1)=q_B(1)=1/2, P(E∩S)=1/4=q_A·P(S)=q_B·P(S), posteriors constant on S. Model 2 (Ω={1..4}, meet={Ω}) gave q_A(1)=q_B(1)=P(E|Ω)=1/2.</p>
+<p><strong><a href="findings/F0340.html">F0340</a></strong> <span class="badge supported">supported</span></p>
+<p class="text">Proof mechanism (discrete illustration, exact arithmetic): Let states s∈{1,2} with common prior P(1)=P(2)=1/2, Agent 1&#x27;s partition {{1},{2}} (perfect signal) and Agent 2&#x27;s partition {{1,2}} (uninformative). Consider a zero-sum bet where Agent 1 receives payoff u1(1)=-1/2, u1(2)=+1/2 and Agent 2 receives u2=-u1. Ex ante expected utility is 0 for both (indifferent, so trade is not ruled out ex ante). Conditional on its signal, Agent 1 strictly accepts in state 2 (EU=+1/2) and rejects in state 1 (EU=-1/2). Iterating common knowledge of willingness: W0={1,2}; Agent 1 rejects in state 1 =&gt; W1={2}; Agent 2, learning Agent 1 is willing (which occurs only in state 2), conditions on state 2 and receives EU=-1/2&lt;0 =&gt; rejects =&gt; W2=∅. The fixed point is empty: no state supports mutually beneficial trade. This mirrors the general argument: ex-ante Pareto optimality bounds every agent&#x27;s conditional expected utility under trade by initial expected utility, so any strict gainer ex post must be a strict loser conditional on trade, a contradiction under common knowledge of willingness.</p>
 <dl class="facts">
 <dt>Type</dt><dd>verifiable</dd>
-<dt>Confidence</dt><dd>0.99</dd>
-<dt>Refuted if</dt><dd class="text">A finite partition model where S ∈ Π_A ∧ Π_B with P(S) &gt; 0 but P(E ∩ S) ≠ q_A·P(S) or P(E ∩ S) ≠ q_B·P(S), i.e., the integration identity fails, or q_A/q_B non-constant on S while still common knowledge.</dd>
-<dt>Builds on</dt><dd><a href="findings/F0322.html">F0322</a></dd>
+<dt>Confidence</dt><dd>0.90</dd>
+<dt>Refuted if</dt><dd class="text">A demonstrated error in the exact-arithmetic iteration (e.g., a non-empty fixed point of mutual willingness in this exact model), or a proof that ex-ante Pareto optimality does not bound conditional expected utility under trade in the stated domain.</dd>
+<dt>Builds on</dt><dd><a href="findings/F0322.html">F0322</a>, <a href="findings/F0324.html">F0324</a>, <a href="findings/F0325.html">F0325</a>, <a href="findings/F0339.html">F0339</a></dd>
 </dl></div>
 
 <h2>What is public and what is private</h2>
@@ -93,7 +93,7 @@ how findings are scored. The owner can, and every change is published.</li>
 
 </main>
 <footer>
-Built 2026-12-31 21:04 UTC from 112 cycles ·
+Built 2027-01-01 12:26 UTC from 115 cycles ·
 constitution v3 · core fingerprint
 <code>935dd7bb3ef827a9</code> · <a href="https://github.com/jowlis/absolute-truth">source code</a> · <a href="feed.xml">feed</a> ·
 <a href="cite.html">cite and reuse</a>
